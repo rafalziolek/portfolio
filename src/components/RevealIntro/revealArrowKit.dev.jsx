@@ -40,11 +40,90 @@ const REVEAL_ARROW_SCHEMA = {
   play: { type: 'action', label: 'Play' },
 };
 
+function springToCss(spring = {}) {
+  if (spring.type === 'easing') {
+    const ease = Array.isArray(spring.ease) && spring.ease.length === 4 ? spring.ease : [0.25, 0.1, 0.25, 1];
+    return {
+      duration: `${Math.round(Math.max(0, spring.duration ?? 0.3) * 1000)}ms`,
+      easing: `cubic-bezier(${ease.join(', ')})`,
+    };
+  }
+  const simple =
+    spring.stiffness == null &&
+    spring.damping == null &&
+    (spring.visualDuration != null || spring.bounce != null);
+  const mass = Math.max(0.01, spring.mass ?? 1);
+  const visualDuration = Math.max(0.05, spring.visualDuration ?? 0.3);
+  const bounce = Math.min(0.99, Math.max(0, spring.bounce ?? 0.25));
+  const stiffness = Math.max(
+    1,
+    simple ? Math.pow((2 * Math.PI) / visualDuration, 2) * mass : spring.stiffness ?? 600
+  );
+  const damping = Math.max(
+    0.01,
+    simple ? (1 - bounce) * ((4 * Math.PI) / visualDuration) * mass : spring.damping ?? 14
+  );
+  const w0 = Math.sqrt(stiffness / mass);
+  const zeta = damping / (2 * Math.sqrt(stiffness * mass));
+  const at = (t) => {
+    if (Math.abs(zeta - 1) < 1e-6) return 1 - Math.exp(-w0 * t) * (1 + w0 * t);
+    if (zeta < 1) {
+      const wd = w0 * Math.sqrt(1 - zeta * zeta);
+      return 1 - Math.exp(-zeta * w0 * t) * (Math.cos(wd * t) + ((zeta * w0) / wd) * Math.sin(wd * t));
+    }
+    const r1 = -w0 * (zeta - Math.sqrt(zeta * zeta - 1));
+    const r2 = -w0 * (zeta + Math.sqrt(zeta * zeta - 1));
+    return 1 - (r2 * Math.exp(r1 * t) - r1 * Math.exp(r2 * t)) / (r2 - r1);
+  };
+  let dur = 0.1;
+  while (dur < 5) {
+    let settled = true;
+    for (let k = 0; k < 10; k++) {
+      if (Math.abs(1 - at(dur + k * 0.01)) > 0.001) {
+        settled = false;
+        break;
+      }
+    }
+    if (settled) break;
+    dur += 0.05;
+  }
+  const steps = 30;
+  const pts = [];
+  for (let i = 0; i <= steps; i++) {
+    pts.push(Number((i === 0 ? 0 : i === steps ? 1 : at((dur * i) / steps)).toFixed(4)));
+  }
+  return { duration: `${Math.round(dur * 1000)}ms`, easing: `linear(${pts.join(', ')})` };
+}
+
 export function useRevealArrow(playArrowRef) {
-  return useDialKit('Reveal arrow', REVEAL_ARROW_SCHEMA, {
+  const arrow = useDialKit('Reveal arrow', REVEAL_ARROW_SCHEMA, {
     persist: true,
     onAction: (path) => path === 'play' && playArrowRef.current(),
   });
+  const { icon, variant, amount, returnScale, press, spring } = arrow;
+  useEffect(() => {
+    const style = document.documentElement.style;
+    const pressTransform =
+      icon === 'enter'
+        ? `scale(${1 + returnScale})`
+        : variant === 'up'
+        ? `scale(${1 + amount})`
+        : variant === 'squash'
+        ? `scale(${1 + amount}, ${1 - amount})`
+        : `scale(${1 - amount})`;
+    const { duration, easing } = springToCss(spring);
+    style.setProperty('--reveal-press-duration', `${Math.round(press * 1000)}ms`);
+    style.setProperty('--arrow-press-transform', pressTransform);
+    style.setProperty('--reveal-spring-duration', duration);
+    style.setProperty('--reveal-spring-ease', easing);
+    return () => {
+      style.removeProperty('--reveal-press-duration');
+      style.removeProperty('--arrow-press-transform');
+      style.removeProperty('--reveal-spring-duration');
+      style.removeProperty('--reveal-spring-ease');
+    };
+  }, [icon, variant, amount, returnScale, press, spring]);
+  return arrow;
 }
 
 export function RevealDialRoot() {
