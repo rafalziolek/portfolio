@@ -160,6 +160,9 @@
   width: 100%;
   height: 100%;
   overflow: visible;
+  // Sits 4px closer to the text than the arrow does.
+  position: relative;
+  left: 4px;
   transform-origin: 50% 50%;
   animation: enter-breathe var(--period, 2.4s) ease-in-out infinite;
 
