@@ -1,14 +1,12 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Children, cloneElement, isValidElement, useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { TextMorph } from 'torph/react';
 import styles from './RevealIntro.module.scss';
 
 // Each entry is one paragraph of the intro. `lead` is the bright part,
 // `more` is the muted follow-up, `preview` is the tease shown on hover
-// before the line is revealed. `moreText` is the plain-text version of a
-// rich `more`, used while the line morphs in. Links without a known URL render as
+// before the line is revealed. Links without a known URL render as
 // underlined text until one is added.
 const LINES = [
   {
@@ -21,7 +19,6 @@ const LINES = [
   },
   {
     preview: "Previously I've", lead: "Previously I've spent time at Docplanner.",
-    moreText: 'Worked on software for healthcare professionals and built Watson with great people.',
     more: (
       <>
         Worked on software for healthcare professionals and built Watson with{' '}
@@ -31,7 +28,6 @@ const LINES = [
   },
   {
     preview: 'I am also', lead: 'I am also a photographer.',
-    moreText: 'Find me on IG on @rafal.ziolek and @notactialphotographer',
     more: (
       <>
         Find me on IG on <a href='https://www.instagram.com/rafal.ziolek/'>@rafal.ziolek</a> and{' '}
@@ -45,7 +41,6 @@ const LINES = [
   { preview: 'Still wanna', lead: 'Still wanna do this? Ok.', emphasis: true },
   {
     preview: 'I also work', lead: 'I also work out and run.',
-    moreText: 'You can even check my log.',
     more: (
       <>
         You can even <span className={styles.underline}>check my log</span>.
@@ -54,7 +49,6 @@ const LINES = [
   },
   {
     preview: 'Last song', lead: 'Last song I listened to was X by Y.',
-    moreText: 'You can also check my log here lol',
     more: (
       <>
         You can also <span className={styles.underline}>check my log</span> here lol
@@ -63,47 +57,38 @@ const LINES = [
   },
 ];
 
-// A freshly revealed line. It mounts showing exactly what the hover preview
-// showed (or nothing), then morphs to the full text so the teased words stay
-// put and only the rest arrives. Once settled it swaps to the rich version
-// with links.
-function MorphLine({ line, fromPreview }) {
-  const [phase, setPhase] = useState('start'); // start → morphing → settled
-  const [pending, setPending] = useState(line.more ? 2 : 1);
+// Wrap every word of a rich line in its own span, numbering them in reading
+// order. Words before `skip` (the ones the hover preview already showed) are
+// left plain so they don't animate; the rest fade in one after another. The
+// line keeps its real links and underlines the whole time, and the spans
+// stay put on later renders, so nothing replays or swaps out.
+function splitWords(node, state) {
+  if (typeof node === 'string') {
+    return node.split(/(\s+)/).map((part, i) => {
+      if (!part || /^\s+$/.test(part)) return part;
+      const n = state.n++;
+      if (n < state.skip) return part;
+      return (
+        <span key={`w${n}-${i}`} className={styles.word} style={{ '--i': n - state.skip }}>
+          {part}
+        </span>
+      );
+    });
+  }
+  if (Array.isArray(node)) return node.map((child) => splitWords(child, state));
+  if (isValidElement(node)) {
+    const children = Children.toArray(node.props.children);
+    return cloneElement(node, undefined, ...children.map((child) => splitWords(child, state)));
+  }
+  return node;
+}
 
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setPhase('morphing'));
-    // Safety net in case a morph never reports completion.
-    const fallback = setTimeout(() => setPhase('settled'), 800);
-    return () => {
-      cancelAnimationFrame(id);
-      clearTimeout(fallback);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (pending === 0) setPhase('settled');
-  }, [pending]);
-
-  if (phase === 'settled') return <LineContent line={line} />;
-
-  const start = phase === 'start';
-  const lead = start ? (fromPreview ? `${line.preview}…` : '') : line.lead;
-  const more = start ? '' : line.moreText ?? line.more;
-  const done = () => setPending((n) => n - 1);
-  const morph = { duration: 260, onAnimationComplete: done, onAnimationCancel: done };
-
+function RevealedLine({ line, skip }) {
+  const state = { n: 0, skip };
   return (
     <>
-      <TextMorph {...morph} className={start && fromPreview ? styles.previewTone : styles.leadTone}>
-        {lead}
-      </TextMorph>
-      {line.more && (
-        <span className={styles.muted}>
-          {' '}
-          <TextMorph {...morph}>{more}</TextMorph>
-        </span>
-      )}
+      {splitWords(line.lead, state)}
+      {line.more && <span className={styles.muted}> {splitWords(line.more, state)}</span>}
     </>
   );
 }
@@ -121,26 +106,34 @@ export default function RevealIntro() {
   const [count, setCount] = useState(1);
   const [justRevealed, setJustRevealed] = useState(false);
   const [hovering, setHovering] = useState(false);
-  // Index of the line being morphed in, and whether its preview was visible.
-  const [morphing, setMorphing] = useState(null);
+  // For each revealed line: how many leading words were already on screen
+  // in the hover preview (those don't animate).
+  const [skips, setSkips] = useState({});
   const done = count >= LINES.length;
   const reduceMotion = useReducedMotion();
+  const listRef = useRef(null);
+
+  // Keep the reader's eye in one place: after each reveal, scroll so the
+  // newest line sits in the middle of the viewport.
+  useEffect(() => {
+    if (count < 2) return;
+    const last = listRef.current?.lastElementChild;
+    if (!last) return;
+    const rect = last.getBoundingClientRect();
+    const offset = rect.top + rect.height / 2 - window.innerHeight / 2;
+    if (offset > 0) window.scrollBy({ top: offset, behavior: reduceMotion ? 'auto' : 'smooth' });
+  }, [count, reduceMotion]);
 
   return (
     <div className={styles.intro}>
-      <ol id='intro-lines' className={styles.list} aria-live='polite'>
+      <ol ref={listRef} id='intro-lines' className={styles.list} aria-live='polite'>
         {LINES.slice(0, count).map((line, i) => (
           <li
             key={i}
             className={line.emphasis ? styles.emphasis : styles.line}
             data-initial={i === 0 || undefined}
-            data-morph={morphing?.index === i || undefined}
           >
-            {morphing?.index === i && !reduceMotion ? (
-              <MorphLine line={line} fromPreview={morphing.fromPreview} />
-            ) : (
-              <LineContent line={line} />
-            )}
+            {i === 0 ? <LineContent line={line} /> : <RevealedLine line={line} skip={skips[i] ?? 0} />}
           </li>
         ))}
       </ol>
@@ -155,7 +148,9 @@ export default function RevealIntro() {
             type='button'
             className={styles.reveal}
             onClick={() => {
-              setMorphing({ index: count, fromPreview: hovering && !justRevealed });
+              const previewShown = hovering && !justRevealed;
+              const skip = previewShown ? LINES[count].preview.split(' ').length : 0;
+              setSkips((prev) => ({ ...prev, [count]: skip }));
               setCount((c) => c + 1);
               setJustRevealed(true);
             }}
