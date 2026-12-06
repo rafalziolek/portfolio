@@ -68,13 +68,13 @@
 .reveal {
   display: block;
   width: 100%;
-  min-height: 26px; // one line at the design's snug leading
+  min-height: 29px; // one line, as in the design
   padding: 0;
   border: 0;
   color: inherit;
   background: none;
   font: inherit;
-  line-height: 26px;
+  line-height: 29px;
   text-align: left;
   cursor: pointer;
 
@@ -95,25 +95,20 @@
   }
 }
 
+// Return-style arrow from the Paper design, hung in the left margin.
 .dot {
   position: absolute;
-  top: 50%;
-  left: -34px;
+  top: 8.7px;
+  left: -28px;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  margin-top: -10px;
-  border-radius: 999px;
-  color: #000;
-  background: var(--portfolio-accent);
-  font-size: 15px;
-  font-weight: 700;
-  font-variation-settings: 'wght' 700;
-  line-height: 1;
+  width: 14px;
+  height: 12.54px;
+  color: var(--portfolio-text);
+  opacity: 0.85;
 
-  // Bigger hit area for the dot itself, which sits outside the row.
+  svg { display: block; overflow: visible; }
+
+  // Bigger hit area for the icon itself, which sits outside the row.
   &::after {
     content: '';
     position: absolute;
@@ -130,7 +125,7 @@
 // Not enough room for the hanging dot on small screens.
 @media (max-width: 640px) {
   .dot { left: 0; }
-  .preview { padding-left: 30px; }
+  .preview { padding-left: 24px; }
 }
 
 @keyframes word-in {
