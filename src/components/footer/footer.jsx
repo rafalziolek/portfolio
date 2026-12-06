@@ -11,7 +11,7 @@ import GridItem from '../Grid/GridItem';
 
 function Footer() {
   const pathname = usePathname();
-  if (pathname === '/') return null;
+  if (pathname === '/' || pathname === '/listening-history') return null;
 
   return (
     <>
