@@ -7,7 +7,7 @@ import Image from 'next/image';
 
 function Footer() {
   const pathname = usePathname();
-  if (pathname === '/') return null;
+  if (pathname === '/' || pathname === '/listening-history') return null;
 
   return (
     <>

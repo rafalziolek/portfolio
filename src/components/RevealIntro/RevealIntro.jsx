@@ -60,7 +60,7 @@ const LINES = [
       ),
     more: (
       <>
-        You can also <span className={styles.underline}>check my log</span> here lol
+        You can also <a href='/listening-history'>check my log</a> here lol
       </>
     ),
   },

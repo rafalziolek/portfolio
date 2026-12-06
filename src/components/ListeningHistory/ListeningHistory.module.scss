@@ -1,0 +1,190 @@
+// Values carried over from the Tailwind version on update-portfolio-design-v1.
+
+$fade-mask: linear-gradient(
+  to bottom,
+  transparent 0%,
+  rgba(0, 0, 0, 0.25) 12%,
+  rgba(0, 0, 0, 0.55) 25%,
+  rgba(0, 0, 0, 0.8) 38%,
+  #000 48%,
+  #000 52%,
+  rgba(0, 0, 0, 0.8) 62%,
+  rgba(0, 0, 0, 0.55) 75%,
+  rgba(0, 0, 0, 0.25) 88%,
+  transparent 100%
+);
+
+.scroller {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column-reverse; // newest at the bottom, history grows upward
+  height: 100svh;
+  overflow-y: auto;
+  color: #fff;
+  background: #000;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.track {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: #000;
+}
+
+.cover {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 234px;
+  height: 234px;
+  margin: -117px 0 0 -117px;
+  overflow: hidden;
+
+  @media (max-width: 767px) {
+    top: 42%;
+    width: 180px;
+    height: 180px;
+    margin: -90px 0 0 -90px;
+  }
+}
+
+.coverLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.coverImage { object-fit: cover; }
+
+.list {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: calc(50% + 133px);
+  height: 100svh;
+  translate: 0 -50%;
+  mask-image: $fade-mask;
+  -webkit-mask-image: $fade-mask;
+
+  @media (max-width: 767px) {
+    top: calc(42% + 150px);
+    right: auto;
+    left: 50%;
+    width: calc(100vw - 24px);
+    translate: -50% -50%;
+  }
+}
+
+.trackRow {
+  position: absolute;
+  top: calc(50% - 22px);
+  left: 0;
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+}
+
+.trackPill {
+  max-width: min(720px, 100%);
+  border-radius: 2px;
+  background: #252525;
+}
+
+.trackItem {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 2px;
+  color: #fff;
+  background: transparent;
+  font: inherit;
+  font-size: 24px;
+  line-height: 1.33;
+  white-space: nowrap;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 1px solid #fff;
+    outline-offset: 2px;
+  }
+}
+
+.trackTitle {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trackMeta {
+  flex-shrink: 0;
+  font-size: 15px;
+  opacity: 0.6;
+}
+
+.status {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 10;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.loading {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: hidden;
+  color: #fff;
+  background: #000;
+}
+
+.loadingPill {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 2px;
+  color: #c8cac9;
+  background: #191919;
+  font-size: 15px;
+  line-height: 1.25;
+  translate: -50% -50%;
+}
+
+.loadingBar {
+  display: block;
+  width: 24px;
+  height: 1px;
+  transform-origin: left;
+  background: currentColor;
+}
