@@ -238,13 +238,13 @@ export default function RevealIntro() {
     animate(el, peak, { duration: press, ease: 'easeOut' });
   };
   // For squash & stretch the spring's overshoot is the stretch.
-  // Phone plus button: a small press-in that springs back on release.
+  // Phone "More" button: a small press-in that springs back on release.
   const plusRef = useRef(null);
   const pressPlus = () => {
     const el = plusRef.current;
     if (!el || pressedRef.current) return;
     pressedRef.current = true;
-    if (!reduceMotion) animate(el, { scale: 0.9 }, { duration: arrow.press, ease: 'easeOut' });
+    if (!reduceMotion) animate(el, { scale: 0.95 }, { duration: arrow.press, ease: 'easeOut' });
   };
   const releaseArrow = () => {
     if (isPhone()) {
@@ -416,11 +416,12 @@ export default function RevealIntro() {
               )}
             </span>
             {/* On phones there's no hover or margin to hang an icon in, so the
-                row shows a plain plus button instead (see the SCSS). */}
-            <span ref={plusRef} className={styles.plus} aria-hidden='true'>
-              <svg viewBox='0 0 16 16' width='16' height='16' fill='none' stroke='currentColor' strokeWidth='1.5' strokeLinecap='round'>
-                <path d='M8 2.5v11M2.5 8h11' />
+                row shows a "More" button instead (Paper mobile frame). */}
+            <span ref={plusRef} className={styles.more} aria-hidden='true'>
+              <svg viewBox='0 0 14 14' width='14' height='14' fill='currentColor'>
+                <path d='M7.613 12.023V1.971C7.613 1.643 7.339 1.356 7.006 1.356 6.672 1.356 6.391 1.643 6.391 1.971V12.023C6.391 12.352 6.672 12.639 7.006 12.639 7.339 12.639 7.613 12.352 7.613 12.023ZM1.98 7.613H12.032C12.36 7.613 12.64 7.331 12.64 6.997 12.64 6.664 12.36 6.382 12.032 6.382H1.98C1.645 6.382 1.365 6.664 1.365 6.997 1.365 7.331 1.645 7.613 1.98 7.613Z' />
               </svg>
+              More
             </span>
             <span className={styles.preview} aria-hidden='true'>
               {LINES[count].preview}…
