@@ -1,6 +1,7 @@
 import localFont from 'next/font/local';
 import Link from 'next/link';
 import ListeningHistory from '@/components/ListeningHistory/ListeningHistory';
+import styles from '@/components/ListeningHistory/ListeningHistory.module.scss';
 
 const areal = localFont({
   src: '../fonts/ABCArealSuperfamilyVariable.woff2',
@@ -17,23 +18,14 @@ export const metadata = {
 
 export default function ListeningHistoryPage() {
   return (
-    <div className={areal.className}>
+    <div className={`${styles.page} ${areal.className}`}>
+      <header className={styles.header}>
+        <p className={styles.heading}>
+          <Link href='/'>Rafal J. Ziolek</Link>
+        </p>
+        <h1 className={styles.muted}>Listening history</h1>
+      </header>
       <ListeningHistory />
-      <Link
-        href='/'
-        style={{
-          position: 'fixed',
-          top: 16,
-          left: 16,
-          zIndex: 90,
-          color: '#fff',
-          fontSize: 15,
-          textDecoration: 'underline 1px',
-          textUnderlinePosition: 'from-font',
-        }}
-      >
-        Rafal J. Ziolek
-      </Link>
     </div>
   );
 }
