@@ -16,6 +16,9 @@
   font-variation-settings: 'wght' 400, 'DRKM' var(--areal-dark-mode);
   letter-spacing: 0;
   line-height: 1.5;
+  // Every paragraph avoids orphans and ragged last lines; headings opt into
+  // balance on their own. Only the wrap style, so nowrap rows stay nowrap.
+  text-wrap-style: pretty;
 
   h1, h2 { font-size: inherit; }
 
