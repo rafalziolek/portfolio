@@ -355,9 +355,10 @@ export default function RevealIntro() {
               event.currentTarget.removeAttribute('data-mouse-focus');
               releaseArrow();
             }}
-            onPointerEnter={() => setHovering(true)}
-            onPointerLeave={() => {
+            onPointerEnter={(event) => event.pointerType === 'mouse' && setHovering(true)}
+            onPointerLeave={(event) => {
               releaseArrow();
+              if (event.pointerType !== 'mouse') return;
               setHovering(false);
               setJustRevealed(false);
             }}
