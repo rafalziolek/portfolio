@@ -23,6 +23,7 @@ function Project({
             src={`/projects/${projectName}/image.png`}
             width={imgWidth}
             height={imgHeight}
+            alt={title}
           />
           <figcaption className={styles.description}>
             <Stack
