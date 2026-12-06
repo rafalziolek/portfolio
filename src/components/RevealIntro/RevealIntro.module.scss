@@ -152,3 +152,22 @@
   .word { animation: none; }
 }
 
+
+// Alternative indicator: the Enter key glyph, blinking like a terminal cursor.
+.enterKey {
+  display: block;
+  width: 100%;
+  font-size: 16px;
+  line-height: 12.54px;
+  text-align: center;
+  transform-origin: 50% 50%;
+  animation: enter-blink 1.06s steps(1, end) infinite;
+}
+
+@keyframes enter-blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enterKey { animation: none; }
+}
