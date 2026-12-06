@@ -5,19 +5,18 @@
 // or tap a title to move through time; the newest play sits at the bottom.
 import Image from 'next/image';
 import {
-  AnimatePresence,
   animate,
   motion,
   useMotionTemplate,
   useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
+  useSpring,
   useTransform,
 } from 'framer-motion';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import styles from './ListeningHistory.module.scss';
 
-const coverTransition = { type: 'spring', stiffness: 280, damping: 30, mass: 1 };
 const trackScrollStep = 96;
 const rowHeight = 36;
 const historyPrefetchTrackCount = 90;
@@ -58,43 +57,84 @@ async function requestListeningHistory(before = null) {
   };
 }
 
-function AlbumCover({ reduceMotion, track }) {
-  const [displayedTrack, setDisplayedTrack] = useState(track);
-  const requestedCoverRef = useRef(track.cover);
-  requestedCoverRef.current = track.cover;
-  const artworkTracks =
-    displayedTrack.cover === track.cover ? [displayedTrack] : [displayedTrack, track];
+// Time Machine-style cover stack. Each play gets its own cover at a depth
+// equal to how far it is from where you are in time (d = position - track):
+// older plays wait behind, smaller and fainter, stepping up and away; newer
+// plays have already flown past the viewer. Scrolling into the past pulls the
+// stack towards you: the current cover grows and fades out past the viewer
+// while the one behind it comes forward into place. Scrolling forward does the
+// reverse. It's driven straight off the scroll position, so it's continuous,
+// interruptible, and plays even when two plays share the same artwork.
+const STACK_BEHIND = 4; // older covers shown receding behind the current one
+const STACK_AHEAD = 1; // newer covers kept around to fly in from the front
+
+function stackStyle(depth) {
+  if (depth >= 0) {
+    // Behind: shrink, rise and fade with distance.
+    return {
+      scale: Math.max(0.5, 1 - depth * 0.09),
+      y: -depth * 30,
+      opacity: Math.max(0, 1 - depth * (1 / (STACK_BEHIND + 0.5))),
+    };
+  }
+  // In front: grow towards the viewer, drop a little and vanish quickly.
+  const ahead = -depth;
+  return { scale: 1 + ahead * 0.45, y: ahead * 40, opacity: Math.max(0, 1 - ahead * 1.25) };
+}
+
+function StackCover({ timelinePosition, track }) {
+  const depth = useTransform(timelinePosition, (position) => position - track.historyPosition);
+  const scale = useTransform(depth, (d) => stackStyle(d).scale);
+  const y = useTransform(depth, (d) => stackStyle(d).y);
+  const opacity = useTransform(depth, (d) => stackStyle(d).opacity);
+  const visibility = useTransform(opacity, (o) => (o <= 0.01 ? 'hidden' : 'visible'));
 
   return (
+    <motion.div
+      className={styles.coverLayer}
+      style={{ scale, y, opacity, visibility, zIndex: Math.round(track.historyPosition) + 100000 }}
+    >
+      <Image
+        className={styles.coverImage}
+        src={track.cover}
+        alt={`${track.title} album artwork`}
+        fill
+        priority
+        sizes='(max-width: 768px) 180px, 234px'
+      />
+    </motion.div>
+  );
+}
+
+function CoverStack({ activeIndex, reduceMotion, timelinePosition, tracks }) {
+  // Follows the scroll position with a spring, so a single wheel notch or a
+  // click on a title still glides through the stack instead of jumping.
+  const stackPosition = useSpring(timelinePosition, { stiffness: 320, damping: 36, mass: 1 });
+  if (reduceMotion) {
+    const track = tracks[activeIndex];
+    return (
+      <div className={styles.cover}>
+        <div className={styles.coverLayer}>
+          <Image
+            className={styles.coverImage}
+            src={track.cover}
+            alt={`${track.title} album artwork`}
+            fill
+            priority
+            sizes='(max-width: 768px) 180px, 234px'
+          />
+        </div>
+      </div>
+    );
+  }
+
+  const start = Math.max(0, activeIndex - STACK_BEHIND - 1);
+  const end = Math.min(tracks.length, activeIndex + STACK_AHEAD + 1);
+  return (
     <div className={styles.cover}>
-      <AnimatePresence initial={false}>
-        {artworkTracks.map((artwork) => (
-          <motion.div
-            className={styles.coverLayer}
-            key={artwork.cover}
-            aria-hidden={artwork.cover !== displayedTrack.cover || undefined}
-            initial={reduceMotion ? false : { opacity: 0, filter: 'blur(2px)' }}
-            animate={{
-              opacity: artwork.cover === displayedTrack.cover ? 1 : 0,
-              filter: 'blur(0px)',
-            }}
-            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, filter: 'blur(2px)' }}
-            transition={{ duration: reduceMotion ? 0 : 0.2, ease: [0.19, 1, 0.22, 1] }}
-          >
-            <Image
-              className={styles.coverImage}
-              src={artwork.cover}
-              alt={`${artwork.title} album artwork`}
-              fill
-              priority
-              sizes='(max-width: 768px) 180px, 234px'
-              onLoadingComplete={() => {
-                if (requestedCoverRef.current === artwork.cover) setDisplayedTrack(artwork);
-              }}
-            />
-          </motion.div>
-        ))}
-      </AnimatePresence>
+      {tracks.slice(start, end).map((track) => (
+        <StackCover key={track.historyKey} timelinePosition={stackPosition} track={track} />
+      ))}
     </div>
   );
 }
@@ -107,7 +147,6 @@ function HistoryTrack({ active, index, onSelect, timelinePosition, track }) {
       <span className={styles.trackTitle}>{track.title}</span>
       <span className={styles.trackMeta}>
         by {track.artist}
-        {active && track.playedAtLabel ? `, ${track.playedAtLabel}` : ''}
       </span>
     </>
   );
@@ -306,7 +345,15 @@ function History({ hasMore, loadingMore, loadError, onLoadMore, scrollRef, touch
         style={{ height: `calc(100svh + ${(tracks.length - 1) * trackScrollStep}px)` }}
       >
         <div className={styles.stage}>
-          <AlbumCover reduceMotion={reduceMotion} track={tracks[safeActiveIndex]} />
+          {tracks[safeActiveIndex].playedAtLabel && (
+            <p className={styles.playedAt}>{tracks[safeActiveIndex].playedAtLabel}</p>
+          )}
+          <CoverStack
+            activeIndex={safeActiveIndex}
+            reduceMotion={reduceMotion}
+            timelinePosition={timelinePosition}
+            tracks={tracks}
+          />
           <div className={styles.list}>
             {tracks.slice(visibleStart, visibleEnd).map((track, offset) => (
               <HistoryTrack
