@@ -139,6 +139,9 @@ function LineContent({ line, live }) {
 // Reveal progress lives in the client JS module: it survives navigating
 // within the site (e.g. to /listening-history and back), so the first render
 // on return already has the revealed lines. A refresh starts over.
+// Matches the 640px breakpoint in the SCSS.
+const isPhone = () => window.matchMedia('(max-width: 640px)').matches;
+
 const store = { count: null, track: null, level: null, requested: new Set() };
 
 // Live data, fetched just in time: when a line that needs it is one or two
@@ -210,6 +213,7 @@ export default function RevealIntro() {
   // reveal itself still happens on click.
   const pressedRef = useRef(false);
   const pressArrow = () => {
+    if (isPhone()) return pressPlus();
     const el = arrowRef.current;
     if (!el || pressedRef.current) return;
     // The Return icon holds at full opacity and scales up slightly while
@@ -234,7 +238,22 @@ export default function RevealIntro() {
     animate(el, peak, { duration: press, ease: 'easeOut' });
   };
   // For squash & stretch the spring's overshoot is the stretch.
+  // Phone plus button: a small press-in that springs back on release.
+  const plusRef = useRef(null);
+  const pressPlus = () => {
+    const el = plusRef.current;
+    if (!el || pressedRef.current) return;
+    pressedRef.current = true;
+    if (!reduceMotion) animate(el, { scale: 0.9 }, { duration: arrow.press, ease: 'easeOut' });
+  };
   const releaseArrow = () => {
+    if (isPhone()) {
+      const el = plusRef.current;
+      if (!el || !pressedRef.current) return;
+      pressedRef.current = false;
+      animate(el, { scale: 1 }, arrow.spring);
+      return;
+    }
     const el = arrowRef.current;
     if (!el || !pressedRef.current) return;
     pressedRef.current = false;
@@ -252,7 +271,6 @@ export default function RevealIntro() {
   const pinBottomRef = useRef(false);
   const atBottom = () =>
     window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-  const isPhone = () => window.matchMedia('(max-width: 640px)').matches;
   useLayoutEffect(() => {
     if (isPhone()) window.scrollTo(0, document.documentElement.scrollHeight);
   }, []);
@@ -396,6 +414,13 @@ export default function RevealIntro() {
                   />
                 </svg>
               )}
+            </span>
+            {/* On phones there's no hover or margin to hang an icon in, so the
+                row shows a plain plus button instead (see the SCSS). */}
+            <span ref={plusRef} className={styles.plus} aria-hidden='true'>
+              <svg viewBox='0 0 16 16' width='16' height='16' fill='none' stroke='currentColor' strokeWidth='1.5' strokeLinecap='round'>
+                <path d='M8 2.5v11M2.5 8h11' />
+              </svg>
             </span>
             <span className={styles.preview} aria-hidden='true'>
               {LINES[count].preview}…

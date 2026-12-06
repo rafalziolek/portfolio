@@ -140,11 +140,35 @@
   visibility: hidden;
 }
 
-// Not enough room for the hanging dot on small screens.
+// Phones only: a real button with a plus instead of the hanging icon.
+.plus {
+  display: none;
+}
+
 @media (max-width: 640px) {
-  .dot { left: 0; }
-  .dot[data-icon='enter'] { left: 4px; }
-  .preview { padding-left: 24px; }
+  .dot,
+  .preview { display: none; }
+
+  .reveal {
+    width: auto;
+    margin-top: 8px;
+  }
+
+  .plus {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    color: oklch(98.5% 0.001 106.4); // stone-50
+    background: oklch(37.4% 0.01 67.558); // stone-700
+  }
+
+  .reveal:focus-visible .plus {
+    outline: 2px solid var(--portfolio-accent);
+    outline-offset: 3px;
+  }
 }
 
 @keyframes word-in {
