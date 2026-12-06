@@ -1,45 +1,13 @@
-// Values from the Paper design: 530px column, 19px Areal at 150% leading,
-// stone-50 / stone-500 on black. Light mode mirrors it for system themes.
+@use '../styles/portfolio-theme';
+
+// Values from the Paper design: 530px column, 80px from the top.
 .page {
-  --portfolio-background: #fff;
-  --portfolio-text: oklch(21.6% 0.006 56); // stone-900
-  --portfolio-muted: oklch(55.3% 0.013 58.1); // stone-500
-  --portfolio-accent: #0092e7;
-  --areal-dark-mode: 0;
-  color-scheme: light;
+  @include portfolio-theme.theme;
   // Top-anchored: revealed lines grow the page downward.
   display: flex;
   justify-content: center;
   min-height: 100svh;
   padding: var(--space-8) 16px; // 80px
-  color: var(--portfolio-text);
-  background: var(--portfolio-background);
-  font-size: 19px;
-  font-weight: 400;
-  font-synthesis: none;
-  font-variation-settings: 'wght' 400, 'DRKM' var(--areal-dark-mode);
-  letter-spacing: 0;
-  line-height: 1.5;
-
-  h1, h2 { font-size: inherit; }
-
-  // One link style for the whole page: thin underline, and grey links
-  // brighten to the main text colour on hover.
-  a {
-    text-decoration: underline 1px;
-    text-underline-position: from-font;
-
-    &:hover { color: var(--portfolio-text); }
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .page {
-    --portfolio-background: #000;
-    --portfolio-text: oklch(98.5% 0.001 106.4); // stone-50
-    --areal-dark-mode: 1;
-    color-scheme: dark;
-  }
 }
 
 .content {
@@ -50,8 +18,7 @@
 }
 
 .heading {
-  font-weight: 530;
-  font-variation-settings: 'wght' 530, 'DRKM' var(--areal-dark-mode);
+  @include portfolio-theme.heading;
   text-wrap: balance;
 }
 

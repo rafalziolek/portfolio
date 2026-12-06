@@ -1,4 +1,7 @@
-// Values carried over from the Tailwind version on update-portfolio-design-v1.
+@use '../../styles/portfolio-theme';
+
+// Same type, colours and link style as the homepage; the cover-and-list
+// layout carries over from the version on update-portfolio-design-v1.
 
 $fade-mask: linear-gradient(
   to bottom,
@@ -22,20 +25,9 @@ $fade-mask: linear-gradient(
   flex-direction: column-reverse; // newest at the bottom, history grows upward
   height: 100svh;
   overflow-y: auto;
-  color: #fff;
-  background: #000;
   scrollbar-width: none;
 
   &::-webkit-scrollbar { display: none; }
-}
-
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 .track {
@@ -48,7 +40,7 @@ $fade-mask: linear-gradient(
   top: 0;
   height: 100svh;
   overflow: hidden;
-  background: #000;
+  background: var(--portfolio-background);
 }
 
 .cover {
@@ -85,51 +77,65 @@ $fade-mask: linear-gradient(
   mask-image: $fade-mask;
   -webkit-mask-image: $fade-mask;
 
+  // Phones: the list sits under the cover, the current track at its bottom and
+  // older plays stacking up towards the cover, fading out before they reach it.
   @media (max-width: 767px) {
-    top: calc(42% + 150px);
-    right: auto;
-    left: 50%;
-    width: calc(100vw - 24px);
-    translate: -50% -50%;
+    top: calc(42% + 106px);
+    right: 16px;
+    bottom: var(--space-8);
+    left: 16px;
+    height: auto;
+    translate: none;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, transparent, #000 60%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 60%);
   }
 }
 
 .trackRow {
   position: absolute;
-  top: calc(50% - 22px);
+  top: calc(50% - 0.75em); // centre one 1.5-leading line on the cover's middle
   left: 0;
   display: flex;
   align-items: center;
   max-width: 100%;
+
+  @media (max-width: 767px) { top: calc(100% - 1.5em); }
 }
 
-.trackPill {
-  max-width: min(720px, 100%);
-  border-radius: 2px;
-  background: #252525;
-}
-
-.trackItem {
+// Plain text rows: the current track in the main colour with its title linked
+// to Spotify, the rest muted and brightening on hover, like the homepage links.
+// (Nested under .list to win over the theme's generic `a` underline.)
+.list .trackItem {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: 0.25em;
   min-width: 0;
-  max-width: 100%;
-  padding: 6px 10px;
+  max-width: min(530px, 100%);
+  padding: 0;
   border: 0;
-  border-radius: 2px;
-  color: #fff;
+  color: var(--portfolio-muted);
   background: transparent;
   font: inherit;
-  font-size: 24px;
-  line-height: 1.33;
   white-space: nowrap;
   text-align: left;
   text-decoration: none;
   cursor: pointer;
 
+  &:hover { color: var(--portfolio-text); }
+
+  &[aria-current] {
+    color: var(--portfolio-text);
+
+    .trackTitle {
+      text-decoration: underline 1px;
+      text-underline-position: from-font;
+    }
+    .trackMeta { color: var(--portfolio-muted); }
+  }
+
   &:focus-visible {
-    outline: 1px solid #fff;
+    outline: 1px solid currentColor;
     outline-offset: 2px;
   }
 }
@@ -142,49 +148,51 @@ $fade-mask: linear-gradient(
 
 .trackMeta {
   flex-shrink: 0;
-  font-size: 15px;
-  opacity: 0.6;
 }
 
 .status {
   position: fixed;
-  top: 16px;
   right: 16px;
+  bottom: var(--space-8);
   z-index: 10;
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 15px;
-  line-height: 1.25;
+  color: var(--portfolio-muted);
 }
 
 .loading {
   position: fixed;
   inset: 0;
   z-index: 80;
+  display: grid;
+  place-items: center;
   overflow: hidden;
-  color: #fff;
-  background: #000;
+  background: var(--portfolio-background);
 }
 
-.loadingPill {
-  position: absolute;
-  top: 50%;
+.loadingText {
+  color: var(--portfolio-muted);
+}
+
+// The homepage column: name (back home) and the page title, 80px from the top.
+.page {
+  @include portfolio-theme.theme;
+}
+
+.header {
+  position: fixed;
+  top: var(--space-8);
   left: 50%;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  border-radius: 2px;
-  color: #c8cac9;
-  background: #191919;
-  font-size: 15px;
-  line-height: 1.25;
-  translate: -50% -50%;
+  z-index: 90;
+  width: min(100% - 32px, 530px);
+  translate: -50% 0;
+  pointer-events: none;
+
+  > * { pointer-events: auto; }
 }
 
-.loadingBar {
-  display: block;
-  width: 24px;
-  height: 1px;
-  transform-origin: left;
-  background: currentColor;
+.heading {
+  @include portfolio-theme.heading;
+}
+
+.muted {
+  color: var(--portfolio-muted);
 }
