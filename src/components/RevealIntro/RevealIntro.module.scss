@@ -3,9 +3,33 @@
   flex-direction: column;
 }
 
+.list {
+  list-style: none;
+  counter-reset: intro;
+}
+
+// Superscript number hung in the left margin so every line's text stays
+// on the same edge. The "Still wanna do this?" interlude isn't counted.
+.line {
+  position: relative;
+  counter-increment: intro;
+
+  &::before {
+    content: counter(intro);
+    position: absolute;
+    top: 0;
+    right: calc(100% + 4px);
+    font-size: 11px;
+    line-height: 20px;
+    font-variant-numeric: tabular-nums;
+    color: var(--portfolio-muted);
+  }
+}
+
 .line,
 .emphasis {
   text-wrap: pretty;
+  hanging-punctuation: first last; // Safari only; harmless elsewhere
   animation: reveal 320ms ease-out both;
 
   &[data-initial] { animation: none; }
