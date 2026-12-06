@@ -14,8 +14,9 @@
   @media (max-width: 640px) {
     align-items: flex-end;
     min-height: 100dvh;
-    // 32px all round; also leaves room for the line numbers hung in the margin.
-    padding: var(--space-5);
+    // 32px top and bottom; 40px on the sides so the hung line numbers
+    // (and their 12px gap) keep about 20px from the screen edge.
+    padding: var(--space-5) 40px;
   }
 }
 

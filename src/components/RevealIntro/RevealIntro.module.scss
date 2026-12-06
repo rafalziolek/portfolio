@@ -146,7 +146,10 @@
 }
 
 @media (max-width: 640px) {
-  .line::before { font-size: 13px; }
+  .line::before {
+    right: calc(100% + 12px);
+    font-size: 13px;
+  }
 
   .dot,
   .preview { display: none; }
