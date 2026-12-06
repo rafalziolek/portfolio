@@ -59,6 +59,7 @@ const LINES = [
 
 export default function RevealIntro() {
   const [count, setCount] = useState(1);
+  const [justRevealed, setJustRevealed] = useState(false);
   const done = count >= LINES.length;
   const reduceMotion = useReducedMotion();
 
@@ -86,7 +87,12 @@ export default function RevealIntro() {
           <button
             type='button'
             className={styles.reveal}
-            onClick={() => setCount((c) => c + 1)}
+            onClick={() => {
+              setCount((c) => c + 1);
+              setJustRevealed(true);
+            }}
+            onPointerLeave={() => setJustRevealed(false)}
+            data-just-revealed={justRevealed || undefined}
             aria-controls='intro-lines'
             aria-label='Show the next line'
           >
