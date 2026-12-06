@@ -2,7 +2,7 @@
 
 import { Children, cloneElement, isValidElement, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { animate, motion, useReducedMotion } from 'motion/react';
-import { RevealDialRoot, TypeDial, useRevealArrow } from './revealArrowKit';
+import { PillDial, RevealDialRoot, TypeDial, useRevealArrow } from './revealArrowKit';
 import styles from './RevealIntro.module.scss';
 
 const FALLBACK_WANIKANI_LEVEL = 5;
@@ -169,6 +169,7 @@ export default function RevealIntro() {
     const el = buttonRef.current;
     if (!el || pressedRef.current) return;
     pressedRef.current = true;
+    el.setAttribute('data-pressed', '');
     if (!reduceMotion) animate(el, { scale: 0.95 }, { duration: arrow.press, ease: 'easeOut' });
   };
   const releaseArrow = () => {
@@ -176,6 +177,7 @@ export default function RevealIntro() {
       const el = buttonRef.current;
       if (!el || !pressedRef.current) return;
       pressedRef.current = false;
+      el.removeAttribute('data-pressed');
       animate(el, { scale: 1 }, arrow.spring);
       return;
     }
@@ -407,6 +409,7 @@ export default function RevealIntro() {
         {announcement}
       </p>
       <TypeDial />
+      <PillDial />
       <RevealDialRoot />
     </div>
   );
