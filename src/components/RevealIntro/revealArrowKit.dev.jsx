@@ -52,7 +52,16 @@ export function RevealDialRoot() {
 }
 
 const TYPE_SCHEMA = {
-  headingWeight: [TYPE_DEFAULTS.headingWeight, 400, 700, 1],
+  headingWeight: {
+    type: 'select',
+    options: [
+      { value: '530', label: '530 (original)' },
+      { value: '600', label: '600' },
+      { value: '650', label: '650' },
+      { value: '700', label: '700' },
+    ],
+    default: String(TYPE_DEFAULTS.headingWeight),
+  },
 };
 
 export function TypeDial() {
