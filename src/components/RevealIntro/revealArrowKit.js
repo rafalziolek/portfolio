@@ -7,3 +7,7 @@ export function useRevealArrow() {
 export function RevealDialRoot() {
   return null;
 }
+
+export function TypeDial() {
+  return null;
+}

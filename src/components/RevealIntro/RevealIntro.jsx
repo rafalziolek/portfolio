@@ -2,7 +2,7 @@
 
 import { Children, cloneElement, isValidElement, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { animate, motion, useReducedMotion } from 'motion/react';
-import { RevealDialRoot, useRevealArrow } from './revealArrowKit';
+import { RevealDialRoot, TypeDial, useRevealArrow } from './revealArrowKit';
 import styles from './RevealIntro.module.scss';
 
 const FALLBACK_WANIKANI_LEVEL = 5;
@@ -29,7 +29,7 @@ const LINES = [
     more: (
       <>
         Find me on IG on <a href='https://www.instagram.com/rafal.ziolek/'>@rafal.ziolek</a> and{' '}
-        <a href='https://www.instagram.com/notactualphotographer/'>@notactualphotographer</a>
+        <a href='https://www.instagram.com/notactualphotographer/'>@notactualphotographer</a>.
       </>
     ),
   },
@@ -39,7 +39,7 @@ const LINES = [
     preview: 'I am also',
     lead: 'I am also learning Japanese.',
     needs: 'level',
-    more: ({ level }) => `My current WaniKani level is ${level ?? FALLBACK_WANIKANI_LEVEL}`,
+    more: ({ level }) => `My current WaniKani level is ${level ?? FALLBACK_WANIKANI_LEVEL}.`,
   },
   { preview: 'Still wanna', lead: 'Still wanna do this? Ok.', emphasis: true },
   {
@@ -130,6 +130,7 @@ export default function RevealIntro() {
   const reduceMotion = useReducedMotion();
   const [track, setTrack] = useState(() => store.track);
   const [level, setLevel] = useState(() => store.level);
+  const [pending, setPending] = useState({});
   const live = { track, level };
 
   const [restored] = useState(() => count);
@@ -210,18 +211,49 @@ export default function RevealIntro() {
     window.scrollTo(0, document.documentElement.scrollHeight);
   }, [count]);
 
+  const buttonRef = useRef(null);
+  const lastLineRef = useRef(null);
+  const focusLastRef = useRef(false);
+  useEffect(() => {
+    if (!done || !focusLastRef.current) return;
+    focusLastRef.current = false;
+    lastLineRef.current?.focus();
+  }, [done]);
+
+  const listRef = useRef(null);
+  const announceRef = useRef(null);
+  const [announcement, setAnnouncement] = useState('');
+  useEffect(() => {
+    const index = announceRef.current;
+    if (index == null) return;
+    const key = LINES[index].needs;
+    if (key && store.requested.has(key) && !store[key]) return;
+    announceRef.current = null;
+    if (document.activeElement === lastLineRef.current) return;
+    const text = listRef.current?.children[index]?.textContent.trim() ?? '';
+    setAnnouncement(`Line ${index + 1} of ${LINES.length}. ${text}`);
+  }, [count, track, level, pending]);
+
   const reveal = () => {
     if (count >= LINES.length) return;
+    focusLastRef.current = count + 1 >= LINES.length && document.activeElement === buttonRef.current;
+    announceRef.current = count;
     pinBottomRef.current = isPhone() && atBottom();
     const previewShown = hovering && !justRevealed;
     const skip = previewShown ? LINES[count].preview.split(' ').length : 0;
     setSkips((prev) => ({ ...prev, [count]: skip }));
     setCount((c) => Math.min(c + 1, LINES.length));
-    setJustRevealed(true);
+    setJustRevealed(hovering);
   };
 
   const keyRef = useRef({});
-  keyRef.current = { reveal, pressArrow, releaseArrow };
+  const focusButton = () => {
+    const el = buttonRef.current;
+    if (!el || document.activeElement === el) return;
+    el.setAttribute('data-mouse-focus', '');
+    el.focus({ preventScroll: true });
+  };
+  keyRef.current = { reveal, pressArrow, releaseArrow, focusButton };
   useEffect(() => {
     let held = false;
     const ignore = (event) => {
@@ -230,6 +262,7 @@ export default function RevealIntro() {
       return Boolean(el.closest('input, textarea, select, a, button, [contenteditable]'));
     };
     const onKeyDown = (event) => {
+      if (event.key === 'Tab') document.querySelector('[data-mouse-focus]')?.removeAttribute('data-mouse-focus');
       if (event.key !== 'Enter' || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
       if (ignore(event)) return;
       event.preventDefault();
@@ -240,6 +273,7 @@ export default function RevealIntro() {
       if (event.key !== 'Enter' || !held) return;
       held = false;
       keyRef.current.releaseArrow();
+      keyRef.current.focusButton();
       keyRef.current.reveal();
     };
     window.addEventListener('keydown', onKeyDown);
@@ -261,6 +295,7 @@ export default function RevealIntro() {
 
       if (!key || i - count + 1 > PREFETCH_AHEAD || store.requested.has(key)) return;
       store.requested.add(key);
+      setPending((prev) => ({ ...prev, [key]: true }));
       fetch(LIVE[key].url)
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
@@ -270,16 +305,24 @@ export default function RevealIntro() {
             setters[key](value);
           } else store.requested.delete(key);
         })
-        .catch(() => store.requested.delete(key));
+        .catch(() => store.requested.delete(key))
+        .finally(() => setPending((prev) => ({ ...prev, [key]: false })));
     });
   }, [count]);
 
   return (
     <div className={styles.intro}>
-      <ol id='intro-lines' className={styles.list} aria-live='polite'>
+      <ol
+        id='intro-lines'
+        role='list'
+        className={styles.list}
+        ref={listRef}
+      >
         {LINES.slice(0, count).map((line, i) => (
           <li
             key={i}
+            ref={i === LINES.length - 1 ? lastLineRef : undefined}
+            tabIndex={i === LINES.length - 1 ? -1 : undefined}
             className={line.emphasis ? styles.emphasis : styles.line}
           >
             {i < restored ? <LineContent line={line} live={live} /> : <RevealedLine line={line} skip={skips[i] ?? 0} live={live} />}
@@ -295,15 +338,22 @@ export default function RevealIntro() {
           data-next-emphasis={LINES[count].emphasis || undefined}
         >
           <button
+            ref={buttonRef}
             type='button'
             className={styles.reveal}
             onClick={reveal}
-            onPointerDown={(event) => event.button === 0 && pressArrow()}
+            onPointerDown={(event) => {
+              event.currentTarget.setAttribute('data-mouse-focus', '');
+              if (event.button === 0) pressArrow();
+            }}
             onPointerUp={releaseArrow}
             onPointerCancel={releaseArrow}
             onKeyDown={(event) => (event.key === ' ' || event.key === 'Enter') && !event.repeat && pressArrow()}
             onKeyUp={releaseArrow}
-            onBlur={releaseArrow}
+            onBlur={(event) => {
+              event.currentTarget.removeAttribute('data-mouse-focus');
+              releaseArrow();
+            }}
             onPointerEnter={() => setHovering(true)}
             onPointerLeave={() => {
               releaseArrow();
@@ -312,7 +362,7 @@ export default function RevealIntro() {
             }}
             data-just-revealed={justRevealed || undefined}
             aria-controls='intro-lines'
-            aria-label='Show the next line'
+            aria-label={MORE_LABELS[Math.min(count - 1, MORE_LABELS.length - 1)]}
           >
             <span className={styles.dot} data-icon={arrow.icon} aria-hidden='true'>
               {arrow.icon === 'enter' ? (
@@ -354,6 +404,10 @@ export default function RevealIntro() {
           </button>
         </motion.div>
       )}
+      <p className={styles.srOnly} role='status' aria-live='polite' aria-atomic='true'>
+        {announcement}
+      </p>
+      <TypeDial />
       <RevealDialRoot />
     </div>
   );

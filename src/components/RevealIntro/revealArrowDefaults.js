@@ -5,7 +5,12 @@ export const REVEAL_ARROW_DEFAULTS = {
   spring: { type: 'spring', stiffness: 600, damping: 14, mass: 0.8 },
   icon: 'enter',
   animation: 'breathing',
-  period: 2.6,
-  minOpacity: 0.1,
-  returnScale: 0.18,
+  period: 2.1,
+  minOpacity: 0.35,
+  returnScale: 0.34,
+};
+
+export const TYPE_DEFAULTS = {
+  headingWeight: 650,
+  bodyWeight: 400,
 };

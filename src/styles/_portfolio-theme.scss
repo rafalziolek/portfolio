@@ -10,9 +10,9 @@
   color: var(--portfolio-text);
   background: var(--portfolio-background);
   font-size: 19px;
-  font-weight: 400;
+  font-weight: var(--body-wght, 400);
   font-synthesis: none;
-  font-variation-settings: 'wght' 400, 'DRKM' var(--areal-dark-mode);
+  font-variation-settings: 'wght' var(--body-wght, 400), 'DRKM' var(--areal-dark-mode);
   letter-spacing: 0;
   line-height: 1.5;
   -webkit-tap-highlight-color: transparent;
@@ -53,6 +53,6 @@
 }
 
 @mixin heading {
-  font-weight: 530;
-  font-variation-settings: 'wght' 530, 'DRKM' var(--areal-dark-mode);
+  font-weight: var(--heading-wght, 650);
+  font-variation-settings: 'wght' var(--heading-wght, 650), 'DRKM' var(--areal-dark-mode);
 }
