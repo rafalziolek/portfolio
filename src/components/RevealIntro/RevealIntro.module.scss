@@ -90,11 +90,12 @@
   -webkit-touch-callout: none;
 
 
-  &#{&}:focus-visible:not([data-mouse-focus]) {
+  &#{&}:focus-visible {
     outline: none;
+  }
 
-
-    .dot { outline: var(--focus-ring); }
+  &#{&}:focus-visible:not([data-mouse-focus]) .dot {
+    outline: var(--focus-ring);
   }
 
 
