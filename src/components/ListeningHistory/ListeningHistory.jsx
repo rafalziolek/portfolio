@@ -34,7 +34,9 @@ function formatPlayedAt(value) {
   ];
   for (const [unit, seconds] of units) {
     if (Math.abs(elapsedSeconds) >= seconds) {
-      return formatter.format(Math.round(elapsedSeconds / seconds), unit);
+      // Sentence case: "Yesterday", "Last week", "3 hours ago".
+      const label = formatter.format(Math.round(elapsedSeconds / seconds), unit);
+      return label.charAt(0).toUpperCase() + label.slice(1);
     }
   }
   return 'Just now';
