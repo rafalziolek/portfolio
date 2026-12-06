@@ -53,13 +53,13 @@ const LINES = [
     more: 'Healthy body, healthy mind.',
   },
   {
-    // Filled from Spotify via /api/now-playing; placeholder until it loads.
     preview: 'Last song',
     needs: 'track',
     lead: ({ track }) =>
       track ? (
         <>
-          Last song I listened to was <a href={track.url}>{track.title}</a> by {track.artist}.
+          Last song I listened to was{' '}
+          {track.url ? <a href={track.url}>{track.title}</a> : track.title} by {track.artist}.
         </>
       ) : (
         'Last song I listened to was X by Y.'
