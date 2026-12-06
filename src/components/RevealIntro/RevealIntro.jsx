@@ -29,7 +29,7 @@ const LINES = [
     more: (
       <>
         Find me on IG on <a href='https://www.instagram.com/rafal.ziolek/'>@rafal.ziolek</a> and{' '}
-        <a href='https://www.instagram.com/notactualphotographer/'>@notactualphotographer</a>
+        <a href='https://www.instagram.com/notactualphotographer/'>@notactualphotographer</a>.
       </>
     ),
   },
@@ -39,7 +39,7 @@ const LINES = [
     preview: 'I am also',
     lead: 'I am also learning Japanese.',
     needs: 'level',
-    more: ({ level }) => `My current WaniKani level is ${level ?? FALLBACK_WANIKANI_LEVEL}`,
+    more: ({ level }) => `My current WaniKani level is ${level ?? FALLBACK_WANIKANI_LEVEL}.`,
   },
   { preview: 'Still wanna', lead: 'Still wanna do this? Ok.', emphasis: true },
   {

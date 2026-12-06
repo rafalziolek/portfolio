@@ -18,7 +18,7 @@ export const metadata = {
 const CONNECT = [
   { name: 'X', sep: ',', handle: '@rafal_ziolek', href: 'https://x.com/rafal_ziolek' },
   { name: 'Instagram', sep: ',', handle: '@rafal.ziolek', href: 'https://www.instagram.com/rafal.ziolek/' },
-  { name: 'Are.na', sep: '', handle: '@rafalziolek', href: 'https://www.are.na/rafalziolek' },
+  { name: 'Are.na', sep: ',', handle: '@rafalziolek', href: 'https://www.are.na/rafalziolek' },
 ];
 
 export default function Home() {
