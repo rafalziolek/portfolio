@@ -1,5 +1,8 @@
+import { cookies } from 'next/headers';
 import localFont from 'next/font/local';
 import RevealIntro from '@/components/RevealIntro/RevealIntro';
+import { REVEAL_COOKIE } from '@/components/RevealIntro/cookie';
+import { getNowPlaying, getWaniKaniLevel, within } from '@/helpers/live';
 import styles from './page.module.scss';
 
 const areal = localFont({
@@ -21,13 +24,23 @@ const CONNECT = [
   { name: 'Are.na', sep: '', handle: '@rafalziolek', href: 'https://www.are.na/rafal-ziolek' },
 ];
 
-export default function Home() {
+// Rendered per request: the reveal progress comes from a cookie, so a refresh
+// renders the already-revealed lines from the first byte.
+export const dynamic = 'force-dynamic';
+
+export default async function Home() {
+  const count = Number(cookies().get(REVEAL_COOKIE)?.value) || 1;
+  const [{ track }, { level }] = await Promise.all([
+    within(1500, getNowPlaying(), { track: null }),
+    within(1500, getWaniKaniLevel(), { level: null }),
+  ]);
+
   return (
     <main className={`${styles.page} ${areal.className}`}>
       <div className={styles.content}>
         <header className={styles.intro}>
           <h1 className={styles.heading}>Rafal J. Ziolek</h1>
-          <RevealIntro />
+          <RevealIntro initialCount={count} initialTrack={track} initialLevel={level} />
         </header>
         <section aria-labelledby='connect-heading' className={styles.connect}>
           <h2 id='connect-heading' className={styles.heading}>Connect</h2>
