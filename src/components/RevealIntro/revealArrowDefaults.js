@@ -11,6 +11,6 @@ export const REVEAL_ARROW_DEFAULTS = {
 };
 
 export const TYPE_DEFAULTS = {
-  headingWeight: 530,
+  headingWeight: 650,
   bodyWeight: 400,
 };
