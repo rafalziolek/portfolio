@@ -54,6 +54,15 @@
   text-underline-position: from-font;
 }
 
+// A link or underlined span in a revealed line: its words carry the underline
+// (see splitWords), so it fades in word by word with the text.
+.list .splitUnderline { text-decoration: none; }
+
+.wordUnderline {
+  text-decoration: underline 1px;
+  text-underline-position: from-font;
+}
+
 .revealRow {
   position: relative;
 }

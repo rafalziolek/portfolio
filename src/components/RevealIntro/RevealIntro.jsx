@@ -74,27 +74,37 @@ const LINES = [
 ];
 
 // Wrap every word of a rich line in its own span, numbering them in reading
-// order. Words before `skip` (the ones the hover preview already showed) are
-// left plain so they don't animate; the rest fade in one after another. The
-// line keeps its real links and underlines the whole time, and the spans
-// stay put on later renders, so nothing replays or swaps out.
-function splitWords(node, state) {
+// order. Words before `skip` (the ones the hover preview already showed) don't
+// animate; the rest fade in one after another, and the spans stay put on later
+// renders, so nothing replays or swaps out.
+// Inside a link (or an underlined span) the underline moves from the link onto
+// each word, so it fades in with its word instead of showing up first. Each
+// word keeps its trailing space, so the underline stays continuous.
+function splitWords(node, state, underlined = false) {
   if (typeof node === 'string') {
-    return node.split(/(\s+)/).map((part, i) => {
-      if (!part || /^\s+$/.test(part)) return part;
+    return node.split(/(?<=\s)(?=\S)/).map((part, i) => {
+      if (!/\S/.test(part)) return part;
       const n = state.n++;
-      if (n < state.skip) return part;
+      const still = n < state.skip;
+      if (still && !underlined) return part;
+      const className = [still ? null : styles.word, underlined ? styles.wordUnderline : null]
+        .filter(Boolean)
+        .join(' ');
       return (
-        <span key={`w${n}-${i}`} className={styles.word} style={{ '--i': n - state.skip }}>
+        <span key={`w${n}-${i}`} className={className} style={still ? undefined : { '--i': n - state.skip }}>
           {part}
         </span>
       );
     });
   }
-  if (Array.isArray(node)) return node.map((child) => splitWords(child, state));
+  if (Array.isArray(node)) return node.map((child) => splitWords(child, state, underlined));
   if (isValidElement(node)) {
+    const isUnderlined = node.type === 'a' || node.props.className === styles.underline;
     const children = Children.toArray(node.props.children);
-    return cloneElement(node, undefined, ...children.map((child) => splitWords(child, state)));
+    const props = isUnderlined
+      ? { className: [node.props.className, styles.splitUnderline].filter(Boolean).join(' ') }
+      : undefined;
+    return cloneElement(node, props, ...children.map((child) => splitWords(child, state, underlined || isUnderlined)));
   }
   return node;
 }
