@@ -217,7 +217,7 @@ export default function RevealIntro() {
     const skip = previewShown ? LINES[count].preview.split(' ').length : 0;
     setSkips((prev) => ({ ...prev, [count]: skip }));
     setCount((c) => Math.min(c + 1, LINES.length));
-    setJustRevealed(true);
+    setJustRevealed(hovering);
   };
 
   const keyRef = useRef({});
