@@ -16,9 +16,9 @@ export const metadata = {
 };
 
 const CONNECT = [
-  { label: 'X,', handle: '@rafal_ziolek', href: 'https://x.com/rafal_ziolek' },
-  { label: 'Instagram,', handle: '@rafal.ziolek', href: 'https://www.instagram.com/rafal.ziolek/' },
-  { label: 'Are.na', handle: '@rafalziolek', href: 'https://www.are.na/rafal-ziolek' },
+  { name: 'X', sep: ',', handle: '@rafal_ziolek', href: 'https://x.com/rafal_ziolek' },
+  { name: 'Instagram', sep: ',', handle: '@rafal.ziolek', href: 'https://www.instagram.com/rafal.ziolek/' },
+  { name: 'Are.na', sep: '', handle: '@rafalziolek', href: 'https://www.are.na/rafal-ziolek' },
 ];
 
 export default function Home() {
@@ -32,11 +32,10 @@ export default function Home() {
         <section aria-labelledby='connect-heading' className={styles.connect}>
           <h2 id='connect-heading' className={styles.heading}>Connect</h2>
           <ul className={styles.links}>
-            {CONNECT.map(({ label, handle, href }) => (
+            {CONNECT.map(({ name, sep, handle, href }) => (
               <li key={href}>
-                <a href={href}>
-                  {label} <span className={styles.muted}>{handle}</span>
-                </a>
+                <a href={href}>{name}</a>
+                {sep} <span className={styles.muted}>{handle}</span>
               </li>
             ))}
           </ul>
