@@ -139,8 +139,9 @@ function LineContent({ line, live }) {
 // Reveal progress lives in the client JS module: it survives navigating
 // within the site (e.g. to /listening-history and back), so the first render
 // on return already has the revealed lines. A refresh starts over.
-// The phone button's label after each click; the last one sticks.
-const MORE_LABELS = ['Read more', 'More', 'More', 'Mooore', 'Moar!!'];
+// The phone button's label for each click, in order; the Moar run starts on
+// the click that reveals "Still wanna do this? Ok.". The last one sticks.
+const MORE_LABELS = ['Read more', 'More', 'Keep going', 'Mooore', 'Moooooore', 'Moar!', 'Moar!!', 'Moar!!!'];
 
 // Matches the 640px breakpoint in the SCSS.
 const isPhone = () => window.matchMedia('(max-width: 640px)').matches;
