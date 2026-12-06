@@ -153,7 +153,8 @@
 }
 
 
-// Alternative indicator: the Enter key glyph, blinking like a terminal cursor.
+// Alternative indicator: the Enter key glyph. It idles by breathing (a slow
+// fade between --min-opacity and full) or blinking like a terminal cursor.
 .enterKey {
   display: block;
   width: 100%;
@@ -161,13 +162,22 @@
   line-height: 12.54px;
   text-align: center;
   transform-origin: 50% 50%;
-  animation: enter-blink 1.06s steps(1, end) infinite;
+  animation: enter-breathe var(--period, 2.4s) ease-in-out infinite;
+
+  &[data-animation='blinking'] {
+    animation: enter-blink var(--period, 1.06s) steps(1, end) infinite;
+  }
+}
+
+@keyframes enter-breathe {
+  50% { opacity: var(--min-opacity, 0.2); }
 }
 
 @keyframes enter-blink {
-  50% { opacity: 0; }
+  50% { opacity: var(--min-opacity, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .enterKey { animation: none; }
+  .enterKey,
+  .enterKey[data-animation='blinking'] { animation: none; }
 }
