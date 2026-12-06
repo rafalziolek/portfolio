@@ -80,7 +80,7 @@ function stackStyle(depth) {
   }
   // In front: grow towards the viewer, drop a little and vanish quickly.
   const ahead = -depth;
-  return { scale: 1 + ahead * 0.45, y: ahead * 40, opacity: Math.max(0, 1 - ahead * 1.25) };
+  return { scale: 1 + ahead * 0.18, y: ahead * 24, opacity: Math.max(0, 1 - ahead * 1.25) };
 }
 
 function StackCover({ timelinePosition, track }) {
