@@ -56,3 +56,12 @@
 @media (pointer: coarse) and (min-width: 641px) {
   .links li { min-height: 44px; }
 }
+
+:global(html):has(.page),
+:global(html):has(.page) :global(body) {
+  background: #fff;
+
+  @media (prefers-color-scheme: dark) {
+    background: #000;
+  }
+}
