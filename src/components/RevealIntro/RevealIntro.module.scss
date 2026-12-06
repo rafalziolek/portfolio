@@ -165,10 +165,10 @@
     align-items: center;
     gap: 6px;
     width: auto;
-    height: var(--pill-height, 32px);
+    height: var(--pill-height, 34px);
     min-height: 0;
-    padding: 0 var(--pill-padding-right, 12px) 0 var(--pill-padding-left, 8px);
-    border-radius: var(--pill-radius, 3px);
+    padding: 0 var(--pill-padding-right, 14px) 0 var(--pill-padding-left, 10px);
+    border-radius: var(--pill-radius, 6px);
     color: var(--portfolio-text);
     background: oklch(92.3% 0.003 48.717);
     font-size: 13px;

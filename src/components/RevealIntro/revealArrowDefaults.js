@@ -16,8 +16,8 @@ export const TYPE_DEFAULTS = {
 };
 
 export const PILL_DEFAULTS = {
-  height: 32,
-  paddingLeft: 8,
-  paddingRight: 12,
-  radius: 3,
+  height: 34,
+  paddingLeft: 10,
+  paddingRight: 14,
+  radius: 6,
 };
