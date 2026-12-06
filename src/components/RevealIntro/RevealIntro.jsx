@@ -201,7 +201,7 @@ export default function RevealIntro() {
       },
       period: [2.4, 0.4, 6, 0.1],
       minOpacity: [0.2, 0, 1, 0.05],
-      returnScale: [0.1, 0, 0.4, 0.01],
+      returnScale: [0.15, 0, 0.4, 0.01],
       play: { type: 'action', label: 'Play' },
     },
     { persist: true, onAction: (path) => path === 'play' && playArrowRef.current() }
