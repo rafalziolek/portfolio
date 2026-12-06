@@ -2,6 +2,7 @@
 
 import { Children, cloneElement, isValidElement, useEffect, useRef, useState } from 'react';
 import { animate, motion, useReducedMotion } from 'framer-motion';
+import Link from 'next/link';
 import { DialRoot, useDialKit } from 'dialkit';
 import 'dialkit/styles.css';
 import styles from './RevealIntro.module.scss';
@@ -69,7 +70,7 @@ const LINES = [
       ),
     more: (
       <>
-        You can also <a href='/listening-history'>check my log</a> here lol
+        You can also <Link href='/listening-history'>check my log</Link> here lol
       </>
     ),
   },
@@ -101,7 +102,7 @@ function splitWords(node, state, underlined = false) {
   }
   if (Array.isArray(node)) return node.map((child) => splitWords(child, state, underlined));
   if (isValidElement(node)) {
-    const isUnderlined = node.type === 'a' || node.props.className === styles.underline;
+    const isUnderlined = node.type === 'a' || node.type === Link || node.props.className === styles.underline;
     const children = Children.toArray(node.props.children);
     const props = isUnderlined
       ? { className: [node.props.className, styles.splitUnderline].filter(Boolean).join(' ') }
@@ -257,6 +258,7 @@ export default function RevealIntro() {
           layout={!reduceMotion}
           transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
           className={styles.revealRow}
+          data-next-emphasis={LINES[count].emphasis || undefined}
         >
           <button
             type='button'
