@@ -32,7 +32,9 @@
   hanging-punctuation: first last; // Safari only; harmless elsewhere
   animation: reveal 160ms ease-out both;
 
-  &[data-initial] { animation: none; }
+  // Initial line doesn't animate; a morphing line is animated by Torph.
+  &[data-initial],
+  &[data-morph] { animation: none; }
 
   a {
     text-decoration: underline 1px;
@@ -48,6 +50,16 @@
 
 .muted {
   color: var(--portfolio-muted);
+}
+
+.previewTone {
+  color: var(--portfolio-muted);
+}
+
+// Teased words brighten from the preview grey to the lead colour.
+.leadTone {
+  color: var(--portfolio-text);
+  transition: color 200ms ease-out;
 }
 
 .underline {
@@ -137,4 +149,18 @@
 @media (prefers-reduced-motion: reduce) {
   .line,
   .emphasis { animation: none; }
+}
+
+// Torph is built for single-line labels (inline-block + nowrap). Let a
+// morphing line wrap like normal paragraph text.
+.line[data-morph],
+.emphasis[data-morph] {
+  :global([torph-root]) {
+    display: inline;
+    white-space: normal;
+  }
+
+  :global([torph-text]) {
+    white-space: pre-wrap;
+  }
 }
