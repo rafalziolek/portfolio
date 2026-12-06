@@ -57,51 +57,81 @@
 
 .revealRow {
   position: relative;
-  height: 26px; // one line at the design's snug leading
 }
 
+// The whole row is the button: hovering it teases the next line's first
+// words, clicking anywhere on it reveals the full line.
 .reveal {
+  display: block;
+  width: 100%;
+  min-height: 26px; // one line at the design's snug leading
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  line-height: 26px;
+  text-align: left;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: none;
+
+    .dot {
+      outline: 2px solid var(--portfolio-accent);
+      outline-offset: 3px;
+    }
+  }
+
+  &:hover .dot { scale: 1.1; }
+  &:active .dot { scale: 0.95; }
+
+  &:hover .preview,
+  &:focus-visible .preview {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.dot {
   position: absolute;
   top: 50%;
   left: -34px;
-  translate: 0 -50%;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 20px;
   height: 20px;
-  padding: 0;
-  border: 0;
+  margin-top: -10px;
   border-radius: 999px;
   color: #000;
   background: var(--portfolio-accent);
-  font: inherit;
   font-size: 15px;
   font-weight: 700;
   font-variation-settings: 'wght' 700;
   line-height: 1;
-  cursor: pointer;
   transition: scale 150ms ease-out;
 
-  // Enlarge the hit area without changing the 20px dot.
+  // Bigger hit area for the dot itself, which sits outside the row.
   &::after {
     content: '';
     position: absolute;
     inset: -12px;
   }
-
-  &:hover { scale: 1.1; }
-  &:active { scale: 0.95; }
-
-  &:focus-visible {
-    outline: 2px solid var(--portfolio-accent);
-    outline-offset: 3px;
-  }
 }
 
-// Not enough room for the hanging button on small screens.
+.preview {
+  display: inline-block;
+  color: var(--portfolio-muted);
+  opacity: 0;
+  translate: -4px 0;
+  transition: opacity 120ms ease-out, translate 120ms ease-out;
+}
+
+// Not enough room for the hanging dot on small screens.
 @media (max-width: 640px) {
-  .reveal { left: 0; }
+  .dot { left: 0; }
+  .preview { padding-left: 30px; }
 }
 
 @keyframes reveal {
@@ -112,5 +142,6 @@
 @media (prefers-reduced-motion: reduce) {
   .line,
   .emphasis { animation: none; }
-  .reveal { transition: none; }
+  .dot,
+  .preview { transition: none; }
 }
