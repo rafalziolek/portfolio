@@ -3,6 +3,7 @@
 import { Children, cloneElement, isValidElement, useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import styles from './RevealIntro.module.scss';
+import { REVEAL_COOKIE } from './cookie';
 
 // Each entry is one paragraph of the intro. `lead` is the bright part,
 // `more` is the muted follow-up, `preview` is the tease shown on hover
@@ -121,14 +122,13 @@ function LineContent({ line, live }) {
   );
 }
 
-// Lives in the client JS module, so it survives client-side navigation
-// (e.g. to /listening-history and back) and the first render after coming
-// back already has the revealed lines: no default-state flash. A hard refresh
-// starts over.
-const store = { count: 1, track: null, level: null };
+// Reveal progress. The server reads the cookie so a refresh renders the right
+// lines straight away; the module store survives client-side navigation
+// (e.g. to /listening-history and back) so the first render is right there too.
+const store = { count: null, track: null, level: null };
 
-export default function RevealIntro() {
-  const [count, setCount] = useState(() => store.count);
+export default function RevealIntro({ initialCount = 1, initialTrack = null, initialLevel = null }) {
+  const [count, setCount] = useState(() => Math.min(store.count ?? initialCount, LINES.length));
   const [justRevealed, setJustRevealed] = useState(false);
   const [hovering, setHovering] = useState(false);
   // For each revealed line: how many leading words were already on screen
@@ -136,14 +136,16 @@ export default function RevealIntro() {
   const [skips, setSkips] = useState({});
   const done = count >= LINES.length;
   const reduceMotion = useReducedMotion();
-  const [track, setTrack] = useState(() => store.track);
-  const [level, setLevel] = useState(() => store.level);
+  const [track, setTrack] = useState(() => store.track ?? initialTrack);
+  const [level, setLevel] = useState(() => store.level ?? initialLevel);
   const live = { track, level };
   // Lines already shown on a previous visit render statically (no word animation).
-  const [restored] = useState(() => store.count);
+  const [restored] = useState(() => count);
 
   useEffect(() => {
     Object.assign(store, { count, track, level });
+    // Session cookie (no max-age): cleared when the browser closes.
+    document.cookie = `${REVEAL_COOKIE}=${count}; path=/; SameSite=Lax`;
   }, [count, track, level]);
 
   useEffect(() => {

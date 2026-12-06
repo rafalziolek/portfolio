@@ -1,24 +1,15 @@
 import { NextResponse } from 'next/server';
+import { getWaniKaniLevel } from '@/helpers/live';
 
-// Rafal's current WaniKani level. The read-only API token lives in
-// WANIKANI_API_TOKEN (.env.local / Vercel) and never reaches the browser.
+// The token never reaches the browser; only the level does.
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
-  const token = process.env.WANIKANI_API_TOKEN;
-  if (!token) return NextResponse.json({ level: null, reason: 'not-configured' });
-
   try {
-    const res = await fetch('https://api.wanikani.com/v2/user', {
-      headers: { Authorization: `Bearer ${token}`, 'Wanikani-Revision': '20170710' },
-      cache: 'no-store',
+    const body = await getWaniKaniLevel();
+    return NextResponse.json(body, {
+      headers: body.level ? { 'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400' } : {},
     });
-    if (!res.ok) throw new Error(`user ${res.status}`);
-    const { data } = await res.json();
-    return NextResponse.json(
-      { level: data.level },
-      { headers: { 'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400' } }
-    );
   } catch (error) {
     console.error('wanikani:', error.message);
     return NextResponse.json({ level: null, reason: 'error' }, { status: 502 });
