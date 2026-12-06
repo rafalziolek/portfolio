@@ -53,7 +53,6 @@ $fade-mask: linear-gradient(
   overflow: hidden;
 
   @media (max-width: 767px) {
-    top: 42%;
     width: 180px;
     height: 180px;
     margin: -90px 0 0 -90px;
@@ -70,7 +69,7 @@ $fade-mask: linear-gradient(
 .list {
   position: absolute;
   top: 50%;
-  right: 0;
+  right: 72px; // clear of the close button
   left: calc(50% + 133px);
   height: 100svh;
   translate: 0 -50%;
@@ -80,9 +79,9 @@ $fade-mask: linear-gradient(
   // Phones: the list sits under the cover, the current track at its bottom and
   // older plays stacking up towards the cover, fading out before they reach it.
   @media (max-width: 767px) {
-    top: calc(42% + 106px);
+    top: calc(50% + 106px);
     right: 16px;
-    bottom: var(--space-8);
+    bottom: 48px;
     left: 16px;
     height: auto;
     translate: none;
@@ -172,27 +171,27 @@ $fade-mask: linear-gradient(
   color: var(--portfolio-muted);
 }
 
-// The homepage column: name (back home) and the page title, 80px from the top.
+// Same look as the homepage (type, colours, light/dark, links).
 .page {
   @include portfolio-theme.theme;
 }
 
-.header {
+// Top-right close: back to the homepage. 44px hit area around a 14px cross.
+.close {
   position: fixed;
-  top: var(--space-8);
-  left: 50%;
+  top: 16px;
+  right: 16px;
   z-index: 90;
-  width: min(100% - 32px, 530px);
-  translate: -50% 0;
-  pointer-events: none;
-
-  > * { pointer-events: auto; }
-}
-
-.heading {
-  @include portfolio-theme.heading;
-}
-
-.muted {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   color: var(--portfolio-muted);
+
+  &:hover { color: var(--portfolio-text); }
+
+  &:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: -6px;
+  }
 }
