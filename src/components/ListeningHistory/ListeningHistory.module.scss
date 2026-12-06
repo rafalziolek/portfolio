@@ -71,7 +71,7 @@ $fade-mask: linear-gradient(
   position: absolute;
   top: 50%;
   right: 72px; // clear of the close button
-  left: calc(50% + 117px + var(--space-5)); // half the cover + 32px gap
+  left: calc(50% + 117px + var(--space-7)); // half the cover + 64px gap
   height: 100svh;
   translate: 0 -50%;
   mask-image: $fade-mask;
@@ -155,7 +155,7 @@ $fade-mask: linear-gradient(
 .playedAt {
   position: absolute;
   top: calc(50% - 0.75em);
-  right: calc(50% + 117px + var(--space-5)); // half the cover + 32px gap
+  right: calc(50% + 117px + var(--space-7)); // half the cover + 64px gap
   color: var(--portfolio-muted);
   white-space: nowrap;
 
