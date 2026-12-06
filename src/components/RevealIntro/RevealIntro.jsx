@@ -1,6 +1,6 @@
 'use client';
 
-import { Children, cloneElement, isValidElement, useEffect, useState } from 'react';
+import { Children, cloneElement, isValidElement, useEffect, useLayoutEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import styles from './RevealIntro.module.scss';
 
@@ -121,6 +121,11 @@ function LineContent({ line, live }) {
   );
 }
 
+// Remember how far the intro was revealed (and the live data) for this tab,
+// so coming back from another page doesn't start over.
+const STORAGE_KEY = 'intro-reveal';
+const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
 export default function RevealIntro() {
   const [count, setCount] = useState(1);
   const [justRevealed, setJustRevealed] = useState(false);
@@ -133,6 +138,30 @@ export default function RevealIntro() {
   const [track, setTrack] = useState(null);
   const [level, setLevel] = useState(null);
   const live = { track, level };
+  // Lines restored from a previous visit render statically (no word animation).
+  const [restored, setRestored] = useState(1);
+  const [hydrated, setHydrated] = useState(false);
+
+  useIsoLayoutEffect(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY));
+      if (saved) {
+        const n = Math.min(Math.max(saved.count ?? 1, 1), LINES.length);
+        setCount(n);
+        setRestored(n);
+        if (saved.track) setTrack(saved.track);
+        if (saved.level) setLevel(saved.level);
+      }
+    } catch {}
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ count, track, level }));
+    } catch {}
+  }, [hydrated, count, track, level]);
 
   useEffect(() => {
     fetch('/api/now-playing')
@@ -154,14 +183,14 @@ export default function RevealIntro() {
             className={line.emphasis ? styles.emphasis : styles.line}
             data-initial={i === 0 || undefined}
           >
-            {i === 0 ? <LineContent line={line} live={live} /> : <RevealedLine line={line} skip={skips[i] ?? 0} live={live} />}
+            {i < restored ? <LineContent line={line} live={live} /> : <RevealedLine line={line} skip={skips[i] ?? 0} live={live} />}
           </li>
         ))}
       </ol>
       {!done && (
         // `layout` glides the button to its new spot as each line pushes it down.
         <motion.div
-          layout={!reduceMotion}
+          layout={hydrated && !reduceMotion}
           transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
           className={styles.revealRow}
         >
