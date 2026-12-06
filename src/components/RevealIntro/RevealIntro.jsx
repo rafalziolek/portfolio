@@ -191,6 +191,14 @@ export default function RevealIntro() {
   };
 
   const pinBottomRef = useRef(false);
+  const [phone, setPhone] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 640px)');
+    const update = () => setPhone(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
   const atBottom = () =>
     window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
   useLayoutEffect(() => {
@@ -281,7 +289,7 @@ export default function RevealIntro() {
       {!done && (
 
         <motion.div
-          layout={!reduceMotion}
+          layout={!reduceMotion && !phone}
           transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
           className={styles.revealRow}
           data-next-emphasis={LINES[count].emphasis || undefined}
