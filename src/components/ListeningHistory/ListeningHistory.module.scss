@@ -50,7 +50,6 @@ $fade-mask: linear-gradient(
   width: 234px;
   height: 234px;
   margin: -117px 0 0 -117px;
-  overflow: hidden;
 
   @media (max-width: 767px) {
     width: 180px;
@@ -62,6 +61,8 @@ $fade-mask: linear-gradient(
 .coverLayer {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  will-change: transform, opacity;
 }
 
 .coverImage { object-fit: cover; }
@@ -147,6 +148,23 @@ $fade-mask: linear-gradient(
 
 .trackMeta {
   flex-shrink: 0;
+}
+
+// When the current track was played, mirroring the list on the other side of
+// the cover (on phones, above the stack of older covers).
+.playedAt {
+  position: absolute;
+  top: calc(50% - 0.75em);
+  right: calc(50% + 133px);
+  color: var(--portfolio-muted);
+  white-space: nowrap;
+
+  @media (max-width: 767px) {
+    top: calc(50% - 200px - 1.5em);
+    right: auto;
+    left: 50%;
+    translate: -50% 0;
+  }
 }
 
 .status {
