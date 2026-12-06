@@ -119,6 +119,7 @@ const LIVE = {
   level: { url: '/api/wanikani', pick: (data) => data?.level },
 };
 const PREFETCH_AHEAD = 2;
+const EARLY_TAPS = `window.__revealTaps=0;document.addEventListener('click',function(e){if(!window.__revealReady&&e.target.closest&&e.target.closest('[aria-controls="intro-lines"]'))window.__revealTaps++},true);`;
 
 export default function RevealIntro() {
   const [count, setCount] = useState(() => Math.min(store.count ?? 1, LINES.length));
@@ -205,6 +206,14 @@ export default function RevealIntro() {
     window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
   useLayoutEffect(() => {
     if (isPhone()) window.scrollTo(0, document.documentElement.scrollHeight);
+  }, []);
+  useEffect(() => {
+    window.__revealReady = true;
+    const taps = window.__revealTaps || 0;
+    window.__revealTaps = 0;
+    if (!taps) return;
+    pinBottomRef.current = isPhone();
+    setCount((c) => Math.min(c + taps, LINES.length));
   }, []);
   useLayoutEffect(() => {
     if (!pinBottomRef.current) return;
@@ -313,6 +322,7 @@ export default function RevealIntro() {
 
   return (
     <div className={styles.intro}>
+      <script dangerouslySetInnerHTML={{ __html: EARLY_TAPS }} />
       <ol
         id='intro-lines'
         role='list'
