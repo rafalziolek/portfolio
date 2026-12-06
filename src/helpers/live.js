@@ -32,10 +32,3 @@ export async function getWaniKaniLevel() {
   return { level: data.level };
 }
 
-// Resolve to `fallback` instead of failing or holding up the page.
-export function within(ms, promise, fallback) {
-  return Promise.race([
-    promise.catch(() => fallback),
-    new Promise((resolve) => setTimeout(() => resolve(fallback), ms)),
-  ]);
-}

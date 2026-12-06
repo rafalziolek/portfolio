@@ -3,7 +3,6 @@
 import { Children, cloneElement, isValidElement, useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import styles from './RevealIntro.module.scss';
-import { REVEAL_COOKIE } from './cookie';
 
 // Each entry is one paragraph of the intro. `lead` is the bright part,
 // `more` is the muted follow-up, `preview` is the tease shown on hover
@@ -42,6 +41,7 @@ const LINES = [
     // Level comes from WaniKani via /api/wanikani; 5 until it loads.
     preview: 'I am also',
     lead: 'I am also learning Japanese.',
+    needs: 'level',
     more: ({ level }) => `My current WaniKani level is ${level ?? 5}`,
   },
   { preview: 'Still wanna', lead: 'Still wanna do this? Ok.', emphasis: true },
@@ -56,6 +56,7 @@ const LINES = [
   {
     // Filled from Spotify via /api/now-playing; placeholder until it loads.
     preview: 'Last song',
+    needs: 'track',
     lead: ({ track }) =>
       track ? (
         <>
@@ -122,13 +123,21 @@ function LineContent({ line, live }) {
   );
 }
 
-// Reveal progress. The server reads the cookie so a refresh renders the right
-// lines straight away; the module store survives client-side navigation
-// (e.g. to /listening-history and back) so the first render is right there too.
-const store = { count: null, track: null, level: null };
+// Reveal progress lives in the client JS module: it survives navigating
+// within the site (e.g. to /listening-history and back), so the first render
+// on return already has the revealed lines. A refresh starts over.
+const store = { count: null, track: null, level: null, requested: new Set() };
 
-export default function RevealIntro({ initialCount = 1, initialTrack = null, initialLevel = null }) {
-  const [count, setCount] = useState(() => Math.min(store.count ?? initialCount, LINES.length));
+// Live data, fetched just in time: when a line that needs it is one or two
+// clicks away, so it's there by the time the line is revealed.
+const LIVE = {
+  track: { url: '/api/now-playing', pick: (data) => data?.track },
+  level: { url: '/api/wanikani', pick: (data) => data?.level },
+};
+const PREFETCH_AHEAD = 2;
+
+export default function RevealIntro() {
+  const [count, setCount] = useState(() => Math.min(store.count ?? 1, LINES.length));
   const [justRevealed, setJustRevealed] = useState(false);
   const [hovering, setHovering] = useState(false);
   // For each revealed line: how many leading words were already on screen
@@ -136,28 +145,35 @@ export default function RevealIntro({ initialCount = 1, initialTrack = null, ini
   const [skips, setSkips] = useState({});
   const done = count >= LINES.length;
   const reduceMotion = useReducedMotion();
-  const [track, setTrack] = useState(() => store.track ?? initialTrack);
-  const [level, setLevel] = useState(() => store.level ?? initialLevel);
+  const [track, setTrack] = useState(() => store.track);
+  const [level, setLevel] = useState(() => store.level);
   const live = { track, level };
   // Lines already shown on a previous visit render statically (no word animation).
   const [restored] = useState(() => count);
 
   useEffect(() => {
     Object.assign(store, { count, track, level });
-    // Session cookie (no max-age): cleared when the browser closes.
-    document.cookie = `${REVEAL_COOKIE}=${count}; path=/; SameSite=Lax`;
   }, [count, track, level]);
 
   useEffect(() => {
-    fetch('/api/now-playing')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => data?.track && setTrack(data.track))
-      .catch(() => {});
-    fetch('/api/wanikani')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data) => data?.level && setLevel(data.level))
-      .catch(() => {});
-  }, []);
+    const setters = { track: setTrack, level: setLevel };
+    LINES.forEach((line, i) => {
+      const key = line.needs;
+      // Line i is revealed after (i - count + 1) more clicks.
+      if (!key || i - count + 1 > PREFETCH_AHEAD || store.requested.has(key)) return;
+      store.requested.add(key);
+      fetch(LIVE[key].url)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          const value = LIVE[key].pick(data);
+          if (value) {
+            store[key] = value;
+            setters[key](value);
+          } else store.requested.delete(key);
+        })
+        .catch(() => store.requested.delete(key));
+    });
+  }, [count]);
 
   return (
     <div className={styles.intro}>
