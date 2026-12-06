@@ -7,11 +7,14 @@
   --portfolio-accent: #0092e7;
   --areal-dark-mode: 0;
   color-scheme: light;
+  // Bottom-anchored: the block sits at the foot of the window and each
+  // revealed line pushes the earlier ones upward.
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
   min-height: 100svh;
-  // Top-anchored so revealing lines grows the page downward.
-  padding: clamp(64px, 20svh, 224px) 16px 64px;
+  padding: var(--space-7) 16px; // 64px
   color: var(--portfolio-text);
   background: var(--portfolio-background);
   font-size: 19px;
