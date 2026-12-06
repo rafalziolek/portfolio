@@ -298,6 +298,7 @@ export default function RevealIntro() {
             type='button'
             className={styles.reveal}
             onClick={reveal}
+            onMouseDown={(event) => event.preventDefault()}
             onPointerDown={(event) => event.button === 0 && pressArrow()}
             onPointerUp={releaseArrow}
             onPointerCancel={releaseArrow}
