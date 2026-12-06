@@ -37,5 +37,4 @@ export const toTrack = (item) =>
     title: item.name,
     artist: item.artists.map((a) => a.name).join(', '),
     url: item.external_urls?.spotify ?? null,
-    cover: item.album?.images?.[0]?.url ?? null,
   };

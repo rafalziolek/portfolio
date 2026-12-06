@@ -2,7 +2,6 @@
 
 import { Children, cloneElement, isValidElement, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { animate, motion, useReducedMotion } from 'motion/react';
-import Link from 'next/link';
 import { DialRoot, useDialKit } from 'dialkit';
 import 'dialkit/styles.css';
 import styles from './RevealIntro.module.scss';
@@ -93,7 +92,7 @@ function splitWords(node, state, underlined = false) {
   }
   if (Array.isArray(node)) return node.map((child) => splitWords(child, state, underlined));
   if (isValidElement(node)) {
-    const isUnderlined = node.type === 'a' || node.type === Link || node.props.className === styles.underline;
+    const isUnderlined = node.type === 'a' || node.props.className === styles.underline;
     const children = Children.toArray(node.props.children);
     const props = isUnderlined
       ? { className: [node.props.className, styles.splitUnderline].filter(Boolean).join(' ') }
@@ -349,7 +348,6 @@ export default function RevealIntro() {
           <li
             key={i}
             className={line.emphasis ? styles.emphasis : styles.line}
-            data-initial={i === 0 || undefined}
           >
             {i < restored ? <LineContent line={line} live={live} /> : <RevealedLine line={line} skip={skips[i] ?? 0} live={live} />}
           </li>
