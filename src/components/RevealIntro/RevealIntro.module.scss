@@ -169,6 +169,13 @@
   &[data-animation='blinking'] {
     animation: enter-blink var(--period, 1.06s) steps(1, end) infinite;
   }
+
+  // Pressed: full opacity right away, whatever point the cycle is at.
+  &[data-pressed],
+  &[data-pressed][data-animation='blinking'] {
+    animation: none;
+    opacity: 1;
+  }
 }
 
 @keyframes enter-breathe {

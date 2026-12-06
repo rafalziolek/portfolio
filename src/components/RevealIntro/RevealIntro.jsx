@@ -210,8 +210,15 @@ export default function RevealIntro() {
   const pressedRef = useRef(false);
   const pressArrow = () => {
     const el = arrowRef.current;
-    // The ⏎ icon just blinks; the press animation is only for the arrow.
-    if (!el || reduceMotion || pressedRef.current || arrow.icon === 'enter') return;
+    if (!el || pressedRef.current) return;
+    // The Return icon has no press animation: it just holds at full opacity
+    // while pressed, and its cycle restarts from full on release.
+    if (arrow.icon === 'enter') {
+      pressedRef.current = true;
+      el.setAttribute('data-pressed', '');
+      return;
+    }
+    if (reduceMotion) return;
     pressedRef.current = true;
     const { variant, amount, press } = arrow;
     const peak =
@@ -227,6 +234,10 @@ export default function RevealIntro() {
     const el = arrowRef.current;
     if (!el || !pressedRef.current) return;
     pressedRef.current = false;
+    if (el.hasAttribute('data-pressed')) {
+      el.removeAttribute('data-pressed');
+      return;
+    }
     animate(el, { scale: 1, scaleX: 1, scaleY: 1 }, arrow.spring);
   };
   playArrowRef.current = () => {
