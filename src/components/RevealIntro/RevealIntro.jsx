@@ -163,6 +163,36 @@ export default function RevealIntro() {
 
   // Click feedback on the arrow, tunable live in DialKit (dev only; the panel
   // isn't rendered in production, where the values below are the defaults).
+  // Focus and selection styles to compare (see _portfolio-theme.scss).
+  const look = useDialKit(
+    'Focus & selection',
+    {
+      focus: {
+        type: 'select',
+        options: [
+          { value: 'outline', label: 'Outline' },
+          { value: 'highlight', label: 'Highlight links' },
+          { value: 'ring', label: 'Accent ring' },
+        ],
+        default: 'outline',
+      },
+      selection: {
+        type: 'select',
+        options: [
+          { value: 'tint', label: 'Stone tint' },
+          { value: 'invert', label: 'Inverted' },
+          { value: 'accent', label: 'Blue tint' },
+        ],
+        default: 'tint',
+      },
+    },
+    { persist: true }
+  );
+  useEffect(() => {
+    document.documentElement.dataset.focus = look.focus;
+    document.documentElement.dataset.selection = look.selection;
+  }, [look.focus, look.selection]);
+
   const arrowRef = useRef(null);
   const playArrowRef = useRef(() => {});
   const arrow = useDialKit(

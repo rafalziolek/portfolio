@@ -97,8 +97,10 @@
     outline: none;
 
     .dot {
-      outline: 2px solid var(--portfolio-accent);
-      outline-offset: 3px;
+      outline: var(--focus-outline);
+      outline-offset: var(--focus-offset);
+      box-shadow: var(--focus-shadow);
+      border-radius: 2px;
     }
   }
 
@@ -183,8 +185,9 @@
   }
 
   .reveal:focus-visible .more {
-    outline: 2px solid var(--portfolio-accent);
-    outline-offset: 3px;
+    outline: var(--focus-outline);
+    outline-offset: var(--focus-offset);
+    box-shadow: var(--focus-shadow);
   }
 }
 
