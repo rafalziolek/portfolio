@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import styles from './RevealIntro.module.scss';
 
 // Each entry is one paragraph of the intro. `lead` is the bright part,
@@ -58,6 +59,7 @@ const LINES = [
 export default function RevealIntro() {
   const [count, setCount] = useState(1);
   const done = count >= LINES.length;
+  const reduceMotion = useReducedMotion();
 
   return (
     <div className={styles.intro}>
@@ -74,7 +76,12 @@ export default function RevealIntro() {
         ))}
       </ol>
       {!done && (
-        <div className={styles.revealRow}>
+        // `layout` glides the button to its new spot as each line pushes it down.
+        <motion.div
+          layout={!reduceMotion}
+          transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
+          className={styles.revealRow}
+        >
           <button
             type='button'
             className={styles.reveal}
@@ -84,7 +91,7 @@ export default function RevealIntro() {
           >
             <span aria-hidden='true'>→</span>
           </button>
-        </div>
+        </motion.div>
       )}
     </div>
   );

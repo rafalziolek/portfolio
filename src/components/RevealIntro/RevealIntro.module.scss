@@ -30,7 +30,7 @@
 .emphasis {
   text-wrap: pretty;
   hanging-punctuation: first last; // Safari only; harmless elsewhere
-  animation: reveal 320ms ease-out both;
+  animation: reveal 160ms ease-out both;
 
   &[data-initial] { animation: none; }
 
