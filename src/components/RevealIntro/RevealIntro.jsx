@@ -1,6 +1,6 @@
 'use client';
 
-import { Children, cloneElement, isValidElement, useEffect, useLayoutEffect, useState } from 'react';
+import { Children, cloneElement, isValidElement, useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import styles from './RevealIntro.module.scss';
 
@@ -121,13 +121,14 @@ function LineContent({ line, live }) {
   );
 }
 
-// Remember how far the intro was revealed (and the live data) for this tab,
-// so coming back from another page doesn't start over.
-const STORAGE_KEY = 'intro-reveal';
-const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+// Lives in the client JS module, so it survives client-side navigation
+// (e.g. to /listening-history and back) and the first render after coming
+// back already has the revealed lines: no default-state flash. A hard refresh
+// starts over.
+const store = { count: 1, track: null, level: null };
 
 export default function RevealIntro() {
-  const [count, setCount] = useState(1);
+  const [count, setCount] = useState(() => store.count);
   const [justRevealed, setJustRevealed] = useState(false);
   const [hovering, setHovering] = useState(false);
   // For each revealed line: how many leading words were already on screen
@@ -135,33 +136,15 @@ export default function RevealIntro() {
   const [skips, setSkips] = useState({});
   const done = count >= LINES.length;
   const reduceMotion = useReducedMotion();
-  const [track, setTrack] = useState(null);
-  const [level, setLevel] = useState(null);
+  const [track, setTrack] = useState(() => store.track);
+  const [level, setLevel] = useState(() => store.level);
   const live = { track, level };
-  // Lines restored from a previous visit render statically (no word animation).
-  const [restored, setRestored] = useState(1);
-  const [hydrated, setHydrated] = useState(false);
-
-  useIsoLayoutEffect(() => {
-    try {
-      const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY));
-      if (saved) {
-        const n = Math.min(Math.max(saved.count ?? 1, 1), LINES.length);
-        setCount(n);
-        setRestored(n);
-        if (saved.track) setTrack(saved.track);
-        if (saved.level) setLevel(saved.level);
-      }
-    } catch {}
-    setHydrated(true);
-  }, []);
+  // Lines already shown on a previous visit render statically (no word animation).
+  const [restored] = useState(() => store.count);
 
   useEffect(() => {
-    if (!hydrated) return;
-    try {
-      sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ count, track, level }));
-    } catch {}
-  }, [hydrated, count, track, level]);
+    Object.assign(store, { count, track, level });
+  }, [count, track, level]);
 
   useEffect(() => {
     fetch('/api/now-playing')
@@ -190,7 +173,7 @@ export default function RevealIntro() {
       {!done && (
         // `layout` glides the button to its new spot as each line pushes it down.
         <motion.div
-          layout={hydrated && !reduceMotion}
+          layout={!reduceMotion}
           transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
           className={styles.revealRow}
         >
