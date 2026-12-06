@@ -1,0 +1,91 @@
+'use client';
+
+import { useState } from 'react';
+import styles from './RevealIntro.module.scss';
+
+// Each entry is one paragraph of the intro. `lead` is the bright part,
+// `more` is the muted follow-up. Links without a known URL render as
+// underlined text until one is added.
+const LINES = [
+  {
+    lead: (
+      <>
+        I&apos;m a software designer living in Warsaw, Poland. Currently building design systems at{' '}
+        <a href='https://www.netflix.com/'>Netflix</a>.
+      </>
+    ),
+  },
+  {
+    lead: "Previously I've spent time at Docplanner.",
+    more: (
+      <>
+        Worked on software for healthcare professionals and built Watson with{' '}
+        <span className={styles.underline}>great people</span>.
+      </>
+    ),
+  },
+  {
+    lead: 'I am also a photographer.',
+    more: (
+      <>
+        Find me on IG on <a href='https://www.instagram.com/rafal.ziolek/'>@rafal.ziolek</a> and{' '}
+        <a href='https://www.instagram.com/notactialphotographer/'>@notactialphotographer</a>
+      </>
+    ),
+  },
+  { lead: 'I have two cats.', more: 'Tesla and Newton.' },
+  { lead: 'I love to cook and bake.', more: 'Been focusing on Shokupans lately.' },
+  { lead: 'I am also learning Japanese.', more: 'My current WaniKani level is 5' },
+  { lead: 'Still wanna do this? Ok.', emphasis: true },
+  {
+    lead: 'I also work out and run.',
+    more: (
+      <>
+        You can even <span className={styles.underline}>check my log</span>.
+      </>
+    ),
+  },
+  {
+    lead: 'Last song I listened to was X by Y.',
+    more: (
+      <>
+        You can also <span className={styles.underline}>check my log</span> here lol
+      </>
+    ),
+  },
+];
+
+export default function RevealIntro() {
+  const [count, setCount] = useState(1);
+  const done = count >= LINES.length;
+
+  return (
+    <div className={styles.intro}>
+      <div id='intro-lines' aria-live='polite'>
+        {LINES.slice(0, count).map((line, i) => (
+          <p
+            key={i}
+            className={line.emphasis ? styles.emphasis : styles.line}
+            data-initial={i === 0 || undefined}
+          >
+            {line.lead}
+            {line.more && <span className={styles.muted}> {line.more}</span>}
+          </p>
+        ))}
+      </div>
+      {!done && (
+        <div className={styles.revealRow}>
+          <button
+            type='button'
+            className={styles.reveal}
+            onClick={() => setCount((c) => c + 1)}
+            aria-controls='intro-lines'
+            aria-label='Tell me more'
+          >
+            <span aria-hidden='true'>→</span>
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
