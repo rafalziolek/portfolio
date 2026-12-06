@@ -9,3 +9,7 @@ export const REVEAL_ARROW_DEFAULTS = {
   minOpacity: 0.35,
   returnScale: 0.34,
 };
+
+export const TYPE_DEFAULTS = {
+  headingWeight: 530,
+};

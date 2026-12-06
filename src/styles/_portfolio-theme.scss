@@ -53,6 +53,6 @@
 }
 
 @mixin heading {
-  font-weight: 530;
-  font-variation-settings: 'wght' 530, 'DRKM' var(--areal-dark-mode);
+  font-weight: var(--heading-wght, 530);
+  font-variation-settings: 'wght' var(--heading-wght, 530), 'DRKM' var(--areal-dark-mode);
 }

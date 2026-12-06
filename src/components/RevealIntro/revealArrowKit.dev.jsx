@@ -1,8 +1,9 @@
 'use client';
 
+import { useEffect } from 'react';
 import { DialRoot, useDialKit } from 'dialkit';
 import 'dialkit/styles.css';
-import { REVEAL_ARROW_DEFAULTS } from './revealArrowDefaults';
+import { REVEAL_ARROW_DEFAULTS, TYPE_DEFAULTS } from './revealArrowDefaults';
 
 const REVEAL_ARROW_SCHEMA = {
   variant: {
@@ -48,4 +49,16 @@ export function useRevealArrow(playArrowRef) {
 
 export function RevealDialRoot() {
   return <DialRoot position='bottom-right' />;
+}
+
+const TYPE_SCHEMA = {
+  headingWeight: [TYPE_DEFAULTS.headingWeight, 400, 700, 1],
+};
+
+export function TypeDial() {
+  const { headingWeight } = useDialKit('Type', TYPE_SCHEMA, { persist: true });
+  useEffect(() => {
+    document.documentElement.style.setProperty('--heading-wght', headingWeight);
+  }, [headingWeight]);
+  return null;
 }
