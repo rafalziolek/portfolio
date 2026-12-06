@@ -22,6 +22,15 @@
   line-height: 1.5;
 
   h1, h2 { font-size: inherit; }
+
+  // One link style for the whole page: thin underline, and grey links
+  // brighten to the main text colour on hover.
+  a {
+    text-decoration: underline 1px;
+    text-underline-position: from-font;
+
+    &:hover { color: var(--portfolio-text); }
+  }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -60,13 +69,10 @@
 
 .links {
   list-style: none;
-
-  a:hover .muted { color: var(--portfolio-text); }
 }
 
 .muted {
   color: var(--portfolio-muted);
-  transition: color 150ms ease-out;
 }
 
 @media (pointer: coarse) {
