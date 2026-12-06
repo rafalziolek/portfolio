@@ -1,5 +1,5 @@
 import localFont from 'next/font/local';
-import Link from 'next/link';
+import CloseButton from '@/components/ListeningHistory/CloseButton';
 import ListeningHistory from '@/components/ListeningHistory/ListeningHistory';
 import styles from '@/components/ListeningHistory/ListeningHistory.module.scss';
 
@@ -19,13 +19,8 @@ export const metadata = {
 export default function ListeningHistoryPage() {
   return (
     <div className={`${styles.page} ${areal.className}`}>
-      <header className={styles.header}>
-        <p className={styles.heading}>
-          <Link href='/'>Rafal J. Ziolek</Link>
-        </p>
-        <h1 className={styles.muted}>Listening history</h1>
-      </header>
       <ListeningHistory />
+      <CloseButton />
     </div>
   );
 }
