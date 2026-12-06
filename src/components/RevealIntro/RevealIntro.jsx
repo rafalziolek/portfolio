@@ -200,7 +200,8 @@ export default function RevealIntro() {
   const pressedRef = useRef(false);
   const pressArrow = () => {
     const el = arrowRef.current;
-    if (!el || reduceMotion || pressedRef.current) return;
+    // The ⏎ icon just blinks; the press animation is only for the arrow.
+    if (!el || reduceMotion || pressedRef.current || arrow.icon === 'enter') return;
     pressedRef.current = true;
     const { variant, amount, press } = arrow;
     const peak =
