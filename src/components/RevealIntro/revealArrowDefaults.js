@@ -7,5 +7,5 @@ export const REVEAL_ARROW_DEFAULTS = {
   animation: 'breathing',
   period: 2.1,
   minOpacity: 0.35,
-  returnScale: 0.14,
+  returnScale: 0.34,
 };
