@@ -7,12 +7,10 @@ import { components } from "@/components/MDXComponents/MDXComponents";
 import Grid from "@/components/Grid/Grid";
 import WatsonHeading from "./Components/WatsonHeading";
 
-// Add metadata generation function
 export async function generateMetadata({ params }) {
   const caseStudyData = await loadCaseStudy(params.projectSlug);
 
-  // Add specific projects that should not be indexed
-  const noIndexProjects = ["multitood"]; // Add your project slugs here
+  const noIndexProjects = ["multitood"];
 
   if (noIndexProjects.includes(params.projectSlug)) {
     return {
@@ -23,7 +21,6 @@ export async function generateMetadata({ params }) {
     };
   }
 
-  // Default metadata for other projects
   return {
     robots: {
       index: true,

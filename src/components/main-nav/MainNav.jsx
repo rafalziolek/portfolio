@@ -36,13 +36,9 @@ function MainNav() {
               Menu
             </Text>
             <ul>
-              <MainNavItem glyphLetter='W' href='/work' glyphColor='blue'>
-                Work
-              </MainNavItem>
-              <MainNavItem glyphLetter='A' href='/about' glyphColor='orange'>
-                About
-              </MainNavItem>             
-              <MainNavItem glyphLetter='A' href='https://experiments-blush.vercel.app/' glyphColor='orange'>
+              <MainNavItem href='/work'>Work</MainNavItem>
+              <MainNavItem href='/about'>About</MainNavItem>
+              <MainNavItem href='https://experiments-blush.vercel.app/'>
                 Experiments ↗
               </MainNavItem>
             </ul>

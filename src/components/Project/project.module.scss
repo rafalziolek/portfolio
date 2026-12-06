@@ -11,7 +11,7 @@
       opacity: 1;
     }
     & img {
-      // border-radius: 10px;
+
       transition: 200ms all;
       opacity: 1;
     }
@@ -35,7 +35,7 @@
       height: 100%;
       object-fit: cover;
       z-index: 1;
-      // border-radius: 6px;
+
       opacity: 0.6;
       transition: 200ms all;
     }
@@ -63,21 +63,6 @@
   position: relative;
 }
 
-@media screen and (max-width: 920px) {
-  // .project {
-  //   position: relative;
-  //   &.offset {
-  //     margin-top: 0px;
-  //   }
-
-  //   &.medium,
-  //   &.small,
-  //   &.large {
-  //     grid-column: span 12;
-  //     margin: 0;
-  //   }
-  // }
-}
 @media screen and (max-width: 800px) {
   .project {
     flex-direction: column;
