@@ -7,8 +7,8 @@ export async function getNowPlaying() {
   const now = await spotifyGet('/me/player/currently-playing', token);
   if (now.status === 200) {
     const data = await now.json();
-    if (data.is_playing && data.currently_playing_type === 'track' && data.item) {
-      return { track: toTrack(data.item), playing: true };
+    if (data.currently_playing_type === 'track' && data.item) {
+      return { track: toTrack(data.item), playing: Boolean(data.is_playing) };
     }
   }
 
