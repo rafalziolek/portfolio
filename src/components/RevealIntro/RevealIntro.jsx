@@ -302,7 +302,10 @@ export default function RevealIntro() {
             onPointerDown={(event) => event.button === 0 && pressArrow()}
             onPointerUp={releaseArrow}
             onPointerCancel={releaseArrow}
-            onKeyDown={(event) => (event.key === ' ' || event.key === 'Enter') && !event.repeat && pressArrow()}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape') return event.currentTarget.blur();
+              if ((event.key === ' ' || event.key === 'Enter') && !event.repeat) pressArrow();
+            }}
             onKeyUp={releaseArrow}
             onBlur={releaseArrow}
             onPointerEnter={() => setHovering(true)}
