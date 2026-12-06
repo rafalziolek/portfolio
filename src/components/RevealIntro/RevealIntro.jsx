@@ -50,7 +50,7 @@ const LINES = [
   { preview: 'Still wanna', lead: 'Still wanna do this? Ok.', emphasis: true },
   {
     preview: 'I also work', lead: 'I also work out and run.',
-    more: 'Mens sana in corpore sano.',
+    more: 'Healthy body, healthy mind.',
   },
   {
     // Filled from Spotify via /api/now-playing; placeholder until it loads.
