@@ -66,6 +66,7 @@ const TYPE_SCHEMA = {
     type: 'select',
     options: [
       { value: '400', label: '400 (original)' },
+      { value: '430', label: '430' },
       { value: '450', label: '450' },
       { value: '500', label: '500' },
     ],
