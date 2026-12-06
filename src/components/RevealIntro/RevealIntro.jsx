@@ -1,6 +1,6 @@
 'use client';
 
-import { Children, cloneElement, isValidElement, useEffect, useRef, useState } from 'react';
+import { Children, cloneElement, isValidElement, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import styles from './RevealIntro.module.scss';
 
@@ -111,35 +111,11 @@ export default function RevealIntro() {
   const [skips, setSkips] = useState({});
   const done = count >= LINES.length;
   const reduceMotion = useReducedMotion();
-  const listRef = useRef(null);
 
-  // Keep the reader's eye in one place: after each reveal, scroll so the
-  // newest line sits in the middle of the viewport.
-  useEffect(() => {
-    if (count < 2) return;
-    const last = listRef.current?.lastElementChild;
-    if (!last) return;
-    const rect = last.getBoundingClientRect();
-    const offset = rect.top + rect.height / 2 - window.innerHeight / 2;
-    if (offset <= 0) return;
-    // Add just enough space below the content for this scroll to be possible.
-    // The page must reach (current scroll + offset + one viewport); the room
-    // is measured from the content's bottom edge plus the page's padding.
-    const main = last.closest('main');
-    const content = main.firstElementChild;
-    const padBottom = parseFloat(getComputedStyle(main).paddingBottom);
-    const contentBottom = content.getBoundingClientRect().bottom + window.scrollY;
-    const needed = window.scrollY + offset + window.innerHeight - contentBottom - padBottom;
-    const root = document.documentElement;
-    const room = parseFloat(root.style.getPropertyValue('--reveal-room')) || 0;
-    if (needed > room) root.style.setProperty('--reveal-room', `${Math.ceil(needed)}px`);
-    void root.scrollHeight; // apply the new room before scrolling into it
-    window.scrollBy({ top: offset, behavior: reduceMotion ? 'auto' : 'smooth' });
-  }, [count, reduceMotion]);
 
   return (
     <div className={styles.intro}>
-      <ol ref={listRef} id='intro-lines' className={styles.list} aria-live='polite'>
+      <ol id='intro-lines' className={styles.list} aria-live='polite'>
         {LINES.slice(0, count).map((line, i) => (
           <li
             key={i}
