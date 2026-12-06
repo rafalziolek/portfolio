@@ -37,7 +37,12 @@ const LINES = [
   },
   { preview: 'I have two', lead: 'I have two cats.', more: 'Tesla and Newton.' },
   { preview: 'I love to', lead: 'I love to cook and bake.', more: 'Been focusing on Shokupans lately.' },
-  { preview: 'I am also', lead: 'I am also learning Japanese.', more: 'My current WaniKani level is 5' },
+  {
+    // Level comes from WaniKani via /api/wanikani; 5 until it loads.
+    preview: 'I am also',
+    lead: 'I am also learning Japanese.',
+    more: ({ level }) => `My current WaniKani level is ${level ?? 5}`,
+  },
   { preview: 'Still wanna', lead: 'Still wanna do this? Ok.', emphasis: true },
   {
     preview: 'I also work', lead: 'I also work out and run.',
@@ -50,7 +55,7 @@ const LINES = [
   {
     // Filled from Spotify via /api/now-playing; placeholder until it loads.
     preview: 'Last song',
-    lead: (track) =>
+    lead: ({ track }) =>
       track ? (
         <>
           Last song I listened to was <a href={track.url}>{track.title}</a> by {track.artist}.
@@ -92,23 +97,26 @@ function splitWords(node, state) {
   return node;
 }
 
-const leadOf = (line, track) => (typeof line.lead === 'function' ? line.lead(track) : line.lead);
+// `lead` and `more` can be functions of the live data ({ track, level }).
+const resolve = (part, live) => (typeof part === 'function' ? part(live) : part);
 
-function RevealedLine({ line, skip, track }) {
+function RevealedLine({ line, skip, live }) {
   const state = { n: 0, skip };
+  const more = resolve(line.more, live);
   return (
     <>
-      {splitWords(leadOf(line, track), state)}
-      {line.more && <span className={styles.muted}> {splitWords(line.more, state)}</span>}
+      {splitWords(resolve(line.lead, live), state)}
+      {more && <span className={styles.muted}> {splitWords(more, state)}</span>}
     </>
   );
 }
 
-function LineContent({ line, track }) {
+function LineContent({ line, live }) {
+  const more = resolve(line.more, live);
   return (
     <>
-      {leadOf(line, track)}
-      {line.more && <span className={styles.muted}> {line.more}</span>}
+      {resolve(line.lead, live)}
+      {more && <span className={styles.muted}> {more}</span>}
     </>
   );
 }
@@ -123,11 +131,17 @@ export default function RevealIntro() {
   const done = count >= LINES.length;
   const reduceMotion = useReducedMotion();
   const [track, setTrack] = useState(null);
+  const [level, setLevel] = useState(null);
+  const live = { track, level };
 
   useEffect(() => {
     fetch('/api/now-playing')
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => data?.track && setTrack(data.track))
+      .catch(() => {});
+    fetch('/api/wanikani')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => data?.level && setLevel(data.level))
       .catch(() => {});
   }, []);
 
@@ -140,7 +154,7 @@ export default function RevealIntro() {
             className={line.emphasis ? styles.emphasis : styles.line}
             data-initial={i === 0 || undefined}
           >
-            {i === 0 ? <LineContent line={line} track={track} /> : <RevealedLine line={line} skip={skips[i] ?? 0} track={track} />}
+            {i === 0 ? <LineContent line={line} live={live} /> : <RevealedLine line={line} skip={skips[i] ?? 0} live={live} />}
           </li>
         ))}
       </ol>
