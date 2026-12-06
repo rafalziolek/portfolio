@@ -65,6 +65,17 @@
 
 .revealRow {
   position: relative;
+
+  // When the next line is the bold interlude, sit where it will appear
+  // (after its top padding) and tease it in bold, so revealing doesn't shift.
+  &[data-next-emphasis] {
+    margin-top: 24px;
+
+    .preview {
+      font-weight: 700;
+      font-variation-settings: 'wght' 700, 'DRKM' var(--areal-dark-mode);
+    }
+  }
 }
 
 // The whole row is the button: hovering it teases the next line's first
@@ -72,13 +83,13 @@
 .reveal {
   display: block;
   width: 100%;
-  min-height: 29px; // one line, as in the design
+  min-height: 1.5em; // one line, exactly as tall as a revealed one
   padding: 0;
   border: 0;
   color: inherit;
   background: none;
   font: inherit;
-  line-height: 29px;
+  line-height: 1.5;
   text-align: left;
   cursor: pointer;
 
