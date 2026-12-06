@@ -31,7 +31,7 @@ const LINES = [
     more: (
       <>
         Find me on IG on <a href='https://www.instagram.com/rafal.ziolek/'>@rafal.ziolek</a> and{' '}
-        <a href='https://www.instagram.com/notactialphotographer/'>@notactialphotographer</a>
+        <a href='https://www.instagram.com/notactualphotographer/'>@notactualphotographer</a>
       </>
     ),
   },
