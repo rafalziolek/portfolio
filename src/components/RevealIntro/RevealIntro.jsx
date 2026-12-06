@@ -1,7 +1,7 @@
 'use client';
 
 import { Children, cloneElement, isValidElement, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { animate, motion, useReducedMotion } from 'framer-motion';
+import { animate, motion, useReducedMotion } from 'motion/react';
 import Link from 'next/link';
 import { DialRoot, useDialKit } from 'dialkit';
 import 'dialkit/styles.css';
