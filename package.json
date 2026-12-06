@@ -6,13 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "npm run lint:modules && next lint",
+    "lint:modules": "node scripts/assert-reachable-modules.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^1.1.1",
     "eslint": "8.42.0",
     "eslint-config-next": "13.4.4",
-    "framer-motion": "^10.12.16",
     "gray-matter": "^4.0.3",
     "next": "13.4.4",
     "next-mdx-remote": "6.0.0",

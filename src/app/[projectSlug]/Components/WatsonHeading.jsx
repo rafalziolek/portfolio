@@ -1,7 +1,6 @@
 'use client';
 
 import { Resizable } from 're-resizable';
-import Text from '@/components/Text/text';
 function WatsonHeading() {
   return (
     <Resizable

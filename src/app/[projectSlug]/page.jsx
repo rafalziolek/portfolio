@@ -1,4 +1,3 @@
-import React from "react";
 import styles from "./page.module.scss";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import { loadCaseStudy } from "@/helpers/file-helpers";
@@ -6,9 +5,7 @@ import { notFound } from "next/navigation";
 import ProjectHeader from "@/components/ProjectHeader/ProjectHeader";
 import { components } from "@/components/MDXComponents/MDXComponents";
 import Grid from "@/components/Grid/Grid";
-import GridItem from "@/components/Grid/GridItem";
 import WatsonHeading from "./Components/WatsonHeading";
-import { Metadata } from "next";
 
 // Add metadata generation function
 export async function generateMetadata({ params }) {
