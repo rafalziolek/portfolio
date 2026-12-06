@@ -2,8 +2,7 @@
 
 import { Children, cloneElement, isValidElement, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { animate, motion, useReducedMotion } from 'motion/react';
-import { DialRoot, useDialKit } from 'dialkit';
-import 'dialkit/styles.css';
+import { RevealDialRoot, useRevealArrow } from './revealArrowKit';
 import styles from './RevealIntro.module.scss';
 
 const FALLBACK_WANIKANI_LEVEL = 5;
@@ -137,44 +136,7 @@ export default function RevealIntro() {
 
   const arrowRef = useRef(null);
   const playArrowRef = useRef(() => {});
-  const arrow = useDialKit(
-    'Reveal arrow',
-    {
-      variant: {
-        type: 'select',
-        options: [
-          { value: 'down', label: 'Scale down' },
-          { value: 'up', label: 'Scale up' },
-          { value: 'squash', label: 'Squash & stretch' },
-        ],
-        default: 'squash',
-      },
-      amount: [0.18, 0, 0.6, 0.01],
-      press: [0.08, 0.02, 0.3, 0.01],
-      spring: { type: 'spring', stiffness: 600, damping: 14, mass: 0.8 },
-      icon: {
-        type: 'select',
-        options: [
-          { value: 'arrow', label: 'Arrow' },
-          { value: 'enter', label: 'Return' },
-        ],
-        default: 'enter',
-      },
-      animation: {
-        type: 'select',
-        options: [
-          { value: 'breathing', label: 'Breathing' },
-          { value: 'blinking', label: 'Blinking' },
-        ],
-        default: 'breathing',
-      },
-      period: [2.6, 0.4, 6, 0.1],
-      minOpacity: [0.1, 0, 1, 0.05],
-      returnScale: [0.18, 0, 0.4, 0.01],
-      play: { type: 'action', label: 'Play' },
-    },
-    { persist: true, onAction: (path) => path === 'play' && playArrowRef.current() }
-  );
+  const arrow = useRevealArrow(playArrowRef);
 
   const pressedRef = useRef(false);
   const pressArrow = () => {
@@ -257,7 +219,7 @@ export default function RevealIntro() {
     const ignore = (event) => {
       const el = event.target;
       if (!(el instanceof Element) || el === document.body) return false;
-      return Boolean(el.closest('input, textarea, select, a, button, [contenteditable], .dialkit-root'));
+      return Boolean(el.closest('input, textarea, select, a, button, [contenteditable]'));
     };
     const onKeyDown = (event) => {
       if (event.key !== 'Enter' || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
@@ -384,7 +346,7 @@ export default function RevealIntro() {
           </button>
         </motion.div>
       )}
-      {process.env.NODE_ENV !== 'production' && <DialRoot position='bottom-right' />}
+      <RevealDialRoot />
     </div>
   );
 }

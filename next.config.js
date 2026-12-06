@@ -1,4 +1,14 @@
+const path = require('path');
 const { dialkit } = require('dialkit/webpack');
+
+const revealArrowKit = path.resolve(
+  __dirname,
+  'src/components/RevealIntro/revealArrowKit.js'
+);
+const revealArrowKitDev = path.resolve(
+  __dirname,
+  'src/components/RevealIntro/revealArrowKit.dev.jsx'
+);
 
 module.exports = {
   experimental: {
@@ -6,10 +16,14 @@ module.exports = {
       "/*": ["./content/**/*"],
     },
   },
-  // DialKit's dev-only source writer, so the panel's Save changes button can
-  // write tuned values back into the code. (dialkit/next needs Next 15+.)
   webpack(config, { dev, isServer }) {
-    if (dev && !isServer) config.plugins.push(dialkit());
+    if (dev) {
+      config.resolve.alias = {
+        ...config.resolve.alias,
+        [revealArrowKit]: revealArrowKitDev,
+      };
+      if (!isServer) config.plugins.push(dialkit());
+    }
     return config;
   },
 };

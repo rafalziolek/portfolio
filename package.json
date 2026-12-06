@@ -4,11 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && npm run lint:dialkit",
     "start": "next start",
     "lint": "npm run lint:modules && npm run lint:comments && next lint",
     "lint:modules": "node scripts/assert-reachable-modules.mjs",
-    "lint:comments": "node scripts/ban-src-comments.mjs"
+    "lint:comments": "node scripts/ban-src-comments.mjs",
+    "lint:dialkit": "node scripts/assert-no-dialkit-in-home-client.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^1.1.1",

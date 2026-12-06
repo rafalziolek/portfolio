@@ -1,0 +1,9 @@
+import { REVEAL_ARROW_DEFAULTS } from './revealArrowDefaults';
+
+export function useRevealArrow() {
+  return REVEAL_ARROW_DEFAULTS;
+}
+
+export function RevealDialRoot() {
+  return null;
+}
