@@ -121,7 +121,12 @@
   color: var(--portfolio-text);
 
 
-  &[data-icon='enter'] { left: calc(-24px - (32px - 14px) / 2); }
+  &[data-icon='enter'] { left: calc(-23px - (32px - 14px) / 2); }
+
+  &[data-icon='enter'] svg {
+    width: 12px;
+    height: 11.13px;
+  }
 
   svg {
     display: block;

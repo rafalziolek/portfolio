@@ -230,7 +230,8 @@ export default function RevealIntro() {
     if (key && store.requested.has(key) && !store[key]) return;
     announceRef.current = null;
     if (document.activeElement === lastLineRef.current) return;
-    setAnnouncement(listRef.current?.children[index]?.textContent.trim() ?? '');
+    const text = listRef.current?.children[index]?.textContent.trim() ?? '';
+    setAnnouncement(`Line ${index + 1} of ${LINES.length}. ${text}`);
   }, [count, track, level, pending]);
 
   const reveal = () => {
@@ -354,7 +355,7 @@ export default function RevealIntro() {
             }}
             data-just-revealed={justRevealed || undefined}
             aria-controls='intro-lines'
-            aria-label={`${MORE_LABELS[Math.min(count - 1, MORE_LABELS.length - 1)]}, line ${count + 1} of ${LINES.length}`}
+            aria-label={MORE_LABELS[Math.min(count - 1, MORE_LABELS.length - 1)]}
           >
             <span className={styles.dot} data-icon={arrow.icon} aria-hidden='true'>
               {arrow.icon === 'enter' ? (
