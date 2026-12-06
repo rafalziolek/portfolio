@@ -191,6 +191,16 @@ export default function RevealIntro() {
         ],
         default: 'arrow',
       },
+      animation: {
+        type: 'select',
+        options: [
+          { value: 'breathing', label: 'Breathing' },
+          { value: 'blinking', label: 'Blinking' },
+        ],
+        default: 'breathing',
+      },
+      period: [2.4, 0.4, 6, 0.1],
+      minOpacity: [0.2, 0, 1, 0.05],
       play: { type: 'action', label: 'Play' },
     },
     { persist: true, onAction: (path) => path === 'play' && playArrowRef.current() }
@@ -333,7 +343,12 @@ export default function RevealIntro() {
           >
             <span className={styles.dot} aria-hidden='true'>
               {arrow.icon === 'enter' ? (
-                <span ref={arrowRef} className={styles.enterKey}>
+                <span
+                  ref={arrowRef}
+                  className={styles.enterKey}
+                  data-animation={arrow.animation}
+                  style={{ '--period': `${arrow.period}s`, '--min-opacity': arrow.minOpacity }}
+                >
                   ⏎
                 </span>
               ) : (
