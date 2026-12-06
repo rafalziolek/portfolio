@@ -4,7 +4,6 @@ import React from 'react';
 import Grid from '../Grid/Grid';
 import GridItem from '../Grid/GridItem';
 import Link from 'next/link';
-import WatsonHeading from '@/app/[projectSlug]/Components/WatsonHeading';
 
 function ProjectHeader({ title, abstract, details, header }) {
   return (

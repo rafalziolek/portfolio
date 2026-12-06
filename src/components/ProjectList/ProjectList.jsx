@@ -1,6 +1,5 @@
 import styles from './ProjectList.module.scss';
 import Project from '../Project/project';
-import ProjectImage from '../Project/ProjectImage/ProjectImage';
 import Grid from '../Grid/Grid';
 import GridItem from '../Grid/GridItem';
 import { Stack } from '../Stack/Stack';

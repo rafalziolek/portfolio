@@ -5,10 +5,6 @@ import styles from './footer.module.scss';
 import Text from '@/components/Text/text';
 import Image from 'next/image';
 
-import { Stack } from '../Stack/Stack';
-import Grid from '../Grid/Grid';
-import GridItem from '../Grid/GridItem';
-
 function Footer() {
   const pathname = usePathname();
   if (pathname === '/') return null;
@@ -16,13 +12,6 @@ function Footer() {
   return (
     <>
       <footer className={styles.footer}>
-        {/* <Stack gap='xxs' className={styles.circles} direction='column'>
-          <Stack gap='xxs'>
-            <span className={`${styles.circle} ${styles.blue}`}></span>
-            <span className={`${styles.circle} ${styles.orange}`}></span>
-          </Stack>
-          <span className={`${styles.circle} ${styles.outline}`}></span>
-        </Stack> */}
         <div className={styles.wrapper}>
           <Text type='display-heading' as='h3'>
             <a href='https://twitter.com/rafal_ziolek'>Twitter</a>,{' '}

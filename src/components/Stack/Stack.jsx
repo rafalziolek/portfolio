@@ -1,7 +1,5 @@
-import React from 'react';
 import styles from './Stack.module.scss';
 
-// Stack component
 function Stack(props) {
   const {
     gap = 's',
@@ -35,18 +33,4 @@ function Stack(props) {
   );
 }
 
-// StackItem component
-function StackItem({ flex = '1', children, style }) {
-  const itemStyles = {
-    flex,
-    ...style,
-  };
-
-  return (
-    <div className={styles['stack-item']} style={itemStyles}>
-      {children}
-    </div>
-  );
-}
-
-export { Stack, StackItem };
+export { Stack };

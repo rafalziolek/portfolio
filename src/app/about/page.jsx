@@ -1,7 +1,6 @@
 import styles from './page.module.scss';
 import AboutHeader from './Components/AboutHeader';
-import List from '@/components/List/List';
-import { Stack, StackItem } from '@/components/Stack/Stack';
+import { Stack } from '@/components/Stack/Stack';
 import Text from '@/components/Text/text';
 import AboutSection from './Components/AboutSection/AboutSection';
 import ProfilePhoto from './Components/ProfilePhoto/ProfilePhoto';
