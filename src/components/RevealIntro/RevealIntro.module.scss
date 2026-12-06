@@ -121,6 +121,9 @@
   color: var(--portfolio-text);
   opacity: 0.85;
 
+  // The Return icon sits 4px closer to the text than the arrow.
+  &[data-icon='enter'] { left: -24px; }
+
   svg { display: block; overflow: visible; }
 
   // Bigger hit area for the icon itself, which sits outside the row.
@@ -140,6 +143,7 @@
 // Not enough room for the hanging dot on small screens.
 @media (max-width: 640px) {
   .dot { left: 0; }
+  .dot[data-icon='enter'] { left: 4px; }
   .preview { padding-left: 24px; }
 }
 
@@ -160,9 +164,6 @@
   width: 100%;
   height: 100%;
   overflow: visible;
-  // Sits 4px closer to the text than the arrow does.
-  position: relative;
-  left: 4px;
   transform-origin: 50% 50%;
   animation: enter-breathe var(--period, 2.4s) ease-in-out infinite;
 

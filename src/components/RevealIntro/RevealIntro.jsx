@@ -353,7 +353,7 @@ export default function RevealIntro() {
             aria-controls='intro-lines'
             aria-label='Show the next line'
           >
-            <span className={styles.dot} aria-hidden='true'>
+            <span className={styles.dot} data-icon={arrow.icon} aria-hidden='true'>
               {arrow.icon === 'enter' ? (
                 <svg
                   ref={arrowRef}
