@@ -62,12 +62,22 @@ const TYPE_SCHEMA = {
     ],
     default: String(TYPE_DEFAULTS.headingWeight),
   },
+  bodyWeight: {
+    type: 'select',
+    options: [
+      { value: '400', label: '400 (original)' },
+      { value: '450', label: '450' },
+      { value: '500', label: '500' },
+    ],
+    default: String(TYPE_DEFAULTS.bodyWeight),
+  },
 };
 
 export function TypeDial() {
-  const { headingWeight } = useDialKit('Type', TYPE_SCHEMA, { persist: true });
+  const { headingWeight, bodyWeight } = useDialKit('Type', TYPE_SCHEMA, { persist: true });
   useEffect(() => {
     document.documentElement.style.setProperty('--heading-wght', headingWeight);
-  }, [headingWeight]);
+    document.documentElement.style.setProperty('--body-wght', bodyWeight);
+  }, [headingWeight, bodyWeight]);
   return null;
 }
