@@ -186,20 +186,32 @@ export default function RevealIntro() {
     },
     { persist: true, onAction: (path) => path === 'play' && playArrowRef.current() }
   );
-  playArrowRef.current = () => {
+  // Press on pointer/key down and hold there; spring back on release. The
+  // reveal itself still happens on click.
+  const pressedRef = useRef(false);
+  const pressArrow = () => {
     const el = arrowRef.current;
-    if (!el || reduceMotion) return;
-    const { variant, amount, press, spring } = arrow;
-    // Press into the extreme quickly, then spring back; for squash & stretch
-    // the spring's overshoot is the stretch.
+    if (!el || reduceMotion || pressedRef.current) return;
+    pressedRef.current = true;
+    const { variant, amount, press } = arrow;
     const peak =
       variant === 'up'
         ? { scale: 1 + amount }
         : variant === 'squash'
         ? { scaleX: 1 + amount, scaleY: 1 - amount }
         : { scale: 1 - amount };
-    const rest = variant === 'squash' ? { scaleX: 1, scaleY: 1 } : { scale: 1 };
-    animate(el, peak, { duration: press, ease: 'easeOut' }).then(() => animate(el, rest, spring));
+    animate(el, peak, { duration: press, ease: 'easeOut' });
+  };
+  // For squash & stretch the spring's overshoot is the stretch.
+  const releaseArrow = () => {
+    const el = arrowRef.current;
+    if (!el || !pressedRef.current) return;
+    pressedRef.current = false;
+    animate(el, { scale: 1, scaleX: 1, scaleY: 1 }, arrow.spring);
+  };
+  playArrowRef.current = () => {
+    pressArrow();
+    window.setTimeout(releaseArrow, arrow.press * 1000 + 60);
   };
 
   useEffect(() => {
@@ -255,10 +267,16 @@ export default function RevealIntro() {
               setSkips((prev) => ({ ...prev, [count]: skip }));
               setCount((c) => c + 1);
               setJustRevealed(true);
-              playArrowRef.current();
             }}
+            onPointerDown={(event) => event.button === 0 && pressArrow()}
+            onPointerUp={releaseArrow}
+            onPointerCancel={releaseArrow}
+            onKeyDown={(event) => (event.key === ' ' || event.key === 'Enter') && !event.repeat && pressArrow()}
+            onKeyUp={releaseArrow}
+            onBlur={releaseArrow}
             onPointerEnter={() => setHovering(true)}
             onPointerLeave={() => {
+              releaseArrow();
               setHovering(false);
               setJustRevealed(false);
             }}
