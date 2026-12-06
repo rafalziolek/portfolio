@@ -1,5 +1,5 @@
 :root {
-  // breakpoints
+
   --breakpoint-xs: 320px;
   --breakpoint-s: 480px;
   --breakpoint-m: 800px;
@@ -7,15 +7,10 @@
   --breakpoint-xl: 1440px;
   --breakpoint-xxl: 1920px;
 
-  // font stack
-  // --font-family: "Inter V", "suisse int'l", "Inter", sans-serif;
-
-  // font weights
   --font-weight-s: 400;
   --font-weight-m: 500;
   --font-weight-l: 600;
 
-  // font sizes
   --font-size-xxs: 0.8125rem;
   --font-size-xs: 0.875rem;
   --font-size-s: 1rem;
@@ -35,7 +30,6 @@
   --line-height-m: 130%;
   --line-height-l: 150%;
 
-  //spacing
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 1rem;
@@ -55,8 +49,6 @@
   --space-xl: var(--space-8);
   --space-xxl: var(--space-9);
 
-  // Raw colors
-
   --color-white: hsl(0, 0%, 100%);
   --color-gray: hsl(0, 0%, 90%);
   --color-white-0-5: rgba(255, 255, 255, 0.6);
@@ -67,7 +59,6 @@
   --color-orange: #e5874f;
   --color-orange: color(display-p3 0.903 0.474 0.186 / 1);
 
-  // Semantic colors
   --color-foreground-primary: var(--color-white);
   --color-foreground-secondary: var(--color-white-0-5);
   --color-foreground-secondary-inverted: var(--color-black-0-5);
@@ -78,14 +69,6 @@
   --caption-margin: 131px;
 }
 
-// @media screen and (max-width: 450px) {
-//   :root {
-//     --font-size-main-heading: var(--font-size-m);
-//     --font-size-heading: var(--font-size-l);
-//     --font-size-body: var(--font-size-m);
-//     --font-size-caption: var(--font-size-m);
-//   }
-// }
 html * {
   box-sizing: border-box;
 }
@@ -125,13 +108,3 @@ p {
   font-weight: var(--font-weight-m);
 }
 
-// @media (prefers-color-scheme: dark) {
-//   :root {
-//     --color-foreground-primary: var(--color-white);
-//     --color-background-primary: var(--color-black);
-//     --color-foreground-secondary: var(--color-white-0-5);
-//   }
-//   html {
-//     color-scheme: dark;
-//   }
-// }

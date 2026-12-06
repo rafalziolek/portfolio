@@ -3,8 +3,8 @@ import styles from "./Grid.module.scss";
 
 function Grid({ children, align, justify, style, className }) {
   const gridStyle = {
-    alignItems: align, // vertical alignment
-    justifyContent: justify, // horizontal alignment
+    alignItems: align,
+    justifyContent: justify,
     ...style,
   };
 

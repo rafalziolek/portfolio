@@ -34,7 +34,7 @@ function Project({
               <Stack
                 direction='row'
                 gap='2'
-                // alignItems='center'
+
                 style={{ width: '100%' }}
               >
                 <Text as='h4' type='heading'>

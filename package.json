@@ -6,8 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "npm run lint:modules && next lint",
-    "lint:modules": "node scripts/assert-reachable-modules.mjs"
+    "lint": "npm run lint:modules && npm run lint:comments && next lint",
+    "lint:modules": "node scripts/assert-reachable-modules.mjs",
+    "lint:comments": "node scripts/ban-src-comments.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^1.1.1",
