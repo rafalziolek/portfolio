@@ -201,6 +201,7 @@ export default function RevealIntro() {
       },
       period: [2.4, 0.4, 6, 0.1],
       minOpacity: [0.2, 0, 1, 0.05],
+      returnScale: [0.1, 0, 0.4, 0.01],
       play: { type: 'action', label: 'Play' },
     },
     { persist: true, onAction: (path) => path === 'play' && playArrowRef.current() }
@@ -211,11 +212,14 @@ export default function RevealIntro() {
   const pressArrow = () => {
     const el = arrowRef.current;
     if (!el || pressedRef.current) return;
-    // The Return icon has no press animation: it just holds at full opacity
-    // while pressed, and its cycle restarts from full on release.
+    // The Return icon holds at full opacity and scales up slightly while
+    // pressed; its cycle restarts from full on release.
     if (arrow.icon === 'enter') {
       pressedRef.current = true;
       el.setAttribute('data-pressed', '');
+      if (!reduceMotion) {
+        animate(el, { scale: 1 + arrow.returnScale }, { duration: arrow.press, ease: 'easeOut' });
+      }
       return;
     }
     if (reduceMotion) return;
@@ -234,10 +238,7 @@ export default function RevealIntro() {
     const el = arrowRef.current;
     if (!el || !pressedRef.current) return;
     pressedRef.current = false;
-    if (el.hasAttribute('data-pressed')) {
-      el.removeAttribute('data-pressed');
-      return;
-    }
+    el.removeAttribute('data-pressed');
     animate(el, { scale: 1, scaleX: 1, scaleY: 1 }, arrow.spring);
   };
   playArrowRef.current = () => {
