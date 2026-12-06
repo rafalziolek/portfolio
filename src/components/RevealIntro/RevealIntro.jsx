@@ -1,7 +1,6 @@
 'use client';
 
 import { Children, cloneElement, isValidElement, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { animate, motion, useReducedMotion } from 'motion/react';
 import { PillDial, RevealDialRoot, TypeDial, useRevealArrow } from './revealArrowKit';
 import styles from './RevealIntro.module.scss';
 
@@ -113,12 +112,13 @@ function LineContent({ line, live }) {
 }
 const MORE_LABELS = ['Read more', 'More', 'Keep going', 'Mooore', 'Moooooore', 'Moar!', 'Moar!!', 'Moar!!!'];
 const isPhone = () => window.matchMedia('(max-width: 640px)').matches;
-const store = { count: null, track: null, level: null, requested: new Set() };
+const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store = { count: null, track: null, level: null, requested: new Set(), attempts: {} };
 const LIVE = {
   track: { url: '/api/now-playing', pick: (data) => data?.track },
   level: { url: '/api/wanikani', pick: (data) => data?.level },
 };
-const PREFETCH_AHEAD = 2;
+const RETRY_AHEAD = 2;
 
 export default function RevealIntro() {
   const [count, setCount] = useState(() => Math.min(store.count ?? 1, LINES.length));
@@ -127,7 +127,6 @@ export default function RevealIntro() {
 
   const [skips, setSkips] = useState({});
   const done = count >= LINES.length;
-  const reduceMotion = useReducedMotion();
   const [track, setTrack] = useState(() => store.track);
   const [level, setLevel] = useState(() => store.level);
   const [pending, setPending] = useState({});
@@ -135,81 +134,48 @@ export default function RevealIntro() {
 
   const [restored] = useState(() => count);
 
-  const arrowRef = useRef(null);
   const playArrowRef = useRef(() => {});
+  const playTimerRef = useRef(null);
   const arrow = useRevealArrow(playArrowRef);
 
-  const pressedRef = useRef(false);
-  const pressArrow = () => {
-    if (isPhone()) return pressPlus();
-    const el = arrowRef.current;
-    if (!el || pressedRef.current) return;
-
-    if (arrow.icon === 'enter') {
-      pressedRef.current = true;
-      el.setAttribute('data-pressed', '');
-      if (!reduceMotion) {
-        animate(el, { scale: 1 + arrow.returnScale }, { duration: arrow.press, ease: 'easeOut' });
-      }
-      return;
-    }
-    if (reduceMotion) return;
-    pressedRef.current = true;
-    const { variant, amount, press } = arrow;
-    const peak =
-      variant === 'up'
-        ? { scale: 1 + amount }
-        : variant === 'squash'
-        ? { scaleX: 1 + amount, scaleY: 1 - amount }
-        : { scale: 1 - amount };
-    animate(el, peak, { duration: press, ease: 'easeOut' });
-  };
-
-  const pressPlus = () => {
-    const el = buttonRef.current;
-    if (!el || pressedRef.current) return;
-    pressedRef.current = true;
-    el.setAttribute('data-pressed', '');
-    if (!reduceMotion) animate(el, { scale: 0.95 }, { duration: arrow.press, ease: 'easeOut' });
-  };
-  const releaseArrow = () => {
-    if (isPhone()) {
-      const el = buttonRef.current;
-      if (!el || !pressedRef.current) return;
-      pressedRef.current = false;
-      el.removeAttribute('data-pressed');
-      animate(el, { scale: 1 }, arrow.spring);
-      return;
-    }
-    const el = arrowRef.current;
-    if (!el || !pressedRef.current) return;
-    pressedRef.current = false;
-    el.removeAttribute('data-pressed');
-    animate(el, { scale: 1, scaleX: 1, scaleY: 1 }, arrow.spring);
-  };
+  const press = () => buttonRef.current?.setAttribute('data-pressed', '');
+  const release = () => buttonRef.current?.removeAttribute('data-pressed');
   playArrowRef.current = () => {
-    pressArrow();
-    window.setTimeout(releaseArrow, arrow.press * 1000 + 60);
+    window.clearTimeout(playTimerRef.current);
+    press();
+    playTimerRef.current = window.setTimeout(release, arrow.press * 1000 + 60);
   };
+  useEffect(() => () => window.clearTimeout(playTimerRef.current), []);
 
+  const rowRef = useRef(null);
+  const prevRowTopRef = useRef(null);
   const pinBottomRef = useRef(false);
-  const [phone, setPhone] = useState(false);
-  useEffect(() => {
-    const query = window.matchMedia('(max-width: 640px)');
-    const update = () => setPhone(query.matches);
-    update();
-    query.addEventListener('change', update);
-    return () => query.removeEventListener('change', update);
-  }, []);
   const atBottom = () =>
     window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
   useLayoutEffect(() => {
     if (isPhone()) window.scrollTo(0, document.documentElement.scrollHeight);
   }, []);
   useLayoutEffect(() => {
-    if (!pinBottomRef.current) return;
-    pinBottomRef.current = false;
-    window.scrollTo(0, document.documentElement.scrollHeight);
+    if (pinBottomRef.current) {
+      pinBottomRef.current = false;
+      window.scrollTo(0, document.documentElement.scrollHeight);
+      return;
+    }
+    const prevTop = prevRowTopRef.current;
+    prevRowTopRef.current = null;
+    const el = rowRef.current;
+    if (prevTop == null || !el) return;
+    el.style.transition = 'none';
+    el.style.transform = '';
+    const dy = prevTop - el.getBoundingClientRect().top;
+    if (!dy) {
+      el.style.transition = '';
+      return;
+    }
+    el.style.transform = `translateY(${dy}px)`;
+    el.getBoundingClientRect();
+    el.style.transition = 'transform 160ms cubic-bezier(0.2, 0, 0, 1)';
+    el.style.transform = '';
   }, [count]);
 
   const buttonRef = useRef(null);
@@ -223,14 +189,20 @@ export default function RevealIntro() {
 
   const listRef = useRef(null);
   const announceRef = useRef(null);
+  const deferredAnnounceRef = useRef(false);
   const [announcement, setAnnouncement] = useState('');
   useEffect(() => {
     const index = announceRef.current;
     if (index == null) return;
     const key = LINES[index].needs;
-    if (key && store.requested.has(key) && !store[key]) return;
+    if (key && store.requested.has(key) && !store[key]) {
+      deferredAnnounceRef.current = true;
+      return;
+    }
+    const wasDeferred = deferredAnnounceRef.current;
     announceRef.current = null;
-    if (document.activeElement === lastLineRef.current) return;
+    deferredAnnounceRef.current = false;
+    if (!wasDeferred && document.activeElement === lastLineRef.current) return;
     const text = listRef.current?.children[index]?.textContent.trim() ?? '';
     setAnnouncement(`Line ${index + 1} of ${LINES.length}. ${text}`);
   }, [count, track, level, pending]);
@@ -239,7 +211,13 @@ export default function RevealIntro() {
     if (count >= LINES.length) return;
     focusLastRef.current = count + 1 >= LINES.length && document.activeElement === buttonRef.current;
     announceRef.current = count;
-    pinBottomRef.current = isPhone() && atBottom();
+    deferredAnnounceRef.current = false;
+    const phone = isPhone();
+    pinBottomRef.current = phone && atBottom();
+    prevRowTopRef.current =
+      !phone && !prefersReducedMotion()
+        ? rowRef.current?.getBoundingClientRect().top ?? null
+        : null;
     const previewShown = hovering && !justRevealed;
     const skip = previewShown ? LINES[count].preview.split(' ').length : 0;
     setSkips((prev) => ({ ...prev, [count]: skip }));
@@ -254,7 +232,7 @@ export default function RevealIntro() {
     el.setAttribute('data-mouse-focus', '');
     el.focus({ preventScroll: true });
   };
-  keyRef.current = { reveal, pressArrow, releaseArrow, focusButton };
+  keyRef.current = { reveal, press, release, focusButton };
   useEffect(() => {
     let held = false;
     const ignore = (event) => {
@@ -268,20 +246,27 @@ export default function RevealIntro() {
       if (ignore(event)) return;
       event.preventDefault();
       held = true;
-      keyRef.current.pressArrow();
+      keyRef.current.press();
     };
     const onKeyUp = (event) => {
       if (event.key !== 'Enter' || !held) return;
       held = false;
-      keyRef.current.releaseArrow();
+      keyRef.current.release();
       keyRef.current.focusButton();
       keyRef.current.reveal();
     };
+    const onBlur = () => {
+      if (!held) return;
+      held = false;
+      keyRef.current.release();
+    };
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
+    window.addEventListener('blur', onBlur);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', onBlur);
     };
   }, []);
 
@@ -293,8 +278,10 @@ export default function RevealIntro() {
     const setters = { track: setTrack, level: setLevel };
     LINES.forEach((line, i) => {
       const key = line.needs;
-
-      if (!key || i - count + 1 > PREFETCH_AHEAD || store.requested.has(key)) return;
+      if (!key || store.requested.has(key)) return;
+      const attempts = store.attempts[key] ?? 0;
+      if (attempts >= 2 || (attempts === 1 && i - count + 1 > RETRY_AHEAD)) return;
+      store.attempts[key] = attempts + 1;
       store.requested.add(key);
       setPending((prev) => ({ ...prev, [key]: true }));
       fetch(LIVE[key].url)
@@ -304,7 +291,9 @@ export default function RevealIntro() {
           if (value) {
             store[key] = value;
             setters[key](value);
-          } else store.requested.delete(key);
+          } else if (data?.reason !== 'not-configured') {
+            store.requested.delete(key);
+          }
         })
         .catch(() => store.requested.delete(key))
         .finally(() => setPending((prev) => ({ ...prev, [key]: false })));
@@ -331,12 +320,15 @@ export default function RevealIntro() {
         ))}
       </ol>
       {!done && (
-
-        <motion.div
-          layout={!reduceMotion && !phone}
-          transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
+        <div
+          ref={rowRef}
           className={styles.revealRow}
           data-next-emphasis={LINES[count].emphasis || undefined}
+          onTransitionEnd={(event) => {
+            if (event.target === event.currentTarget && event.propertyName === 'transform') {
+              event.currentTarget.style.transition = '';
+            }
+          }}
         >
           <button
             ref={buttonRef}
@@ -345,19 +337,27 @@ export default function RevealIntro() {
             onClick={reveal}
             onPointerDown={(event) => {
               event.currentTarget.setAttribute('data-mouse-focus', '');
-              if (event.button === 0) pressArrow();
+              if (event.button === 0) press();
             }}
-            onPointerUp={releaseArrow}
-            onPointerCancel={releaseArrow}
-            onKeyDown={(event) => (event.key === ' ' || event.key === 'Enter') && !event.repeat && pressArrow()}
-            onKeyUp={releaseArrow}
+            onPointerUp={release}
+            onPointerCancel={release}
+            onKeyDown={(event) =>
+              (event.key === ' ' || event.key === 'Enter') &&
+              !event.repeat &&
+              !event.metaKey &&
+              !event.ctrlKey &&
+              !event.altKey &&
+              press()
+            }
+            onKeyUp={release}
             onBlur={(event) => {
               event.currentTarget.removeAttribute('data-mouse-focus');
-              releaseArrow();
+              release();
             }}
-            onPointerEnter={() => setHovering(true)}
-            onPointerLeave={() => {
-              releaseArrow();
+            onPointerEnter={(event) => event.pointerType === 'mouse' && setHovering(true)}
+            onPointerLeave={(event) => {
+              release();
+              if (event.pointerType !== 'mouse') return;
               setHovering(false);
               setJustRevealed(false);
             }}
@@ -368,7 +368,6 @@ export default function RevealIntro() {
             <span className={styles.dot} data-icon={arrow.icon} aria-hidden='true'>
               {arrow.icon === 'enter' ? (
                 <svg
-                  ref={arrowRef}
                   className={styles.enterKey}
                   data-animation={arrow.animation}
                   style={{ '--period': `${arrow.period}s`, '--min-opacity': arrow.minOpacity }}
@@ -379,11 +378,9 @@ export default function RevealIntro() {
                 </svg>
               ) : (
                 <svg
-                  ref={arrowRef}
                   viewBox='2.002 1.729 14.011 12.548'
                   width='14'
                   height='12.54'
-                  style={{ transformOrigin: '50% 50%' }}
                 >
                   <path
                     fill='currentColor'
@@ -403,7 +400,7 @@ export default function RevealIntro() {
               {LINES[count].preview}…
             </span>
           </button>
-        </motion.div>
+        </div>
       )}
       <p className={styles.srOnly} role='status' aria-live='polite' aria-atomic='true'>
         {announcement}
