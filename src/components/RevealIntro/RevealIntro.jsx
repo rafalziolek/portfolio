@@ -121,7 +121,20 @@ export default function RevealIntro() {
     if (!last) return;
     const rect = last.getBoundingClientRect();
     const offset = rect.top + rect.height / 2 - window.innerHeight / 2;
-    if (offset > 0) window.scrollBy({ top: offset, behavior: reduceMotion ? 'auto' : 'smooth' });
+    if (offset <= 0) return;
+    // Add just enough space below the content for this scroll to be possible.
+    // The page must reach (current scroll + offset + one viewport); the room
+    // is measured from the content's bottom edge plus the page's padding.
+    const main = last.closest('main');
+    const content = main.firstElementChild;
+    const padBottom = parseFloat(getComputedStyle(main).paddingBottom);
+    const contentBottom = content.getBoundingClientRect().bottom + window.scrollY;
+    const needed = window.scrollY + offset + window.innerHeight - contentBottom - padBottom;
+    const root = document.documentElement;
+    const room = parseFloat(root.style.getPropertyValue('--reveal-room')) || 0;
+    if (needed > room) root.style.setProperty('--reveal-room', `${Math.ceil(needed)}px`);
+    void root.scrollHeight; // apply the new room before scrolling into it
+    window.scrollBy({ top: offset, behavior: reduceMotion ? 'auto' : 'smooth' });
   }, [count, reduceMotion]);
 
   return (
