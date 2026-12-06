@@ -1,5 +1,5 @@
 import localFont from 'next/font/local';
-import WaveLink from '@/components/WaveLink/WaveLink';
+import RevealIntro from '@/components/RevealIntro/RevealIntro';
 import styles from './page.module.scss';
 
 const areal = localFont({
@@ -11,29 +11,35 @@ const areal = localFont({
 });
 
 export const metadata = {
-  title: 'Rafal J. Ziolek — Product Designer',
-  description: 'Product designer working at Netflix on the Hawkins Pro design system. Previously at Docplanner.',
+  title: 'Rafal J. Ziolek — Software Designer',
+  description: 'Software designer living in Warsaw, Poland. Currently building design systems at Netflix.',
 };
+
+const CONNECT = [
+  { label: 'X,', handle: '@rafal_ziolek', href: 'https://x.com/rafal_ziolek' },
+  { label: 'Instagram,', handle: '@rafal.ziolek', href: 'https://www.instagram.com/rafal.ziolek/' },
+  { label: 'Are.na', handle: '@rafalziolek', href: 'https://www.are.na/rafal-ziolek' },
+];
 
 export default function Home() {
   return (
     <main className={`${styles.page} ${areal.className}`}>
       <div className={styles.content}>
         <header className={styles.intro}>
-          <h1>Rafal J. Ziolek</h1>
-          <p>
-            Currently working at <WaveLink href='https://www.netflix.com/' brand='netflix'>Netflix</WaveLink>{' '}
-            on the Hawkins Pro design system. Previously, I spent time at{' '}
-            <WaveLink href='https://www.docplanner.com/' brand='docplanner'>Docplanner</WaveLink>.
-          </p>
+          <h1 className={styles.heading}>Rafal J. Ziolek</h1>
+          <RevealIntro />
         </header>
-        <section className={styles.connect} aria-labelledby='connect-heading'>
-          <h2 id='connect-heading' className={styles.sectionHeading}>Connect:</h2>
-          <ol className={styles.links}>
-            <li><WaveLink href='mailto:rafal.j.ziolek@gmail.com'>rafal.j.ziolek@gmail.com</WaveLink></li>
-            <li><WaveLink href='https://x.com/rafal_ziolek'>x.com</WaveLink></li>
-            <li><WaveLink href='https://www.are.na/rafal-ziolek'><span aria-hidden='true'>{'\uE000'} </span>Are.na</WaveLink></li>
-          </ol>
+        <section aria-labelledby='connect-heading' className={styles.connect}>
+          <h2 id='connect-heading' className={styles.heading}>Connect</h2>
+          <ul className={styles.links}>
+            {CONNECT.map(({ label, handle, href }) => (
+              <li key={href}>
+                <a href={href}>
+                  {label} <span className={styles.muted}>{handle}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
     </main>

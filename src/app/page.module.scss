@@ -1,77 +1,73 @@
+// Values from the Paper design: 530px column, 19px Areal at 150% leading,
+// stone-50 / stone-500 on black. Light mode mirrors it for system themes.
 .page {
   --portfolio-background: #fff;
-  --portfolio-text: #333;
-  --portfolio-underline: color-mix(in oklch, var(--portfolio-text) 30%, transparent);
-  --portfolio-netflix: oklch(0.72 0.17 25);
-  --portfolio-docplanner: oklch(0.72 0.137 173);
-  --portfolio-docplanner-glow-strength: 85%;
-  --portfolio-link-core-strength: 35%;
-  --portfolio-link-glow-strength: 55%;
-  --portfolio-link-halo-strength: 25%;
-  --portfolio-contact-glow-strength: 100%;
+  --portfolio-text: oklch(21.6% 0.006 56); // stone-900
+  --portfolio-muted: oklch(55.3% 0.013 58.1); // stone-500
+  --portfolio-accent: #0092e7;
   --areal-dark-mode: 0;
   color-scheme: light;
+  display: flex;
+  justify-content: center;
   min-height: 100svh;
-  padding: 16px;
+  // Top-anchored so revealing lines grows the page downward instead of
+  // re-centering (and shifting) everything on each click.
+  padding: clamp(64px, 20svh, 224px) 16px 64px;
   color: var(--portfolio-text);
   background: var(--portfolio-background);
-  font-size: 18px;
-  font-weight: 500;
+  font-size: 19px;
+  font-weight: 400;
   font-synthesis: none;
-  font-variation-settings: 'wght' 500, 'MONO' 0, 'slnt' 0, 'DRKM' var(--areal-dark-mode);
-  letter-spacing: -0.01em;
-  line-height: 22px;
+  font-variation-settings: 'wght' 400, 'DRKM' var(--areal-dark-mode);
+  letter-spacing: 0;
+  line-height: 1.5;
 
-  h1, h2 { font-size: inherit; font-weight: inherit; }
+  h1, h2 { font-size: inherit; }
 }
 
 @media (prefers-color-scheme: dark) {
   .page {
     --portfolio-background: #000;
-    --portfolio-text: #fff;
-    --portfolio-underline: #ffffff80;
-    --portfolio-netflix: oklch(0.7 0.19 25);
-    --portfolio-docplanner: oklch(0.84 0.16 173);
-    --portfolio-docplanner-glow-strength: 50%;
-    --portfolio-link-core-strength: 70%;
-    --portfolio-link-glow-strength: 100%;
-    --portfolio-link-halo-strength: 100%;
-    --portfolio-contact-glow-strength: 60%;
+    --portfolio-text: oklch(98.5% 0.001 106.4); // stone-50
     --areal-dark-mode: 1;
     color-scheme: dark;
   }
 }
 
-.content { width: min(100%, 368px); }
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  width: min(100%, 530px);
+}
+
+.heading {
+  font-weight: 530;
+  font-variation-settings: 'wght' 530, 'DRKM' var(--areal-dark-mode);
+  text-wrap: balance;
+}
 
 .intro {
   display: flex;
   flex-direction: column;
-  gap: 7.5px;
-  padding-bottom: 24px;
+  gap: 24px;
 }
 
-.sectionHeading {
-  padding-bottom: 9px;
+.connect {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .links {
   list-style: none;
-  counter-reset: contact;
 
-  li {
-    counter-increment: contact;
-    display: flex;
-    align-items: baseline;
-    gap: 4px;
-    padding-bottom: 7.5px;
+  a:hover .muted { color: var(--portfolio-text); }
+}
 
-    &::before {
-      content: counter(contact) '.';
-      flex: 0 0 19px;
-      font-variant-numeric: tabular-nums;
-    }
-  }
+.muted {
+  color: var(--portfolio-muted);
+  transition: color 150ms ease-out;
 }
 
 @media (max-width: 480px) {
@@ -95,9 +91,5 @@
 }
 
 @media (pointer: coarse) {
-  .links a::after {
-    content: '';
-    position: absolute;
-    inset: -3.75px 0;
-  }
+  .links li { min-height: 44px; }
 }
