@@ -1,6 +1,6 @@
 'use client';
 
-import { Children, cloneElement, isValidElement, useEffect, useRef, useState } from 'react';
+import { Children, cloneElement, isValidElement, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { animate, motion, useReducedMotion } from 'framer-motion';
 import Link from 'next/link';
 import { DialRoot, useDialKit } from 'dialkit';
@@ -246,8 +246,25 @@ export default function RevealIntro() {
     window.setTimeout(releaseArrow, arrow.press * 1000 + 60);
   };
 
+  // On phones the page is bottom-aligned: once it's taller than the screen,
+  // keep it pinned to the bottom so new lines push the text up rather than
+  // landing below the fold.
+  const pinBottomRef = useRef(false);
+  const atBottom = () =>
+    window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  const isPhone = () => window.matchMedia('(max-width: 640px)').matches;
+  useLayoutEffect(() => {
+    if (isPhone()) window.scrollTo(0, document.documentElement.scrollHeight);
+  }, []);
+  useLayoutEffect(() => {
+    if (!pinBottomRef.current) return;
+    pinBottomRef.current = false;
+    window.scrollTo(0, document.documentElement.scrollHeight);
+  }, [count]);
+
   const reveal = () => {
     if (count >= LINES.length) return;
+    pinBottomRef.current = isPhone() && atBottom();
     const previewShown = hovering && !justRevealed;
     const skip = previewShown ? LINES[count].preview.split(' ').length : 0;
     setSkips((prev) => ({ ...prev, [count]: skip }));

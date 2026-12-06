@@ -8,6 +8,13 @@
   justify-content: center;
   min-height: 100svh;
   padding: var(--space-8) 16px; // 80px
+
+  // On phones the page sits at the bottom of the screen, so revealed lines
+  // push earlier content up instead of growing off the bottom.
+  @media (max-width: 640px) {
+    align-items: flex-end;
+    min-height: 100dvh;
+  }
 }
 
 .content {
