@@ -89,7 +89,7 @@
   -webkit-touch-callout: none;
 
 
-  &#{&}:focus-visible {
+  &#{&}:focus-visible:not([data-mouse-focus]) {
     outline: none;
 
 
@@ -99,7 +99,7 @@
 
 
   &:not([data-just-revealed]):hover .preview,
-  &:not([data-just-revealed]):focus-visible .preview {
+  &:not([data-just-revealed]):focus-visible:not([data-mouse-focus]) .preview {
     visibility: visible;
   }
 }
@@ -190,7 +190,7 @@
     transition-duration: 0ms;
   }
 
-  .reveal:focus-visible .more {
+  .reveal:focus-visible:not([data-mouse-focus]) .more {
     outline: var(--focus-ring);
     outline-offset: 2px;
   }

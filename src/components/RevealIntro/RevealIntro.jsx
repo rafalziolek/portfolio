@@ -230,6 +230,7 @@ export default function RevealIntro() {
       return Boolean(el.closest('input, textarea, select, a, button, [contenteditable]'));
     };
     const onKeyDown = (event) => {
+      if (event.key === 'Tab') document.querySelector('[data-mouse-focus]')?.removeAttribute('data-mouse-focus');
       if (event.key !== 'Enter' || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
       if (ignore(event)) return;
       event.preventDefault();
@@ -298,16 +299,18 @@ export default function RevealIntro() {
             type='button'
             className={styles.reveal}
             onClick={reveal}
-            onMouseDown={(event) => event.preventDefault()}
-            onPointerDown={(event) => event.button === 0 && pressArrow()}
+            onPointerDown={(event) => {
+              event.currentTarget.setAttribute('data-mouse-focus', '');
+              if (event.button === 0) pressArrow();
+            }}
             onPointerUp={releaseArrow}
             onPointerCancel={releaseArrow}
-            onKeyDown={(event) => {
-              if (event.key === 'Escape') return event.currentTarget.blur();
-              if ((event.key === ' ' || event.key === 'Enter') && !event.repeat) pressArrow();
-            }}
+            onKeyDown={(event) => (event.key === ' ' || event.key === 'Enter') && !event.repeat && pressArrow()}
             onKeyUp={releaseArrow}
-            onBlur={releaseArrow}
+            onBlur={(event) => {
+              event.currentTarget.removeAttribute('data-mouse-focus');
+              releaseArrow();
+            }}
             onPointerEnter={() => setHovering(true)}
             onPointerLeave={() => {
               releaseArrow();
