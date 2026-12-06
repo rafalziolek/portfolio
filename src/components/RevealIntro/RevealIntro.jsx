@@ -1,6 +1,6 @@
 'use client';
 
-import { Children, cloneElement, isValidElement, useState } from 'react';
+import { Children, cloneElement, isValidElement, useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import styles from './RevealIntro.module.scss';
 
@@ -48,7 +48,16 @@ const LINES = [
     ),
   },
   {
-    preview: 'Last song', lead: 'Last song I listened to was X by Y.',
+    // Filled from Spotify via /api/now-playing; placeholder until it loads.
+    preview: 'Last song',
+    lead: (track) =>
+      track ? (
+        <>
+          Last song I listened to was <a href={track.url}>{track.title}</a> by {track.artist}.
+        </>
+      ) : (
+        'Last song I listened to was X by Y.'
+      ),
     more: (
       <>
         You can also <span className={styles.underline}>check my log</span> here lol
@@ -83,20 +92,22 @@ function splitWords(node, state) {
   return node;
 }
 
-function RevealedLine({ line, skip }) {
+const leadOf = (line, track) => (typeof line.lead === 'function' ? line.lead(track) : line.lead);
+
+function RevealedLine({ line, skip, track }) {
   const state = { n: 0, skip };
   return (
     <>
-      {splitWords(line.lead, state)}
+      {splitWords(leadOf(line, track), state)}
       {line.more && <span className={styles.muted}> {splitWords(line.more, state)}</span>}
     </>
   );
 }
 
-function LineContent({ line }) {
+function LineContent({ line, track }) {
   return (
     <>
-      {line.lead}
+      {leadOf(line, track)}
       {line.more && <span className={styles.muted}> {line.more}</span>}
     </>
   );
@@ -111,7 +122,14 @@ export default function RevealIntro() {
   const [skips, setSkips] = useState({});
   const done = count >= LINES.length;
   const reduceMotion = useReducedMotion();
+  const [track, setTrack] = useState(null);
 
+  useEffect(() => {
+    fetch('/api/now-playing')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => data?.track && setTrack(data.track))
+      .catch(() => {});
+  }, []);
 
   return (
     <div className={styles.intro}>
@@ -122,7 +140,7 @@ export default function RevealIntro() {
             className={line.emphasis ? styles.emphasis : styles.line}
             data-initial={i === 0 || undefined}
           >
-            {i === 0 ? <LineContent line={line} /> : <RevealedLine line={line} skip={skips[i] ?? 0} />}
+            {i === 0 ? <LineContent line={line} track={track} /> : <RevealedLine line={line} skip={skips[i] ?? 0} track={track} />}
           </li>
         ))}
       </ol>
