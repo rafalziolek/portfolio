@@ -8,8 +8,6 @@
   counter-reset: intro;
 }
 
-// Superscript number hung in the left margin so every line's text stays
-// on the same edge. The "Still wanna do this?" interlude isn't counted.
 .line {
   position: relative;
   counter-increment: intro;
@@ -29,7 +27,7 @@
 .line,
 .emphasis {
   text-wrap: pretty;
-  hanging-punctuation: first last; // Safari only; harmless elsewhere
+  hanging-punctuation: first last;
 }
 
 .emphasis {
@@ -42,8 +40,6 @@
   color: var(--portfolio-muted);
 }
 
-// One word of a newly revealed line. Words fade in left to right; the
-// stagger is short so a full line lands in well under half a second.
 .word {
   animation: word-in 140ms ease-out both;
   animation-delay: calc(var(--i) * 12ms);
@@ -54,8 +50,6 @@
   text-underline-position: from-font;
 }
 
-// A link or underlined span in a revealed line: its words carry the underline
-// (see splitWords), so it fades in word by word with the text.
 .list .splitUnderline { text-decoration: none; }
 
 .wordUnderline {
@@ -66,8 +60,8 @@
 .revealRow {
   position: relative;
 
-  // When the next line is the bold interlude, sit where it will appear
-  // (after its top padding) and tease it in bold, so revealing doesn't shift.
+
+
   &[data-next-emphasis] {
     margin-top: 24px;
 
@@ -78,12 +72,10 @@
   }
 }
 
-// The whole row is the button: hovering it teases the next line's first
-// words, clicking anywhere on it reveals the full line.
 .reveal {
   display: block;
   width: 100%;
-  min-height: 1.5em; // one line, exactly as tall as a revealed one
+  min-height: 1.5em;
   padding: 0;
   border: 0;
   color: inherit;
@@ -93,25 +85,22 @@
   text-align: left;
   cursor: pointer;
 
-  // Doubled class to beat the theme's global :focus-visible ring.
+
   &#{&}:focus-visible {
     outline: none;
 
-    // Only the icon's 32px box gets the ring, not the preview text.
+
     .dot { outline: var(--focus-ring); }
   }
 
-  // Hidden right after a click until the pointer leaves the row, so the
-  // following line's tease doesn't flash in under the cursor.
+
+
   &:not([data-just-revealed]):hover .preview,
   &:not([data-just-revealed]):focus-visible .preview {
     visibility: visible;
   }
 }
 
-// Return-style arrow from the Paper design, hung in the left margin: a 32px
-// box (the focus ring and the icon's own hit area) with the 14 x 12.54 icon
-// centred where it always sat.
 .dot {
   position: absolute;
   top: calc(8.7px - (32px - 12.54px) / 2);
@@ -124,7 +113,7 @@
   border-radius: 2px;
   color: var(--portfolio-text);
 
-  // The Return icon sits 4px closer to the text than the arrow.
+
   &[data-icon='enter'] { left: calc(-24px - (32px - 14px) / 2); }
 
   svg {
@@ -143,8 +132,6 @@
   visibility: hidden;
 }
 
-// Phones only: a real "More" button instead of the hanging icon, from the
-// Paper mobile frame (32px tall, stone-800, 3px corners, plus + 13px label).
 .more {
   display: none;
 }
@@ -158,8 +145,8 @@
   .dot,
   .preview { display: none; }
 
-  // 24px between the last line and the button, also before the bold
-  // interlude (where the gap would otherwise stack).
+
+
   .revealRow,
   .revealRow[data-next-emphasis] { margin-top: 24px; }
 
@@ -176,7 +163,7 @@
     padding: 0 12px 0 8px;
     border-radius: 3px;
     color: #fff;
-    background: oklch(26.8% 0.007 34.298); // stone-800
+    background: oklch(26.8% 0.007 34.298);
     font-size: 13px;
     font-weight: 500;
     font-variation-settings: 'wght' 500, 'DRKM' var(--areal-dark-mode);
@@ -200,9 +187,6 @@
   .word { animation: none; }
 }
 
-
-// Alternative indicator: the Enter key glyph. It idles by breathing (a slow
-// fade between --min-opacity and full) or blinking like a terminal cursor.
 .enterKey {
   transform-origin: 50% 50%;
   animation: enter-breathe var(--period, 2.4s) ease-in-out infinite;
@@ -211,7 +195,7 @@
     animation: enter-blink var(--period, 1.06s) steps(1, end) infinite;
   }
 
-  // Pressed: full opacity right away, whatever point the cycle is at.
+
   &[data-pressed],
   &[data-pressed][data-animation='blinking'] {
     animation: none;

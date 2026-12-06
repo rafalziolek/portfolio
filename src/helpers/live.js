@@ -1,6 +1,5 @@
 import { getSpotifyAccessToken, spotifyConfigured, spotifyGet, toTrack } from '@/helpers/spotify';
 
-// The track Rafal is playing on Spotify right now, or the last one he played.
 export async function getNowPlaying() {
   if (!spotifyConfigured()) return { track: null, reason: 'not-configured' };
   const token = await getSpotifyAccessToken();
@@ -19,7 +18,6 @@ export async function getNowPlaying() {
   return { track: toTrack(data.items?.[0]?.track), playing: false };
 }
 
-// Rafal's current WaniKani level (read-only token in WANIKANI_API_TOKEN).
 export async function getWaniKaniLevel() {
   const token = process.env.WANIKANI_API_TOKEN;
   if (!token) return { level: null, reason: 'not-configured' };

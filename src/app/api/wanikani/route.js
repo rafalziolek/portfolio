@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getWaniKaniLevel } from '@/helpers/live';
 
-// The token never reaches the browser; only the level does.
 export const dynamic = 'force-dynamic';
 
 export async function GET() {

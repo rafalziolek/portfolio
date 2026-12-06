@@ -1,5 +1,4 @@
-// Server-only Spotify helpers. Credentials come from env vars set up by
-// scripts/spotify-auth.mjs and never reach the browser.
+
 
 export const spotifyConfigured = () =>
   Boolean(

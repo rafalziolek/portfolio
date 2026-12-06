@@ -8,10 +8,6 @@ import styles from './RevealIntro.module.scss';
 
 const FALLBACK_WANIKANI_LEVEL = 5;
 
-// Each entry is one paragraph of the intro. `lead` is the bright part,
-// `more` is the muted follow-up, `preview` is the tease shown on hover
-// before the line is revealed. Links without a known URL render as
-// underlined text until one is added.
 const LINES = [
   {
     lead: (
@@ -66,13 +62,6 @@ const LINES = [
   },
 ];
 
-// Wrap every word of a rich line in its own span, numbering them in reading
-// order. Words before `skip` (the ones the hover preview already showed) don't
-// animate; the rest fade in one after another, and the spans stay put on later
-// renders, so nothing replays or swaps out.
-// Inside a link (or an underlined span) the underline moves from the link onto
-// each word, so it fades in with its word instead of showing up first. Each
-// word keeps its trailing space, so the underline stays continuous.
 function splitWords(node, state, underlined = false) {
   if (typeof node === 'string') {
     return node.split(/(?<=\s)(?=\S)/).map((part, i) => {
@@ -101,8 +90,6 @@ function splitWords(node, state, underlined = false) {
   }
   return node;
 }
-
-// `lead` and `more` can be functions of the live data ({ track, level }).
 const resolve = (part, live) => (typeof part === 'function' ? part(live) : part);
 
 function RevealedLine({ line, skip, live }) {
@@ -125,21 +112,9 @@ function LineContent({ line, live }) {
     </>
   );
 }
-
-// The phone button's label for each click, in order; the Moar run starts on
-// the click that reveals "Still wanna do this? Ok.". The last one sticks.
 const MORE_LABELS = ['Read more', 'More', 'Keep going', 'Mooore', 'Moooooore', 'Moar!', 'Moar!!', 'Moar!!!'];
-
-// Matches the 640px breakpoint in the SCSS.
 const isPhone = () => window.matchMedia('(max-width: 640px)').matches;
-
-// Reveal progress lives in the client JS module: it survives navigating
-// within the site (to another page and back), so the first render
-// on return already has the revealed lines. A refresh starts over.
 const store = { count: null, track: null, level: null, requested: new Set() };
-
-// Live data, fetched just in time: when a line that needs it is one or two
-// clicks away, so it's there by the time the line is revealed.
 const LIVE = {
   track: { url: '/api/now-playing', pick: (data) => data?.track },
   level: { url: '/api/wanikani', pick: (data) => data?.level },
@@ -150,19 +125,16 @@ export default function RevealIntro() {
   const [count, setCount] = useState(() => Math.min(store.count ?? 1, LINES.length));
   const [justRevealed, setJustRevealed] = useState(false);
   const [hovering, setHovering] = useState(false);
-  // For each revealed line: how many leading words were already on screen
-  // in the hover preview (those don't animate).
+
   const [skips, setSkips] = useState({});
   const done = count >= LINES.length;
   const reduceMotion = useReducedMotion();
   const [track, setTrack] = useState(() => store.track);
   const [level, setLevel] = useState(() => store.level);
   const live = { track, level };
-  // Lines already shown on a previous visit render statically (no word animation).
+
   const [restored] = useState(() => count);
 
-  // Click feedback on the arrow, tunable live in DialKit (dev only; the panel
-  // isn't rendered in production, where the values below are the defaults).
   const arrowRef = useRef(null);
   const playArrowRef = useRef(() => {});
   const arrow = useDialKit(
@@ -203,15 +175,13 @@ export default function RevealIntro() {
     },
     { persist: true, onAction: (path) => path === 'play' && playArrowRef.current() }
   );
-  // Press on pointer/key down and hold there; spring back on release. The
-  // reveal itself still happens on click.
+
   const pressedRef = useRef(false);
   const pressArrow = () => {
     if (isPhone()) return pressPlus();
     const el = arrowRef.current;
     if (!el || pressedRef.current) return;
-    // The Return icon holds at full opacity and scales up slightly while
-    // pressed; its cycle restarts from full on release.
+
     if (arrow.icon === 'enter') {
       pressedRef.current = true;
       el.setAttribute('data-pressed', '');
@@ -231,8 +201,7 @@ export default function RevealIntro() {
         : { scale: 1 - amount };
     animate(el, peak, { duration: press, ease: 'easeOut' });
   };
-  // For squash & stretch the spring's overshoot is the stretch.
-  // Phone "More" button: a small press-in that springs back on release.
+
   const plusRef = useRef(null);
   const pressPlus = () => {
     const el = plusRef.current;
@@ -259,9 +228,6 @@ export default function RevealIntro() {
     window.setTimeout(releaseArrow, arrow.press * 1000 + 60);
   };
 
-  // On phones the page is bottom-aligned: once it's taller than the screen,
-  // keep it pinned to the bottom so new lines push the text up rather than
-  // landing below the fold.
   const pinBottomRef = useRef(false);
   const atBottom = () =>
     window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
@@ -284,9 +250,6 @@ export default function RevealIntro() {
     setJustRevealed(true);
   };
 
-  // Enter anywhere on the page reveals the next line too (pressed on key
-  // down, revealed on key up, like the button). Not while typing, or when a
-  // link or another control has focus and Enter means something else there.
   const keyRef = useRef({});
   keyRef.current = { reveal, pressArrow, releaseArrow };
   useEffect(() => {
@@ -325,7 +288,7 @@ export default function RevealIntro() {
     const setters = { track: setTrack, level: setLevel };
     LINES.forEach((line, i) => {
       const key = line.needs;
-      // Line i is revealed after (i - count + 1) more clicks.
+
       if (!key || i - count + 1 > PREFETCH_AHEAD || store.requested.has(key)) return;
       store.requested.add(key);
       fetch(LIVE[key].url)
@@ -354,7 +317,7 @@ export default function RevealIntro() {
         ))}
       </ol>
       {!done && (
-        // `layout` glides the button to its new spot as each line pushes it down.
+
         <motion.div
           layout={!reduceMotion}
           transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
@@ -408,8 +371,7 @@ export default function RevealIntro() {
                 </svg>
               )}
             </span>
-            {/* On phones there's no hover or margin to hang an icon in, so the
-                row shows a "More" button instead (Paper mobile frame). */}
+
             <span ref={plusRef} className={styles.more} aria-hidden='true'>
               <svg viewBox='0 0 14 14' width='14' height='14' fill='currentColor'>
                 <path d='M7.613 12.023V1.971C7.613 1.643 7.339 1.356 7.006 1.356 6.672 1.356 6.391 1.643 6.391 1.971V12.023C6.391 12.352 6.672 12.639 7.006 12.639 7.339 12.639 7.613 12.352 7.613 12.023ZM1.98 7.613H12.032C12.36 7.613 12.64 7.331 12.64 6.997 12.64 6.664 12.36 6.382 12.032 6.382H1.98C1.645 6.382 1.365 6.664 1.365 6.997 1.365 7.331 1.645 7.613 1.98 7.613Z' />

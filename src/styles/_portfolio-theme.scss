@@ -1,10 +1,9 @@
-// Shared look for the portfolio pages:
-// 19px Areal at 150% leading, stone-900 / stone-500 on white, stone-50 on
-// black in dark mode, and one link style.
+
+
 @mixin theme {
   --portfolio-background: #fff;
-  --portfolio-text: oklch(21.6% 0.006 56); // stone-900
-  --portfolio-muted: oklch(55.3% 0.013 58.1); // stone-500
+  --portfolio-text: oklch(21.6% 0.006 56);
+  --portfolio-muted: oklch(55.3% 0.013 58.1);
   --portfolio-accent: #0092e7;
   --areal-dark-mode: 0;
   color-scheme: light;
@@ -16,14 +15,14 @@
   font-variation-settings: 'wght' 400, 'DRKM' var(--areal-dark-mode);
   letter-spacing: 0;
   line-height: 1.5;
-  // Every paragraph avoids orphans and ragged last lines; headings opt into
-  // balance on their own. Only the wrap style, so nowrap rows stay nowrap.
+
+
   text-wrap-style: pretty;
 
   h1, h2 { font-size: inherit; }
 
-  // Focus: a 2px accent ring, 2px out, barely rounded. Selection: a light
-  // wash of the same blue.
+
+
   --focus-ring: 2px solid var(--portfolio-accent);
 
   :focus-visible {
@@ -36,7 +35,7 @@
     background: color-mix(in oklch, var(--portfolio-accent) 25%, transparent);
   }
 
-  // Thin underline; grey links brighten to the main text colour on hover.
+
   a {
     text-decoration: underline 1px;
     text-underline-position: from-font;
@@ -46,7 +45,7 @@
 
   @media (prefers-color-scheme: dark) {
     --portfolio-background: #000;
-    --portfolio-text: oklch(98.5% 0.001 106.4); // stone-50
+    --portfolio-text: oklch(98.5% 0.001 106.4);
     --areal-dark-mode: 1;
     color-scheme: dark;
   }
