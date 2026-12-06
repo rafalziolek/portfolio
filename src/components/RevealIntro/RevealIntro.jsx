@@ -220,9 +220,23 @@ export default function RevealIntro() {
     lastLineRef.current?.focus();
   }, [done]);
 
+  const listRef = useRef(null);
+  const announceRef = useRef(null);
+  const [announcement, setAnnouncement] = useState('');
+  useEffect(() => {
+    const index = announceRef.current;
+    if (index == null) return;
+    const key = LINES[index].needs;
+    if (key && store.requested.has(key) && !store[key]) return;
+    announceRef.current = null;
+    if (document.activeElement === lastLineRef.current) return;
+    setAnnouncement(listRef.current?.children[index]?.textContent.trim() ?? '');
+  }, [count, track, level, pending]);
+
   const reveal = () => {
     if (count >= LINES.length) return;
     focusLastRef.current = count + 1 >= LINES.length && document.activeElement === buttonRef.current;
+    announceRef.current = count;
     pinBottomRef.current = isPhone() && atBottom();
     const previewShown = hovering && !justRevealed;
     const skip = previewShown ? LINES[count].preview.split(' ').length : 0;
@@ -294,8 +308,7 @@ export default function RevealIntro() {
         id='intro-lines'
         role='list'
         className={styles.list}
-        aria-live={done ? 'off' : 'polite'}
-        aria-busy={LINES.slice(0, count).some((line) => line.needs && pending[line.needs]) || undefined}
+        ref={listRef}
       >
         {LINES.slice(0, count).map((line, i) => (
           <li
@@ -383,6 +396,9 @@ export default function RevealIntro() {
           </button>
         </motion.div>
       )}
+      <p className={styles.srOnly} role='status' aria-live='polite' aria-atomic='true'>
+        {announcement}
+      </p>
       <RevealDialRoot />
     </div>
   );
