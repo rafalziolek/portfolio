@@ -18,11 +18,11 @@
     content: counter(intro);
     position: absolute;
     top: 0;
-    right: calc(100% + 4px);
+    right: calc(100% + 4px + 0.25rem);
     font-size: 11px;
     line-height: 20px;
     font-variant-numeric: tabular-nums;
-    color: var(--portfolio-muted);
+    color: var(--portfolio-text);
   }
 }
 
