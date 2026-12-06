@@ -15,8 +15,7 @@ const LINES = [
   {
     lead: (
       <>
-        I&apos;m a software designer living in Warsaw, Poland. Currently building design systems at{' '}
-        <a href='https://www.netflix.com/'>Netflix</a>.
+        I&apos;m a software designer living in Warsaw, Poland. Currently building design systems at Netflix.
       </>
     ),
   },
