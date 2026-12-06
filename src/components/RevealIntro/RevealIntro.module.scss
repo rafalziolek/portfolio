@@ -161,48 +161,54 @@
   .revealRow[data-next-emphasis] { margin-top: 24px; }
 
   .reveal {
-    width: auto;
-    min-height: 0;
-  }
-
-  .more {
     display: flex;
     align-items: center;
     gap: 6px;
-    height: 32px;
-    padding: 0 12px 0 8px;
-    border-radius: 3px;
+    width: auto;
+    height: var(--pill-height, 34px);
+    min-height: 0;
+    padding: 0 var(--pill-padding-right, 14px) 0 var(--pill-padding-left, 10px);
+    border-radius: var(--pill-radius, 6px);
     color: var(--portfolio-text);
     background: oklch(92.3% 0.003 48.717);
     font-size: 13px;
-    font-weight: 500;
-    font-variation-settings: 'wght' 500, 'DRKM' var(--areal-dark-mode);
+    font-weight: 700;
+    font-variation-settings: 'wght' 700, 'DRKM' var(--areal-dark-mode);
     line-height: 1.375;
-
     transition: background-color 120ms ease-out;
     --more-bg-active: oklch(86.9% 0.005 56.366);
-
-    svg { opacity: 0.85; }
 
     @media (prefers-color-scheme: dark) {
       color: #fff;
       background: oklch(26.8% 0.007 34.298);
       --more-bg-active: oklch(37.4% 0.01 67.558);
     }
+
+    @media (hover: hover) {
+      &:hover { background: var(--more-bg-active); }
+    }
+
+    &:active,
+    &[data-pressed] {
+      background: var(--more-bg-active);
+      transition: none;
+    }
+
+    &#{&}:focus-visible:not([data-mouse-focus]) {
+      outline: var(--focus-ring);
+      outline-offset: 2px;
+    }
   }
 
-  @media (hover: hover) {
-    .reveal:hover .more { background: var(--more-bg-active); }
+  .more {
+    display: contents;
+
+    svg { opacity: 0.85; }
   }
 
-  .reveal:active .more {
-    background: var(--more-bg-active);
-    transition-duration: 0ms;
-  }
-
-  .reveal:focus-visible:not([data-mouse-focus]) .more {
-    outline: var(--focus-ring);
-    outline-offset: 2px;
+  .moreLabel {
+    display: block;
+    text-box: trim-both cap alphabetic;
   }
 }
 

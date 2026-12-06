@@ -14,3 +14,10 @@ export const TYPE_DEFAULTS = {
   headingWeight: 650,
   bodyWeight: 400,
 };
+
+export const PILL_DEFAULTS = {
+  height: 34,
+  paddingLeft: 10,
+  paddingRight: 14,
+  radius: 6,
+};

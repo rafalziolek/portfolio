@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { DialRoot, useDialKit } from 'dialkit';
 import 'dialkit/styles.css';
-import { REVEAL_ARROW_DEFAULTS, TYPE_DEFAULTS } from './revealArrowDefaults';
+import { PILL_DEFAULTS, REVEAL_ARROW_DEFAULTS, TYPE_DEFAULTS } from './revealArrowDefaults';
 
 const REVEAL_ARROW_SCHEMA = {
   variant: {
@@ -80,5 +80,24 @@ export function TypeDial() {
     document.documentElement.style.setProperty('--heading-wght', headingWeight);
     document.documentElement.style.setProperty('--body-wght', bodyWeight);
   }, [headingWeight, bodyWeight]);
+  return null;
+}
+
+const PILL_SCHEMA = {
+  height: [PILL_DEFAULTS.height, 24, 56, 1],
+  paddingLeft: [PILL_DEFAULTS.paddingLeft, 0, 32, 1],
+  paddingRight: [PILL_DEFAULTS.paddingRight, 0, 32, 1],
+  radius: [PILL_DEFAULTS.radius, 0, 28, 1],
+};
+
+export function PillDial() {
+  const { height, paddingLeft, paddingRight, radius } = useDialKit('Mobile button', PILL_SCHEMA, { persist: true });
+  useEffect(() => {
+    const style = document.documentElement.style;
+    style.setProperty('--pill-height', `${height}px`);
+    style.setProperty('--pill-padding-left', `${paddingLeft}px`);
+    style.setProperty('--pill-padding-right', `${paddingRight}px`);
+    style.setProperty('--pill-radius', `${radius}px`);
+  }, [height, paddingLeft, paddingRight, radius]);
   return null;
 }

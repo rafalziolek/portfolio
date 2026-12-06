@@ -11,3 +11,7 @@ export function RevealDialRoot() {
 export function TypeDial() {
   return null;
 }
+
+export function PillDial() {
+  return null;
+}
