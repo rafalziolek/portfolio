@@ -61,18 +61,18 @@ export default function RevealIntro() {
 
   return (
     <div className={styles.intro}>
-      <div id='intro-lines' aria-live='polite'>
+      <ol id='intro-lines' className={styles.list} aria-live='polite'>
         {LINES.slice(0, count).map((line, i) => (
-          <p
+          <li
             key={i}
             className={line.emphasis ? styles.emphasis : styles.line}
             data-initial={i === 0 || undefined}
           >
             {line.lead}
             {line.more && <span className={styles.muted}> {line.more}</span>}
-          </p>
+          </li>
         ))}
-      </div>
+      </ol>
       {!done && (
         <div className={styles.revealRow}>
           <button
