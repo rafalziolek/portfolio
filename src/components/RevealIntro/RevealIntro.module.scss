@@ -20,13 +20,15 @@
     font-size: 11px;
     line-height: 20px;
     font-variant-numeric: tabular-nums;
-    font-variation-settings: "MONO" 100;
+    font-variation-settings: 'MONO' 100, 'DRKM' var(--areal-dark-mode);
     color: var(--portfolio-text);
   }
 }
 
 .line,
 .emphasis {
+  &:focus { outline: none; }
+
   text-wrap: pretty;
   hanging-punctuation: first last;
 }

@@ -130,6 +130,7 @@ export default function RevealIntro() {
   const reduceMotion = useReducedMotion();
   const [track, setTrack] = useState(() => store.track);
   const [level, setLevel] = useState(() => store.level);
+  const [pending, setPending] = useState({});
   const live = { track, level };
 
   const [restored] = useState(() => count);
@@ -210,8 +211,18 @@ export default function RevealIntro() {
     window.scrollTo(0, document.documentElement.scrollHeight);
   }, [count]);
 
+  const buttonRef = useRef(null);
+  const lastLineRef = useRef(null);
+  const focusLastRef = useRef(false);
+  useEffect(() => {
+    if (!done || !focusLastRef.current) return;
+    focusLastRef.current = false;
+    lastLineRef.current?.focus();
+  }, [done]);
+
   const reveal = () => {
     if (count >= LINES.length) return;
+    focusLastRef.current = count + 1 >= LINES.length && document.activeElement === buttonRef.current;
     pinBottomRef.current = isPhone() && atBottom();
     const previewShown = hovering && !justRevealed;
     const skip = previewShown ? LINES[count].preview.split(' ').length : 0;
@@ -262,6 +273,7 @@ export default function RevealIntro() {
 
       if (!key || i - count + 1 > PREFETCH_AHEAD || store.requested.has(key)) return;
       store.requested.add(key);
+      setPending((prev) => ({ ...prev, [key]: true }));
       fetch(LIVE[key].url)
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
@@ -271,16 +283,25 @@ export default function RevealIntro() {
             setters[key](value);
           } else store.requested.delete(key);
         })
-        .catch(() => store.requested.delete(key));
+        .catch(() => store.requested.delete(key))
+        .finally(() => setPending((prev) => ({ ...prev, [key]: false })));
     });
   }, [count]);
 
   return (
     <div className={styles.intro}>
-      <ol id='intro-lines' className={styles.list} aria-live='polite'>
+      <ol
+        id='intro-lines'
+        role='list'
+        className={styles.list}
+        aria-live={done ? 'off' : 'polite'}
+        aria-busy={LINES.slice(0, count).some((line) => line.needs && pending[line.needs]) || undefined}
+      >
         {LINES.slice(0, count).map((line, i) => (
           <li
             key={i}
+            ref={i === LINES.length - 1 ? lastLineRef : undefined}
+            tabIndex={i === LINES.length - 1 ? -1 : undefined}
             className={line.emphasis ? styles.emphasis : styles.line}
           >
             {i < restored ? <LineContent line={line} live={live} /> : <RevealedLine line={line} skip={skips[i] ?? 0} live={live} />}
@@ -296,6 +317,7 @@ export default function RevealIntro() {
           data-next-emphasis={LINES[count].emphasis || undefined}
         >
           <button
+            ref={buttonRef}
             type='button'
             className={styles.reveal}
             onClick={reveal}
@@ -319,7 +341,7 @@ export default function RevealIntro() {
             }}
             data-just-revealed={justRevealed || undefined}
             aria-controls='intro-lines'
-            aria-label='Show the next line'
+            aria-label={`${MORE_LABELS[Math.min(count - 1, MORE_LABELS.length - 1)]}, line ${count + 1} of ${LINES.length}`}
           >
             <span className={styles.dot} data-icon={arrow.icon} aria-hidden='true'>
               {arrow.icon === 'enter' ? (
