@@ -33,9 +33,9 @@ const REVEAL_ARROW_SCHEMA = {
     ],
     default: REVEAL_ARROW_DEFAULTS.animation,
   },
-  period: [REVEAL_ARROW_DEFAULTS.period - 0.5, 0.4, 6, 0.1],
-  minOpacity: [REVEAL_ARROW_DEFAULTS.minOpacity + 0.25, 0, 1, 0.05],
-  returnScale: [REVEAL_ARROW_DEFAULTS.returnScale - 0.04, 0, 0.4, 0.01],
+  period: [REVEAL_ARROW_DEFAULTS.period, 0.4, 6, 0.1],
+  minOpacity: [REVEAL_ARROW_DEFAULTS.minOpacity, 0, 1, 0.05],
+  returnScale: [REVEAL_ARROW_DEFAULTS.returnScale, 0, 0.4, 0.01],
   play: { type: 'action', label: 'Play' },
 };
 
