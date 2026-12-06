@@ -93,15 +93,12 @@
   text-align: left;
   cursor: pointer;
 
-  &:focus-visible {
+  // Doubled class to beat the theme's global :focus-visible ring.
+  &#{&}:focus-visible {
     outline: none;
 
-    .dot {
-      outline: var(--focus-outline);
-      outline-offset: var(--focus-offset);
-      box-shadow: var(--focus-shadow);
-      border-radius: 2px;
-    }
+    // Only the icon's 32px box gets the ring, not the preview text.
+    .dot { outline: var(--focus-ring); }
   }
 
   // Hidden right after a click until the pointer leaves the row, so the
@@ -112,27 +109,31 @@
   }
 }
 
-// Return-style arrow from the Paper design, hung in the left margin.
+// Return-style arrow from the Paper design, hung in the left margin: a 32px
+// box (the focus ring and the icon's own hit area) with the 14 x 12.54 icon
+// centred where it always sat.
 .dot {
   position: absolute;
-  top: 8.7px;
-  left: -28px;
+  top: calc(8.7px - (32px - 12.54px) / 2);
+  left: calc(-28px - (32px - 14px) / 2);
   display: flex;
-  width: 14px;
-  height: 12.54px;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 2px;
   color: var(--portfolio-text);
-  opacity: 0.85;
 
   // The Return icon sits 4px closer to the text than the arrow.
-  &[data-icon='enter'] { left: -24px; }
+  &[data-icon='enter'] { left: calc(-24px - (32px - 14px) / 2); }
 
-  svg { display: block; overflow: visible; }
-
-  // Bigger hit area for the icon itself, which sits outside the row.
-  &::after {
-    content: '';
-    position: absolute;
-    inset: -12px;
+  svg {
+    display: block;
+    flex: none;
+    width: 14px;
+    height: 12.54px;
+    overflow: visible;
+    opacity: 0.85;
   }
 }
 
@@ -185,9 +186,8 @@
   }
 
   .reveal:focus-visible .more {
-    outline: var(--focus-outline);
-    outline-offset: var(--focus-offset);
-    box-shadow: var(--focus-shadow);
+    outline: var(--focus-ring);
+    outline-offset: 2px;
   }
 }
 
@@ -204,10 +204,6 @@
 // Alternative indicator: the Enter key glyph. It idles by breathing (a slow
 // fade between --min-opacity and full) or blinking like a terminal cursor.
 .enterKey {
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
   transform-origin: 50% 50%;
   animation: enter-breathe var(--period, 2.4s) ease-in-out infinite;
 

@@ -22,53 +22,17 @@
 
   h1, h2 { font-size: inherit; }
 
-  // Focus and selection. Variants are picked on <html> (DialKit, for now):
-  // data-focus = outline (default) | highlight | ring,
-  // data-selection = tint (default) | invert | accent.
-  --portfolio-tint: oklch(92.3% 0.003 48.717); // stone-200
-  --focus-outline: 1.5px solid var(--portfolio-text);
-  --focus-offset: 3px;
-  --focus-shadow: none;
-  --focus-link-outline: var(--focus-outline);
-  --focus-link-bg: transparent;
+  // Focus: a 2px accent ring, 2px out, barely rounded. Selection: a light
+  // wash of the same blue.
+  --focus-ring: 2px solid var(--portfolio-accent);
 
   :focus-visible {
-    outline: var(--focus-outline);
-    outline-offset: var(--focus-offset);
-    box-shadow: var(--focus-shadow);
+    outline: var(--focus-ring);
+    outline-offset: 2px;
     border-radius: 2px;
   }
 
-  a:focus-visible {
-    outline: var(--focus-link-outline);
-    background: var(--focus-link-bg);
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
-  }
-
-  // Links get a tinted block instead of an outline; other controls keep it.
-  :global(html[data-focus='highlight']) & {
-    --focus-link-outline: none;
-    --focus-link-bg: var(--portfolio-tint);
-  }
-
-  // A soft accent ring, separated from the content by a background gap.
-  :global(html[data-focus='ring']) & {
-    --focus-outline: none;
-    --focus-shadow: 0 0 0 2px var(--portfolio-background), 0 0 0 4px var(--portfolio-accent);
-    --focus-link-outline: none;
-  }
-
   ::selection {
-    background: var(--portfolio-tint);
-  }
-
-  :global(html[data-selection='invert']) & ::selection {
-    color: var(--portfolio-background);
-    background: var(--portfolio-text);
-  }
-
-  :global(html[data-selection='accent']) & ::selection {
     background: color-mix(in oklch, var(--portfolio-accent) 25%, transparent);
   }
 
@@ -83,7 +47,6 @@
   @media (prefers-color-scheme: dark) {
     --portfolio-background: #000;
     --portfolio-text: oklch(98.5% 0.001 106.4); // stone-50
-    --portfolio-tint: oklch(26.8% 0.007 34.298); // stone-800
     --areal-dark-mode: 1;
     color-scheme: dark;
   }

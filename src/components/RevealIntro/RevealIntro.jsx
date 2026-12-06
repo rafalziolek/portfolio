@@ -163,36 +163,6 @@ export default function RevealIntro() {
 
   // Click feedback on the arrow, tunable live in DialKit (dev only; the panel
   // isn't rendered in production, where the values below are the defaults).
-  // Focus and selection styles to compare (see _portfolio-theme.scss).
-  const look = useDialKit(
-    'Focus & selection',
-    {
-      focus: {
-        type: 'select',
-        options: [
-          { value: 'outline', label: 'Outline' },
-          { value: 'highlight', label: 'Highlight links' },
-          { value: 'ring', label: 'Accent ring' },
-        ],
-        default: 'outline',
-      },
-      selection: {
-        type: 'select',
-        options: [
-          { value: 'tint', label: 'Stone tint' },
-          { value: 'invert', label: 'Inverted' },
-          { value: 'accent', label: 'Blue tint' },
-        ],
-        default: 'tint',
-      },
-    },
-    { persist: true }
-  );
-  useEffect(() => {
-    document.documentElement.dataset.focus = look.focus;
-    document.documentElement.dataset.selection = look.selection;
-  }, [look.focus, look.selection]);
-
   const arrowRef = useRef(null);
   const playArrowRef = useRef(() => {});
   const arrow = useDialKit(
@@ -205,18 +175,18 @@ export default function RevealIntro() {
           { value: 'up', label: 'Scale up' },
           { value: 'squash', label: 'Squash & stretch' },
         ],
-        default: 'down',
+        default: 'squash',
       },
-      amount: [0.25, 0, 0.6, 0.01],
-      press: [0.07, 0.02, 0.3, 0.01],
-      spring: { type: 'spring', stiffness: 600, damping: 14, mass: 1 },
+      amount: [0.18, 0, 0.6, 0.01],
+      press: [0.08, 0.02, 0.3, 0.01],
+      spring: { type: 'spring', stiffness: 600, damping: 14, mass: 0.8 },
       icon: {
         type: 'select',
         options: [
           { value: 'arrow', label: 'Arrow' },
           { value: 'enter', label: 'Return' },
         ],
-        default: 'arrow',
+        default: 'enter',
       },
       animation: {
         type: 'select',
@@ -226,9 +196,9 @@ export default function RevealIntro() {
         ],
         default: 'breathing',
       },
-      period: [2.4, 0.4, 6, 0.1],
-      minOpacity: [0.2, 0, 1, 0.05],
-      returnScale: [0.15, 0, 0.4, 0.01],
+      period: [2.6, 0.4, 6, 0.1],
+      minOpacity: [0.1, 0, 1, 0.05],
+      returnScale: [0.18, 0, 0.4, 0.01],
       play: { type: 'action', label: 'Play' },
     },
     { persist: true, onAction: (path) => path === 'play' && playArrowRef.current() }
