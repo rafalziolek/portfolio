@@ -158,9 +158,8 @@
 .enterKey {
   display: block;
   width: 100%;
-  font-size: 16px;
-  line-height: 12.54px;
-  text-align: center;
+  height: 100%;
+  overflow: visible;
   transform-origin: 50% 50%;
   animation: enter-breathe var(--period, 2.4s) ease-in-out infinite;
 
