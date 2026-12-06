@@ -247,7 +247,13 @@ export default function RevealIntro() {
   };
 
   const keyRef = useRef({});
-  keyRef.current = { reveal, pressArrow, releaseArrow };
+  const focusButton = () => {
+    const el = buttonRef.current;
+    if (!el || document.activeElement === el) return;
+    el.setAttribute('data-mouse-focus', '');
+    el.focus({ preventScroll: true });
+  };
+  keyRef.current = { reveal, pressArrow, releaseArrow, focusButton };
   useEffect(() => {
     let held = false;
     const ignore = (event) => {
@@ -267,6 +273,7 @@ export default function RevealIntro() {
       if (event.key !== 'Enter' || !held) return;
       held = false;
       keyRef.current.releaseArrow();
+      keyRef.current.focusButton();
       keyRef.current.reveal();
     };
     window.addEventListener('keydown', onKeyDown);
