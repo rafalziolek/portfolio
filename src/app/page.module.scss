@@ -14,9 +14,8 @@
   @media (max-width: 640px) {
     align-items: flex-end;
     min-height: 100dvh;
-    // 32px top and bottom; 40px on the sides so the hung line numbers
-    // (and their 12px gap) keep about 20px from the screen edge.
-    padding: var(--space-5) 40px;
+    // 44px all round, from the Paper mobile frame.
+    padding: 44px;
   }
 }
 
@@ -52,6 +51,8 @@
   color: var(--portfolio-muted);
 }
 
-@media (pointer: coarse) {
+// Taller tap targets on touch screens, except on phones, where the Paper
+// mobile frame stacks the links tightly.
+@media (pointer: coarse) and (min-width: 641px) {
   .links li { min-height: 44px; }
 }

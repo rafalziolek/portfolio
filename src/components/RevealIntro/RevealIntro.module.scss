@@ -140,8 +140,9 @@
   visibility: hidden;
 }
 
-// Phones only: a real button with a plus instead of the hanging icon.
-.plus {
+// Phones only: a real "More" button instead of the hanging icon, from the
+// Paper mobile frame (32px tall, stone-800, 3px corners, plus + 13px label).
+.more {
   display: none;
 }
 
@@ -154,23 +155,34 @@
   .dot,
   .preview { display: none; }
 
+  // 24px between the last line and the button, also before the bold
+  // interlude (where the gap would otherwise stack).
+  .revealRow,
+  .revealRow[data-next-emphasis] { margin-top: 24px; }
+
   .reveal {
     width: auto;
-    margin-top: 8px;
+    min-height: 0;
   }
 
-  .plus {
+  .more {
     display: flex;
     align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    color: oklch(98.5% 0.001 106.4); // stone-50
-    background: oklch(37.4% 0.01 67.558); // stone-700
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px 0 8px;
+    border-radius: 3px;
+    color: #fff;
+    background: oklch(26.8% 0.007 34.298); // stone-800
+    font-size: 13px;
+    font-weight: 500;
+    font-variation-settings: 'wght' 500, 'DRKM' var(--areal-dark-mode);
+    line-height: 1.375;
+
+    svg { opacity: 0.85; }
   }
 
-  .reveal:focus-visible .plus {
+  .reveal:focus-visible .more {
     outline: 2px solid var(--portfolio-accent);
     outline-offset: 3px;
   }
