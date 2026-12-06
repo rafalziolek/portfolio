@@ -7,6 +7,8 @@ import { DialRoot, useDialKit } from 'dialkit';
 import 'dialkit/styles.css';
 import styles from './RevealIntro.module.scss';
 
+const FALLBACK_WANIKANI_LEVEL = 5;
+
 // Each entry is one paragraph of the intro. `lead` is the bright part,
 // `more` is the muted follow-up, `preview` is the tease shown on hover
 // before the line is revealed. Links without a known URL render as
@@ -40,11 +42,10 @@ const LINES = [
   { preview: 'I have two', lead: 'I have two cats.', more: 'Tesla and Newton.' },
   { preview: 'I love to', lead: 'I love to cook and bake.', more: 'Been focusing on Shokupans lately.' },
   {
-    // Level comes from WaniKani via /api/wanikani; 5 until it loads.
     preview: 'I am also',
     lead: 'I am also learning Japanese.',
     needs: 'level',
-    more: ({ level }) => `My current WaniKani level is ${level ?? 5}`,
+    more: ({ level }) => `My current WaniKani level is ${level ?? FALLBACK_WANIKANI_LEVEL}`,
   },
   { preview: 'Still wanna', lead: 'Still wanna do this? Ok.', emphasis: true },
   {
