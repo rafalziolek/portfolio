@@ -1,5 +1,6 @@
 import localFont from 'next/font/local';
 import RevealIntro from '@/components/RevealIntro/RevealIntro';
+import CenterOnLoad from '@/components/CenterOnLoad/CenterOnLoad';
 import styles from './page.module.scss';
 
 const areal = localFont({
@@ -24,7 +25,7 @@ const CONNECT = [
 export default function Home() {
   return (
     <main className={`${styles.page} ${areal.className}`}>
-      <div className={styles.content}>
+      <CenterOnLoad className={styles.content}>
         <header className={styles.intro}>
           <h1 className={styles.heading}>Rafal J. Ziolek</h1>
           <RevealIntro />
@@ -41,7 +42,7 @@ export default function Home() {
             ))}
           </ul>
         </section>
-      </div>
+      </CenterOnLoad>
     </main>
   );
 }

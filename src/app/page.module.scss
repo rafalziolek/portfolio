@@ -7,12 +7,12 @@
   --portfolio-accent: #0092e7;
   --areal-dark-mode: 0;
   color-scheme: light;
+  position: relative; // offset parent for CenterOnLoad's measurement
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   min-height: 100svh;
-  // Top-anchored so revealing lines grows the page downward instead of
-  // re-centering (and shifting) everything on each click.
-  padding: clamp(64px, 20svh, 224px) 16px 64px;
+  padding: 64px 16px;
   color: var(--portfolio-text);
   background: var(--portfolio-background);
   font-size: 19px;
@@ -39,6 +39,7 @@
   flex-direction: column;
   gap: 64px;
   width: min(100%, 530px);
+  margin-block: auto; // centred until CenterOnLoad freezes the offset
 }
 
 .heading {
