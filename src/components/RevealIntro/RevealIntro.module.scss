@@ -6,6 +6,8 @@
 .list {
   list-style: none;
   counter-reset: intro;
+
+  > li:focus { outline: none; }
 }
 
 .line {
@@ -27,7 +29,6 @@
 
 .line,
 .emphasis {
-  &:focus { outline: none; }
 
   text-wrap: pretty;
   hanging-punctuation: first last;
