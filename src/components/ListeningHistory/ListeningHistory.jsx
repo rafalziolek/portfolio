@@ -11,7 +11,6 @@ import {
   useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
-  useSpring,
   useTransform,
 } from 'framer-motion';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
@@ -63,8 +62,8 @@ async function requestListeningHistory(before = null) {
 // plays have already flown past the viewer. Scrolling into the past pulls the
 // stack towards you: the current cover grows and fades out past the viewer
 // while the one behind it comes forward into place. Scrolling forward does the
-// reverse. It's driven straight off the scroll position, so it's continuous,
-// interruptible, and plays even when two plays share the same artwork.
+// reverse. Each play has its own cover, so the step plays even when two plays
+// share the same artwork.
 const STACK_BEHIND = 4; // older covers shown receding behind the current one
 const STACK_AHEAD = 1; // newer covers kept around to fly in from the front
 
@@ -106,10 +105,30 @@ function StackCover({ timelinePosition, track }) {
   );
 }
 
-function CoverStack({ activeIndex, reduceMotion, timelinePosition, tracks }) {
-  // Follows the scroll position with a spring, so a single wheel notch or a
-  // click on a title still glides through the stack instead of jumping.
-  const stackPosition = useSpring(timelinePosition, { stiffness: 320, damping: 36, mass: 1 });
+// The covers don't follow the scroll frame by frame. Each time the active
+// play changes, the stack runs one fixed-length step to it, straight away.
+// If you've moved more than one play (fast scrolling, or a change arriving
+// mid-step), it starts one play short of the new one and steps from there, so
+// the artwork is always one clean move to where you are, never a backlog.
+const COVER_STEP = { duration: 0.45, ease: [0.32, 0.72, 0, 1] };
+
+function CoverStack({ activeIndex, reduceMotion, tracks }) {
+  const target = tracks[activeIndex].historyPosition;
+  const coverPosition = useMotionValue(target);
+
+  useEffect(() => {
+    if (reduceMotion) {
+      coverPosition.jump(target);
+      return undefined;
+    }
+    const from = coverPosition.get();
+    if (from === target) return undefined;
+    const direction = Math.sign(target - from);
+    if (Math.abs(target - from) > 1) coverPosition.jump(target - direction);
+    const controls = animate(coverPosition, target, COVER_STEP);
+    return () => controls.stop();
+  }, [coverPosition, reduceMotion, target]);
+
   if (reduceMotion) {
     const track = tracks[activeIndex];
     return (
@@ -133,7 +152,7 @@ function CoverStack({ activeIndex, reduceMotion, timelinePosition, tracks }) {
   return (
     <div className={styles.cover}>
       {tracks.slice(start, end).map((track) => (
-        <StackCover key={track.historyKey} timelinePosition={stackPosition} track={track} />
+        <StackCover key={track.historyKey} timelinePosition={coverPosition} track={track} />
       ))}
     </div>
   );
@@ -348,12 +367,7 @@ function History({ hasMore, loadingMore, loadError, onLoadMore, scrollRef, touch
           {tracks[safeActiveIndex].playedAtLabel && (
             <p className={styles.playedAt}>{tracks[safeActiveIndex].playedAtLabel}</p>
           )}
-          <CoverStack
-            activeIndex={safeActiveIndex}
-            reduceMotion={reduceMotion}
-            timelinePosition={timelinePosition}
-            tracks={tracks}
-          />
+          <CoverStack activeIndex={safeActiveIndex} reduceMotion={reduceMotion} tracks={tracks} />
           <div className={styles.list}>
             {tracks.slice(visibleStart, visibleEnd).map((track, offset) => (
               <HistoryTrack
