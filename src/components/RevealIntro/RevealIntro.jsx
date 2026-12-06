@@ -165,16 +165,15 @@ export default function RevealIntro() {
     animate(el, peak, { duration: press, ease: 'easeOut' });
   };
 
-  const plusRef = useRef(null);
   const pressPlus = () => {
-    const el = plusRef.current;
+    const el = buttonRef.current;
     if (!el || pressedRef.current) return;
     pressedRef.current = true;
     if (!reduceMotion) animate(el, { scale: 0.95 }, { duration: arrow.press, ease: 'easeOut' });
   };
   const releaseArrow = () => {
     if (isPhone()) {
-      const el = plusRef.current;
+      const el = buttonRef.current;
       if (!el || !pressedRef.current) return;
       pressedRef.current = false;
       animate(el, { scale: 1 }, arrow.spring);
@@ -392,11 +391,11 @@ export default function RevealIntro() {
               )}
             </span>
 
-            <span ref={plusRef} className={styles.more} aria-hidden='true'>
+            <span className={styles.more} aria-hidden='true'>
               <svg viewBox='0 0 14 14' width='14' height='14' fill='currentColor'>
                 <path d='M7.613 12.023V1.971C7.613 1.643 7.339 1.356 7.006 1.356 6.672 1.356 6.391 1.643 6.391 1.971V12.023C6.391 12.352 6.672 12.639 7.006 12.639 7.339 12.639 7.613 12.352 7.613 12.023ZM1.98 7.613H12.032C12.36 7.613 12.64 7.331 12.64 6.997 12.64 6.664 12.36 6.382 12.032 6.382H1.98C1.645 6.382 1.365 6.664 1.365 6.997 1.365 7.331 1.645 7.613 1.98 7.613Z' />
               </svg>
-              {MORE_LABELS[Math.min(count - 1, MORE_LABELS.length - 1)]}
+              <span className={styles.moreLabel}>{MORE_LABELS[Math.min(count - 1, MORE_LABELS.length - 1)]}</span>
             </span>
             <span className={styles.preview} aria-hidden='true'>
               {LINES[count].preview}…
