@@ -183,6 +183,14 @@ export default function RevealIntro() {
       amount: [0.25, 0, 0.6, 0.01],
       press: [0.07, 0.02, 0.3, 0.01],
       spring: { type: 'spring', stiffness: 600, damping: 14, mass: 1 },
+      icon: {
+        type: 'select',
+        options: [
+          { value: 'arrow', label: 'Arrow' },
+          { value: 'enter', label: 'Enter key ⏎' },
+        ],
+        default: 'arrow',
+      },
       play: { type: 'action', label: 'Play' },
     },
     { persist: true, onAction: (path) => path === 'play' && playArrowRef.current() }
@@ -214,6 +222,48 @@ export default function RevealIntro() {
     pressArrow();
     window.setTimeout(releaseArrow, arrow.press * 1000 + 60);
   };
+
+  const reveal = () => {
+    if (count >= LINES.length) return;
+    const previewShown = hovering && !justRevealed;
+    const skip = previewShown ? LINES[count].preview.split(' ').length : 0;
+    setSkips((prev) => ({ ...prev, [count]: skip }));
+    setCount((c) => Math.min(c + 1, LINES.length));
+    setJustRevealed(true);
+  };
+
+  // Enter anywhere on the page reveals the next line too (pressed on key
+  // down, revealed on key up, like the button). Not while typing, or when a
+  // link or another control has focus and Enter means something else there.
+  const keyRef = useRef({});
+  keyRef.current = { reveal, pressArrow, releaseArrow };
+  useEffect(() => {
+    let held = false;
+    const ignore = (event) => {
+      const el = event.target;
+      if (!(el instanceof Element) || el === document.body) return false;
+      return Boolean(el.closest('input, textarea, select, a, button, [contenteditable], .dialkit-root'));
+    };
+    const onKeyDown = (event) => {
+      if (event.key !== 'Enter' || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
+      if (ignore(event)) return;
+      event.preventDefault();
+      held = true;
+      keyRef.current.pressArrow();
+    };
+    const onKeyUp = (event) => {
+      if (event.key !== 'Enter' || !held) return;
+      held = false;
+      keyRef.current.releaseArrow();
+      keyRef.current.reveal();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+    };
+  }, []);
 
   useEffect(() => {
     Object.assign(store, { count, track, level });
@@ -263,13 +313,7 @@ export default function RevealIntro() {
           <button
             type='button'
             className={styles.reveal}
-            onClick={() => {
-              const previewShown = hovering && !justRevealed;
-              const skip = previewShown ? LINES[count].preview.split(' ').length : 0;
-              setSkips((prev) => ({ ...prev, [count]: skip }));
-              setCount((c) => c + 1);
-              setJustRevealed(true);
-            }}
+            onClick={reveal}
             onPointerDown={(event) => event.button === 0 && pressArrow()}
             onPointerUp={releaseArrow}
             onPointerCancel={releaseArrow}
@@ -287,18 +331,24 @@ export default function RevealIntro() {
             aria-label='Show the next line'
           >
             <span className={styles.dot} aria-hidden='true'>
-              <svg
-                ref={arrowRef}
-                viewBox='2.002 1.729 14.011 12.548'
-                width='14'
-                height='12.54'
-                style={{ transformOrigin: '50% 50%' }}
-              >
-                <path
-                  fill='currentColor'
-                  d='M15.209 8.013L11.857 10.971 10.077 12.726C9.953 12.847 9.882 13.028 9.882 13.21 9.882 13.596 10.192 13.881 10.585 13.881 10.773 13.881 10.953 13.809 11.126 13.65L16.419 8.54C16.582 8.382 16.67 8.203 16.67 8.013 16.67 7.822 16.582 7.643 16.419 7.485L11.109 2.359C10.951 2.207 10.773 2.146 10.585 2.146 10.192 2.146 9.882 2.421 9.882 2.815 9.882 2.997 9.955 3.18 10.077 3.299L11.857 5.046ZM15.2 7.45L12.622 7.318 7.069 7.317C4.136 7.317 3.104 6.149 3.104 3.284 3.113 2.939 3.116 2.637 3.124 2.394 3.124 1.98 2.833 1.704 2.415 1.704 1.986 1.704 1.792 1.972 1.729 2.279 1.675 2.512 1.658 2.902 1.658 3.355 1.658 7.089 3.204 8.709 7.002 8.709L12.622 8.707 15.191 8.584C15.523 8.568 15.791 8.323 15.791 8.013 15.791 7.702 15.531 7.458 15.2 7.45Z'
-                />
-              </svg>
+              {arrow.icon === 'enter' ? (
+                <span ref={arrowRef} className={styles.enterKey}>
+                  ⏎
+                </span>
+              ) : (
+                <svg
+                  ref={arrowRef}
+                  viewBox='2.002 1.729 14.011 12.548'
+                  width='14'
+                  height='12.54'
+                  style={{ transformOrigin: '50% 50%' }}
+                >
+                  <path
+                    fill='currentColor'
+                    d='M15.209 8.013L11.857 10.971 10.077 12.726C9.953 12.847 9.882 13.028 9.882 13.21 9.882 13.596 10.192 13.881 10.585 13.881 10.773 13.881 10.953 13.809 11.126 13.65L16.419 8.54C16.582 8.382 16.67 8.203 16.67 8.013 16.67 7.822 16.582 7.643 16.419 7.485L11.109 2.359C10.951 2.207 10.773 2.146 10.585 2.146 10.192 2.146 9.882 2.421 9.882 2.815 9.882 2.997 9.955 3.18 10.077 3.299L11.857 5.046ZM15.2 7.45L12.622 7.318 7.069 7.317C4.136 7.317 3.104 6.149 3.104 3.284 3.113 2.939 3.116 2.637 3.124 2.394 3.124 1.98 2.833 1.704 2.415 1.704 1.986 1.704 1.792 1.972 1.729 2.279 1.675 2.512 1.658 2.902 1.658 3.355 1.658 7.089 3.204 8.709 7.002 8.709L12.622 8.707 15.191 8.584C15.523 8.568 15.791 8.323 15.791 8.013 15.791 7.702 15.531 7.458 15.2 7.45Z'
+                  />
+                </svg>
+              )}
             </span>
             <span className={styles.preview} aria-hidden='true'>
               {LINES[count].preview}…
