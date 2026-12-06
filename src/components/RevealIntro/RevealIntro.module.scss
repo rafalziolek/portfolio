@@ -84,6 +84,9 @@
   line-height: 1.5;
   text-align: left;
   cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 
 
   &#{&}:focus-visible {
