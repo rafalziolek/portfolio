@@ -3,7 +3,7 @@
 @mixin theme {
   --portfolio-background: #fff;
   --portfolio-text: oklch(21.6% 0.006 56);
-  --portfolio-muted: oklch(55.3% 0.013 58.1);
+  --portfolio-muted: oklch(55.3% 0.013 58.1); // 4.79:1 on #fff
   --portfolio-accent: #0092e7;
   --areal-dark-mode: 0;
   color-scheme: light;
@@ -47,6 +47,8 @@
   @media (prefers-color-scheme: dark) {
     --portfolio-background: #000;
     --portfolio-text: oklch(98.5% 0.001 106.4);
+    // Lighter muted gray in dark mode to keep WCAG AA 4.5:1 on #000 (55.3% only reaches 4.39:1)
+    --portfolio-muted: oklch(57% 0.013 58.1);
     --areal-dark-mode: 1;
     color-scheme: dark;
   }
