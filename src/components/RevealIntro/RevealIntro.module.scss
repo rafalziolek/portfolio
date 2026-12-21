@@ -5,6 +5,12 @@ $spring-ease: linear(
   0.9985, 0.9992, 1
 );
 
+@counter-style intro-circled {
+  system: fixed;
+  symbols: '\2460' '\2461' '\2462' '\2463' '\2464' '\2465' '\2466' '\2467' '\2468';
+  fallback: decimal;
+}
+
 .intro {
   display: flex;
   flex-direction: column;
@@ -22,13 +28,13 @@ $spring-ease: linear(
   counter-increment: intro;
 
   &::before {
-    content: counter(intro);
+    content: counter(intro, var(--counter-style, decimal));
     position: absolute;
     top: 0;
     right: calc(100% + 4px + 0.25rem);
-    font-size: 11px;
+    font-size: var(--counter-size, 11px);
+    font-feature-settings: var(--counter-features, 'ss12');
     line-height: 20px;
-    font-variant-numeric: tabular-nums;
     font-variation-settings: 'MONO' 100, 'DRKM' var(--areal-dark-mode);
     color: var(--portfolio-text);
   }

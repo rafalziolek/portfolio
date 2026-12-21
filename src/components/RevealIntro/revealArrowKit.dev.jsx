@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { DialRoot, useDialKit } from 'dialkit';
 import 'dialkit/styles.css';
-import { MARKS_DEFAULTS, PILL_DEFAULTS, REVEAL_ARROW_DEFAULTS, TYPE_DEFAULTS } from './revealArrowDefaults';
+import { COUNTER_DEFAULTS, MARKS_DEFAULTS, PILL_DEFAULTS, REVEAL_ARROW_DEFAULTS, TYPE_DEFAULTS } from './revealArrowDefaults';
 
 const REVEAL_ARROW_SCHEMA = {
   variant: {
@@ -195,5 +195,36 @@ export function MarksDial() {
     style.setProperty('--mark-gap', `${gap}px`);
     style.setProperty('--mark-thickness', `${thickness}px`);
   }, [length, gap, thickness]);
+  return null;
+}
+
+const COUNTER_SCHEMA = {
+  style: {
+    type: 'select',
+    options: [
+      { value: 'filled', label: 'Filled circle' },
+      { value: 'outline', label: 'Outline circle' },
+      { value: 'plain', label: 'Plain number' },
+    ],
+    default: COUNTER_DEFAULTS.style,
+  },
+  size: [COUNTER_DEFAULTS.size, 8, 20, 0.5],
+};
+
+const COUNTER_STYLES = {
+  filled: { style: 'decimal', features: "'ss12'" },
+  outline: { style: 'intro-circled', features: 'normal' },
+  plain: { style: 'decimal', features: "'tnum'" },
+};
+
+export function CounterDial() {
+  const { style, size } = useDialKit('Line numbers', COUNTER_SCHEMA, { persist: true });
+  useEffect(() => {
+    const root = document.documentElement.style;
+    const picked = COUNTER_STYLES[style] ?? COUNTER_STYLES.filled;
+    root.setProperty('--counter-style', picked.style);
+    root.setProperty('--counter-features', picked.features);
+    root.setProperty('--counter-size', `${size}px`);
+  }, [style, size]);
   return null;
 }

@@ -27,3 +27,8 @@ export const MARKS_DEFAULTS = {
   gap: 8,
   thickness: 1,
 };
+
+export const COUNTER_DEFAULTS = {
+  style: 'filled',
+  size: 11,
+};

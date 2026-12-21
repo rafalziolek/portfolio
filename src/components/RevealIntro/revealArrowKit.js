@@ -19,3 +19,7 @@ export function PillDial() {
 export function MarksDial() {
   return null;
 }
+
+export function CounterDial() {
+  return null;
+}
