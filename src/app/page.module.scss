@@ -55,15 +55,19 @@
 }
 
 .marks {
-  --col-left: calc(50% - 240px);
-  --col-right: calc(50% + 240px);
+  --col-left: max(16px, 50% - 240px);
+  --col-right: min(100% - 16px, 50% + 240px);
+  --length: var(--mark-length, 12px);
+  --gap: var(--mark-gap, 8px);
+  --thickness: var(--mark-thickness, 1px);
   position: fixed;
   inset: 0;
   z-index: 1;
   pointer-events: none;
 
   @media (max-width: 640px) {
-    display: none;
+    --col-left: 44px;
+    --col-right: calc(100% - 44px);
   }
 }
 
@@ -78,41 +82,41 @@
   }
 
   &::before {
-    width: 1px;
-    height: 12px;
+    width: var(--thickness);
+    height: var(--length);
   }
 
   &::after {
-    width: 12px;
-    height: 1px;
+    width: var(--length);
+    height: var(--thickness);
   }
 
   &[data-corner^='t'] {
     top: 0;
 
     &::before { top: 0; }
-    &::after { top: 20px; }
+    &::after { top: calc(var(--length) + var(--gap)); }
   }
 
   &[data-corner^='b'] {
     bottom: 0;
 
     &::before { bottom: 0; }
-    &::after { bottom: 20px; }
+    &::after { bottom: calc(var(--length) + var(--gap)); }
   }
 
   &[data-corner$='l'] {
     left: var(--col-left);
 
     &::before { left: 0; }
-    &::after { left: -20px; }
+    &::after { left: calc(-1 * (var(--length) + var(--gap))); }
   }
 
   &[data-corner$='r'] {
     left: var(--col-right);
 
-    &::before { left: -1px; }
-    &::after { left: 8px; }
+    &::before { left: calc(-1 * var(--thickness)); }
+    &::after { left: var(--gap); }
   }
 }
 

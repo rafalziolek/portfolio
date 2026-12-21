@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { DialRoot, useDialKit } from 'dialkit';
 import 'dialkit/styles.css';
-import { PILL_DEFAULTS, REVEAL_ARROW_DEFAULTS, TYPE_DEFAULTS } from './revealArrowDefaults';
+import { MARKS_DEFAULTS, PILL_DEFAULTS, REVEAL_ARROW_DEFAULTS, TYPE_DEFAULTS } from './revealArrowDefaults';
 
 const REVEAL_ARROW_SCHEMA = {
   variant: {
@@ -178,5 +178,22 @@ export function PillDial() {
     style.setProperty('--pill-padding-right', `${paddingRight}px`);
     style.setProperty('--pill-radius', `${radius}px`);
   }, [height, paddingLeft, paddingRight, radius]);
+  return null;
+}
+
+const MARKS_SCHEMA = {
+  length: [MARKS_DEFAULTS.length, 2, 40, 1],
+  gap: [MARKS_DEFAULTS.gap, 0, 40, 1],
+  thickness: [MARKS_DEFAULTS.thickness, 0.5, 4, 0.5],
+};
+
+export function MarksDial() {
+  const { length, gap, thickness } = useDialKit('Corner marks', MARKS_SCHEMA, { persist: true });
+  useEffect(() => {
+    const style = document.documentElement.style;
+    style.setProperty('--mark-length', `${length}px`);
+    style.setProperty('--mark-gap', `${gap}px`);
+    style.setProperty('--mark-thickness', `${thickness}px`);
+  }, [length, gap, thickness]);
   return null;
 }

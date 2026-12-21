@@ -15,3 +15,7 @@ export function TypeDial() {
 export function PillDial() {
   return null;
 }
+
+export function MarksDial() {
+  return null;
+}

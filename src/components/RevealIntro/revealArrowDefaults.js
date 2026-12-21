@@ -21,3 +21,9 @@ export const PILL_DEFAULTS = {
   paddingRight: 14,
   radius: 6,
 };
+
+export const MARKS_DEFAULTS = {
+  length: 12,
+  gap: 8,
+  thickness: 1,
+};
