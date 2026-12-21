@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { DialRoot, useDialKit } from 'dialkit';
 import 'dialkit/styles.css';
-import { PILL_DEFAULTS, REVEAL_ARROW_DEFAULTS, TYPE_DEFAULTS } from './revealArrowDefaults';
+import { COUNTER_DEFAULTS, MARKS_DEFAULTS, PILL_DEFAULTS, REVEAL_ARROW_DEFAULTS, TYPE_DEFAULTS } from './revealArrowDefaults';
 
 const REVEAL_ARROW_SCHEMA = {
   variant: {
@@ -178,5 +178,63 @@ export function PillDial() {
     style.setProperty('--pill-padding-right', `${paddingRight}px`);
     style.setProperty('--pill-radius', `${radius}px`);
   }, [height, paddingLeft, paddingRight, radius]);
+  return null;
+}
+
+const MARKS_SCHEMA = {
+  length: [MARKS_DEFAULTS.length, 2, 40, 1],
+  gap: [MARKS_DEFAULTS.gap, 0, 40, 1],
+  thickness: [MARKS_DEFAULTS.thickness, 0.5, 4, 0.5],
+};
+
+export function MarksDial() {
+  const { length, gap, thickness } = useDialKit('Corner marks', MARKS_SCHEMA, { persist: true });
+  useEffect(() => {
+    const style = document.documentElement.style;
+    style.setProperty('--mark-length', `${length}px`);
+    style.setProperty('--mark-gap', `${gap}px`);
+    style.setProperty('--mark-thickness', `${thickness}px`);
+  }, [length, gap, thickness]);
+  return null;
+}
+
+const COUNTER_SCHEMA = {
+  style: {
+    type: 'select',
+    options: [
+      { value: 'filled', label: 'Filled circle' },
+      { value: 'outline', label: 'Outline circle' },
+      { value: 'plain', label: 'Plain number' },
+    ],
+    default: COUNTER_DEFAULTS.style,
+  },
+  placement: {
+    type: 'select',
+    options: [
+      { value: 'superscript', label: 'Superscript' },
+      { value: 'text', label: 'Normal text' },
+    ],
+    default: COUNTER_DEFAULTS.placement,
+  },
+  size: [COUNTER_DEFAULTS.size, 8, 20, 0.5],
+};
+
+const COUNTER_STYLES = {
+  filled: { style: 'decimal', features: "'ss12'", mono: 0 },
+  outline: { style: 'intro-circled', features: 'normal', mono: 0 },
+  plain: { style: 'decimal', features: "'tnum'", mono: 100 },
+};
+
+export function CounterDial() {
+  const { style, placement, size } = useDialKit('Line numbers', COUNTER_SCHEMA, { persist: true });
+  useEffect(() => {
+    const root = document.documentElement.style;
+    const picked = COUNTER_STYLES[style] ?? COUNTER_STYLES.filled;
+    root.setProperty('--counter-style', picked.style);
+    root.setProperty('--counter-features', picked.features);
+    root.setProperty('--counter-size', `${size}px`);
+    document.documentElement.dataset.counterPlacement = placement;
+    root.setProperty('--counter-mono', picked.mono);
+  }, [style, placement, size]);
   return null;
 }

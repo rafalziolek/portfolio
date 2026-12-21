@@ -41,6 +41,11 @@ export default function Home() {
           </ul>
         </section>
       </div>
+      <div className={styles.marks} aria-hidden='true'>
+        {['tl', 'tr', 'bl', 'br'].map((corner) => (
+          <span key={corner} className={styles.mark} data-corner={corner} />
+        ))}
+      </div>
     </main>
   );
 }
