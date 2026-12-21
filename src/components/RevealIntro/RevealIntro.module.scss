@@ -24,6 +24,7 @@ $spring-ease: linear(
 }
 
 .line {
+  --counter-gap: calc(4px + 0.25rem);
   position: relative;
   counter-increment: intro;
 
@@ -31,13 +32,23 @@ $spring-ease: linear(
     content: counter(intro, var(--counter-style, decimal));
     position: absolute;
     top: 0;
-    right: calc(100% + 4px + 0.25rem);
+    right: calc(100% + var(--counter-gap));
     font-size: var(--counter-size, 11px);
     font-feature-settings: var(--counter-features, 'ss12');
-    line-height: var(--counter-line-height, 20px);
+    line-height: 20px;
     font-variation-settings: 'MONO' var(--counter-mono, 0), 'DRKM' var(--areal-dark-mode);
     color: var(--portfolio-text);
   }
+}
+
+:global(html[data-counter-placement='text']) .line::before {
+  position: static;
+  display: inline-flex;
+  justify-content: flex-end;
+  width: 0;
+  line-height: inherit;
+  white-space: nowrap;
+  transform: translateX(calc(-1 * var(--counter-gap)));
 }
 
 .line,
@@ -187,7 +198,7 @@ $spring-ease: linear(
 }
 
 @media (max-width: 640px) {
-  .line::before { right: calc(100% + 12px); }
+  .line { --counter-gap: 12px; }
 
   .dot,
   .preview { display: none; }

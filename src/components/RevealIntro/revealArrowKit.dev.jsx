@@ -232,9 +232,8 @@ export function CounterDial() {
     const picked = COUNTER_STYLES[style] ?? COUNTER_STYLES.filled;
     root.setProperty('--counter-style', picked.style);
     root.setProperty('--counter-features', picked.features);
-    const text = placement === 'text';
-    root.setProperty('--counter-size', text ? '1em' : `${size}px`);
-    root.setProperty('--counter-line-height', text ? '1.5' : '20px');
+    root.setProperty('--counter-size', `${size}px`);
+    document.documentElement.dataset.counterPlacement = placement;
     root.setProperty('--counter-mono', picked.mono);
   }, [style, placement, size]);
   return null;
