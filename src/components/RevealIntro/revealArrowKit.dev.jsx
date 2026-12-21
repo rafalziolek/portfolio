@@ -212,9 +212,9 @@ const COUNTER_SCHEMA = {
 };
 
 const COUNTER_STYLES = {
-  filled: { style: 'decimal', features: "'ss12'" },
-  outline: { style: 'intro-circled', features: 'normal' },
-  plain: { style: 'decimal', features: "'tnum'" },
+  filled: { style: 'decimal', features: "'ss12'", mono: 0 },
+  outline: { style: 'intro-circled', features: 'normal', mono: 0 },
+  plain: { style: 'decimal', features: "'tnum'", mono: 100 },
 };
 
 export function CounterDial() {
@@ -225,6 +225,7 @@ export function CounterDial() {
     root.setProperty('--counter-style', picked.style);
     root.setProperty('--counter-features', picked.features);
     root.setProperty('--counter-size', `${size}px`);
+    root.setProperty('--counter-mono', picked.mono);
   }, [style, size]);
   return null;
 }
