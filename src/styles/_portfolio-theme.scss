@@ -5,11 +5,12 @@
   --portfolio-text: oklch(21.6% 0.006 56);
   --portfolio-muted: oklch(55.3% 0.013 58.1); // 4.79:1 on #fff
   --portfolio-accent: #0092e7;
+  --portfolio-mark: #222;
   --areal-dark-mode: 0;
   color-scheme: light;
   color: var(--portfolio-text);
   background: var(--portfolio-background);
-  font-size: 19px;
+  font-size: 15px;
   font-weight: var(--body-wght, 400);
   font-synthesis: none;
   font-variation-settings: 'wght' var(--body-wght, 400), 'DRKM' var(--areal-dark-mode);
@@ -49,12 +50,13 @@
     --portfolio-text: oklch(98.5% 0.001 106.4);
     // Lighter muted gray in dark mode to keep WCAG AA 4.5:1 on #000 (55.3% only reaches 4.39:1)
     --portfolio-muted: oklch(57% 0.013 58.1);
+    --portfolio-mark: #ddd;
     --areal-dark-mode: 1;
     color-scheme: dark;
   }
 }
 
 @mixin heading {
-  font-weight: var(--heading-wght, 650);
-  font-variation-settings: 'wght' var(--heading-wght, 650), 'DRKM' var(--areal-dark-mode);
+  font-weight: var(--heading-wght, 600);
+  font-variation-settings: 'wght' var(--heading-wght, 600), 'DRKM' var(--areal-dark-mode);
 }
