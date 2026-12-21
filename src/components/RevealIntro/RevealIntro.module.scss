@@ -34,7 +34,7 @@ $spring-ease: linear(
     right: calc(100% + 4px + 0.25rem);
     font-size: var(--counter-size, 11px);
     font-feature-settings: var(--counter-features, 'ss12');
-    line-height: 20px;
+    line-height: var(--counter-line-height, 20px);
     font-variation-settings: 'MONO' var(--counter-mono, 0), 'DRKM' var(--areal-dark-mode);
     color: var(--portfolio-text);
   }

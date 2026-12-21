@@ -30,5 +30,6 @@ export const MARKS_DEFAULTS = {
 
 export const COUNTER_DEFAULTS = {
   style: 'filled',
+  placement: 'superscript',
   size: 11,
 };

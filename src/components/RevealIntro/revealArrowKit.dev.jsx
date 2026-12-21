@@ -208,6 +208,14 @@ const COUNTER_SCHEMA = {
     ],
     default: COUNTER_DEFAULTS.style,
   },
+  placement: {
+    type: 'select',
+    options: [
+      { value: 'superscript', label: 'Superscript' },
+      { value: 'text', label: 'Normal text' },
+    ],
+    default: COUNTER_DEFAULTS.placement,
+  },
   size: [COUNTER_DEFAULTS.size, 8, 20, 0.5],
 };
 
@@ -218,14 +226,16 @@ const COUNTER_STYLES = {
 };
 
 export function CounterDial() {
-  const { style, size } = useDialKit('Line numbers', COUNTER_SCHEMA, { persist: true });
+  const { style, placement, size } = useDialKit('Line numbers', COUNTER_SCHEMA, { persist: true });
   useEffect(() => {
     const root = document.documentElement.style;
     const picked = COUNTER_STYLES[style] ?? COUNTER_STYLES.filled;
     root.setProperty('--counter-style', picked.style);
     root.setProperty('--counter-features', picked.features);
-    root.setProperty('--counter-size', `${size}px`);
+    const text = placement === 'text';
+    root.setProperty('--counter-size', text ? '1em' : `${size}px`);
+    root.setProperty('--counter-line-height', text ? '1.5' : '20px');
     root.setProperty('--counter-mono', picked.mono);
-  }, [style, size]);
+  }, [style, placement, size]);
   return null;
 }
