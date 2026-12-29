@@ -13,12 +13,12 @@ export const REVEAL_ARROW_DEFAULTS = {
 export const TYPE_DEFAULTS = {
   headingWeight: 700,
   bodyWeight: 400,
-  position: 'center',
-  fontSize: 15,
+  position: 'flex-start',
+  fontSize: 34,
   mobileFontSize: 16,
-  lineHeight: 1.5,
-  width: 400,
-  letterSpacing: 0.0032,
+  lineHeight: 1.33,
+  width: 873,
+  letterSpacing: -0.01,
 };
 
 export const PILL_DEFAULTS = {
@@ -45,13 +45,13 @@ export const PILL_DEFAULTS = {
 export const COUNTER_DEFAULTS = {
   style: 'plain',
   placement: 'superscript',
-  size: 10,
+  size: 17,
 };
 
 export const PAGE_DEFAULTS = {
-  top: 192,
-  sides: 16,
-  bottom: 192,
+  top: 60,
+  sides: 92,
+  bottom: 128,
   mobileTop: 44,
   mobileSides: 44,
   mobileBottom: 44,

@@ -41,6 +41,8 @@
 
 @mixin heading {
   @include weight(var(--portfolio-weight-heading));
+  line-height: var(--portfolio-line-height-heading);
+  letter-spacing: var(--portfolio-tracking-heading);
   text-wrap: balance;
 }
 

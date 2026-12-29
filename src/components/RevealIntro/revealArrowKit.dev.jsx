@@ -175,8 +175,8 @@ export function TypeDial() {
     style.setProperty('--portfolio-content-position', position);
     style.setProperty('--portfolio-font-size-desktop', `${fontSize}px`);
     style.setProperty('--portfolio-font-size-mobile', `${mobileFontSize}px`);
-    style.setProperty('--portfolio-line-height', lineHeight);
-    style.setProperty('--portfolio-tracking', `${letterSpacing}em`);
+    style.setProperty('--portfolio-line-height-desktop', lineHeight);
+    style.setProperty('--portfolio-tracking-desktop', `${letterSpacing}em`);
     style.setProperty('--portfolio-content-width', `${width}px`);
   }, [headingWeight, bodyWeight, position, fontSize, mobileFontSize, lineHeight, letterSpacing, width]);
   return null;
@@ -262,7 +262,7 @@ const COUNTER_SCHEMA = {
     ],
     default: COUNTER_DEFAULTS.placement,
   },
-  size: [COUNTER_DEFAULTS.size, 8, 20, 0.5],
+  size: [COUNTER_DEFAULTS.size, 8, 40, 0.5],
 };
 
 const COUNTER_STYLES = {
@@ -278,7 +278,7 @@ export function CounterDial() {
     const picked = COUNTER_STYLES[style] ?? COUNTER_STYLES.filled;
     root.setProperty('--portfolio-counter-style', picked.style);
     root.setProperty('--portfolio-counter-features', picked.features);
-    root.setProperty('--portfolio-counter-size', `${size}px`);
+    root.setProperty('--portfolio-counter-size-desktop', `${size}px`);
     document.documentElement.dataset.counterPlacement = placement;
     root.setProperty('--portfolio-counter-mono', picked.mono);
   }, [style, placement, size]);

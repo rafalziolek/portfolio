@@ -43,7 +43,8 @@ $spring-ease: linear(
     font-size: var(--portfolio-counter-size);
     font-feature-settings: var(--portfolio-counter-features);
     line-height: var(--portfolio-counter-line-height);
-    font-variation-settings: 'MONO' var(--portfolio-counter-mono), 'DRKM' var(--areal-dark-mode);
+    font-weight: var(--portfolio-counter-weight);
+    font-variation-settings: 'MONO' var(--portfolio-counter-mono), 'wght' var(--portfolio-counter-weight), 'DRKM' var(--areal-dark-mode);
     color: var(--portfolio-text);
   }
 }
@@ -66,7 +67,7 @@ $spring-ease: linear(
 }
 
 .emphasis {
-  padding-block: var(--portfolio-space-l);
+  padding-block: var(--portfolio-emphasis-space);
   @include portfolio-theme.strong;
 }
 
@@ -95,7 +96,7 @@ $spring-ease: linear(
 
 
   &[data-next-emphasis] {
-    margin-top: var(--portfolio-space-l);
+    margin-top: var(--portfolio-emphasis-space);
 
     .preview {
       @include portfolio-theme.strong;
