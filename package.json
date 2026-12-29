@@ -9,7 +9,8 @@
     "lint": "npm run lint:modules && npm run lint:comments && next lint",
     "lint:modules": "node scripts/assert-reachable-modules.mjs",
     "lint:comments": "node scripts/ban-src-comments.mjs",
-    "lint:dialkit": "node scripts/assert-no-dialkit-in-home-client.mjs"
+    "lint:dialkit": "node scripts/assert-no-dialkit-in-home-client.mjs",
+    "test:home": "node scripts/home-check.mjs capture --url ${HOME_URL:-http://localhost:3000/} --out .home-check/current"
   },
   "dependencies": {
     "@vercel/analytics": "^1.1.1",
@@ -24,5 +25,10 @@
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "sass": "^1.62.1"
+  },
+  "devDependencies": {
+    "pixelmatch": "^6.0.0",
+    "pngjs": "^7.0.0",
+    "puppeteer-core": "^23.11.1"
   }
 }

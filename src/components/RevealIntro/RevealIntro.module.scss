@@ -33,10 +33,10 @@ $spring-ease: linear(
     position: absolute;
     top: 0;
     right: calc(100% + var(--counter-gap));
-    font-size: var(--counter-size, 11px);
-    font-feature-settings: var(--counter-features, 'ss12');
+    font-size: var(--counter-size, 10px);
+    font-feature-settings: var(--counter-features, 'tnum');
     line-height: 20px;
-    font-variation-settings: 'MONO' var(--counter-mono, 0), 'DRKM' var(--areal-dark-mode);
+    font-variation-settings: 'MONO' var(--counter-mono, 100), 'DRKM' var(--areal-dark-mode);
     color: var(--portfolio-text);
   }
 }

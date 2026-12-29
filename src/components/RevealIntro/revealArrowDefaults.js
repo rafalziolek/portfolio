@@ -13,9 +13,9 @@ export const REVEAL_ARROW_DEFAULTS = {
 export const TYPE_DEFAULTS = {
   headingWeight: 700,
   bodyWeight: 400,
-  fontSize: 14.5,
+  fontSize: 15,
   width: 400,
-  letterSpacing: 0.0039,
+  letterSpacing: 0.0032,
 };
 
 export const PILL_DEFAULTS = {
@@ -38,16 +38,16 @@ export const PILL_DEFAULTS = {
 }
 
 export const MARKS_DEFAULTS = {
-  visible: true,
-  length: 12,
-  gap: 8,
-  thickness: 1,
+  visible: false,
+  length: 8,
+  gap: 5,
+  thickness: 0.5,
 };
 
 export const COUNTER_DEFAULTS = {
-  style: 'filled',
+  style: 'plain',
   placement: 'superscript',
-  size: 11,
+  size: 10,
 };
 
 export const PAGE_DEFAULTS = {

@@ -58,10 +58,10 @@
 .marks {
   --col-left: max(16px, 50% - var(--content-width, 400px) / 2);
   --col-right: min(100% - 16px, 50% + var(--content-width, 400px) / 2);
-  --length: var(--mark-length, 12px);
-  --gap: var(--mark-gap, 8px);
-  --thickness: var(--mark-thickness, 1px);
-  display: var(--mark-display, block);
+  --length: var(--mark-length, 8px);
+  --gap: var(--mark-gap, 5px);
+  --thickness: var(--mark-thickness, 0.5px);
+  display: var(--mark-display, none);
   position: fixed;
   inset: 0;
   z-index: 1;
