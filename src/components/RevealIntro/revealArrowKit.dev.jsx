@@ -151,13 +151,13 @@ const TYPE_SCHEMA = {
     ],
     default: String(TYPE_DEFAULTS.bodyWeight),
   },
-  align: {
+  position: {
     type: 'select',
     options: [
-      { value: 'left', label: 'Left' },
-      { value: 'center', label: 'Center' },
+      { value: 'center', label: 'Block centered' },
+      { value: 'flex-start', label: 'Block left' },
     ],
-    default: TYPE_DEFAULTS.align,
+    default: TYPE_DEFAULTS.position,
   },
   fontSize: [TYPE_DEFAULTS.fontSize, 11, 100, 0.5],
   mobileFontSize: [TYPE_DEFAULTS.mobileFontSize, 11, 100, 0.5],
@@ -167,18 +167,18 @@ const TYPE_SCHEMA = {
 };
 
 export function TypeDial() {
-  const { headingWeight, bodyWeight, align, fontSize, mobileFontSize, lineHeight, letterSpacing, width } = useDialKit('Type', TYPE_SCHEMA, { persist: true });
+  const { headingWeight, bodyWeight, position, fontSize, mobileFontSize, lineHeight, letterSpacing, width } = useDialKit('Type', TYPE_SCHEMA, { persist: true });
   useEffect(() => {
     const style = document.documentElement.style;
     style.setProperty('--portfolio-weight-heading', headingWeight);
     style.setProperty('--portfolio-weight-body', bodyWeight);
-    style.setProperty('--portfolio-content-align', align);
+    style.setProperty('--portfolio-content-position', position);
     style.setProperty('--portfolio-font-size-desktop', `${fontSize}px`);
     style.setProperty('--portfolio-font-size-mobile', `${mobileFontSize}px`);
     style.setProperty('--portfolio-line-height', lineHeight);
     style.setProperty('--portfolio-tracking', `${letterSpacing}em`);
     style.setProperty('--portfolio-content-width', `${width}px`);
-  }, [headingWeight, bodyWeight, align, fontSize, mobileFontSize, lineHeight, letterSpacing, width]);
+  }, [headingWeight, bodyWeight, position, fontSize, mobileFontSize, lineHeight, letterSpacing, width]);
   return null;
 }
 

@@ -13,7 +13,7 @@ export const REVEAL_ARROW_DEFAULTS = {
 export const TYPE_DEFAULTS = {
   headingWeight: 700,
   bodyWeight: 400,
-  align: 'left',
+  position: 'center',
   fontSize: 15,
   mobileFontSize: 16,
   lineHeight: 1.5,

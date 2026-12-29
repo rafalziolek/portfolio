@@ -4,7 +4,7 @@
   @include portfolio-theme.theme;
 
   display: flex;
-  justify-content: center;
+  justify-content: var(--portfolio-content-position);
   min-height: 100svh;
   padding: var(--portfolio-page-padding-top) var(--portfolio-page-padding-inline) var(--portfolio-page-padding-bottom);
 
@@ -22,7 +22,6 @@
   flex-direction: column;
   gap: var(--portfolio-space-xl);
   width: min(100%, var(--portfolio-content-width));
-  text-align: var(--portfolio-content-align);
 }
 
 .heading {
