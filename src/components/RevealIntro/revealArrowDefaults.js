@@ -11,14 +11,14 @@ export const REVEAL_ARROW_DEFAULTS = {
 };
 
 export const TYPE_DEFAULTS = {
-  headingWeight: 700,
+  headingWeight: 600,
   bodyWeight: 400,
   position: 'flex-start',
   fontSize: 34,
   mobileFontSize: 16,
-  lineHeight: 1.33,
+  lineHeight: 1.375,
   width: 873,
-  letterSpacing: -0.01,
+  letterSpacing: -0.015,
 };
 
 export const PILL_DEFAULTS = {
@@ -49,9 +49,9 @@ export const COUNTER_DEFAULTS = {
 };
 
 export const PAGE_DEFAULTS = {
-  top: 60,
-  sides: 68,
-  bottom: 128,
+  top: 48,
+  sides: 64,
+  bottom: 160,
   mobileTop: 44,
   mobileSides: 44,
   mobileBottom: 44,

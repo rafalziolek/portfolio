@@ -70,7 +70,7 @@ $spring-ease: linear(
 
 .emphasis {
   padding-block: var(--portfolio-emphasis-space);
-  @include portfolio-theme.strong;
+  @include portfolio-theme.weight(var(--portfolio-weight-heading));
 }
 
 .muted {
@@ -101,7 +101,7 @@ $spring-ease: linear(
     margin-top: var(--portfolio-emphasis-space);
 
     .preview {
-      @include portfolio-theme.strong;
+      @include portfolio-theme.weight(var(--portfolio-weight-heading));
     }
   }
 }

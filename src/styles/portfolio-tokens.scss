@@ -8,17 +8,19 @@
   --portfolio-font-size-desktop: 34px;
   --portfolio-font-size-mobile: 16px;
   --portfolio-font-size: var(--portfolio-font-size-desktop);
-  --portfolio-line-height-desktop: 1.33;
+  --portfolio-line-height-desktop: 1.375;
   --portfolio-line-height-mobile: 1.5;
   --portfolio-line-height: var(--portfolio-line-height-desktop);
   --portfolio-line-height-heading: 1.375;
-  --portfolio-tracking-desktop: -0.01em;
+  --portfolio-tracking-desktop: -0.015em;
   --portfolio-tracking-mobile: 0.0032em;
   --portfolio-tracking: var(--portfolio-tracking-desktop);
-  --portfolio-tracking-heading: 0.0016em;
+  --portfolio-tracking-heading: var(--portfolio-tracking);
   --portfolio-weight-body: 400;
   --portfolio-weight-medium: 455;
-  --portfolio-weight-heading: 700;
+  --portfolio-weight-heading-desktop: 600;
+  --portfolio-weight-heading-mobile: 700;
+  --portfolio-weight-heading: var(--portfolio-weight-heading-desktop);
   --portfolio-weight-strong: 700;
   --portfolio-underline: underline 1px;
 
@@ -30,14 +32,14 @@
   --portfolio-space-xl: 64px;
   --portfolio-space-2xl: 48px;
 
-  --portfolio-intro-gap: var(--portfolio-space-2xl);
-  --portfolio-emphasis-space: var(--portfolio-space-xl);
+  --portfolio-intro-gap: 40px;
+  --portfolio-emphasis-space: 40px;
 
   --portfolio-content-width: 873px;
   --portfolio-content-position: flex-start;
-  --portfolio-page-padding-top: 60px;
-  --portfolio-page-padding-bottom: 128px;
-  --portfolio-page-padding-inline: 68px;
+  --portfolio-page-padding-top: 48px;
+  --portfolio-page-padding-bottom: 160px;
+  --portfolio-page-padding-inline: 64px;
   --portfolio-page-padding-mobile-top: 44px;
   --portfolio-page-padding-mobile-inline: 44px;
   --portfolio-page-padding-mobile-bottom: 44px;
@@ -54,18 +56,19 @@
   --portfolio-counter-size-mobile: 10px;
   --portfolio-counter-size: var(--portfolio-counter-size-desktop);
   --portfolio-counter-weight: 500;
-  --portfolio-counter-line-height: 1.5;
+  --portfolio-counter-line-height: var(--portfolio-gutter);
   --portfolio-gutter: 32px;
   --portfolio-gutter-gap: 8px;
   --portfolio-counter-width: var(--portfolio-gutter);
   --portfolio-counter-gap: var(--portfolio-gutter-gap);
 
-  --portfolio-connect-font-size: 26px;
+  --portfolio-connect-font-size: 28px;
+  --portfolio-connect-tracking: -0.01em;
+  --portfolio-connect-padding-block: 48px;
+  --portfolio-connect-padding-inline: var(--portfolio-page-padding-inline);
   --portfolio-connect-line-height: 1.3;
   --portfolio-connect-weight: var(--portfolio-weight-body);
   --portfolio-connect-gap: 30px;
-  --portfolio-connect-inset-inline: 60px;
-  --portfolio-connect-inset-bottom: 48px;
 
   --portfolio-pill-align: flex-start;
   --portfolio-pill-height: 27px;
@@ -103,7 +106,7 @@
     --portfolio-line-height: var(--portfolio-line-height-mobile);
     --portfolio-line-height-heading: var(--portfolio-line-height-mobile);
     --portfolio-tracking: var(--portfolio-tracking-mobile);
-    --portfolio-tracking-heading: var(--portfolio-tracking-mobile);
+    --portfolio-weight-heading: var(--portfolio-weight-heading-mobile);
     --portfolio-intro-gap: var(--portfolio-space-l);
     --portfolio-emphasis-space: var(--portfolio-space-l);
     --portfolio-counter-size: var(--portfolio-counter-size-mobile);
@@ -114,6 +117,7 @@
     --portfolio-connect-font-size: var(--portfolio-font-size);
     --portfolio-connect-line-height: var(--portfolio-line-height);
     --portfolio-connect-weight: var(--portfolio-weight-medium);
+    --portfolio-connect-tracking: var(--portfolio-tracking);
   }
 
   @media (prefers-color-scheme: dark) {

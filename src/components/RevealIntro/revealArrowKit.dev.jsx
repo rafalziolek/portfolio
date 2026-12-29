@@ -167,10 +167,10 @@ const TYPE_SCHEMA = {
 };
 
 export function TypeDial() {
-  const { headingWeight, bodyWeight, position, fontSize, mobileFontSize, lineHeight, letterSpacing, width } = useDialKit('Type', TYPE_SCHEMA, { id: 'portfolio-type-v3', persist: { key: 'dialkit:portfolio-type-v3' } });
+  const { headingWeight, bodyWeight, position, fontSize, mobileFontSize, lineHeight, letterSpacing, width } = useDialKit('Type', TYPE_SCHEMA, { id: 'portfolio-type-v4', persist: { key: 'dialkit:portfolio-type-v4' } });
   useEffect(() => {
     const style = document.documentElement.style;
-    style.setProperty('--portfolio-weight-heading', headingWeight);
+    style.setProperty('--portfolio-weight-heading-desktop', headingWeight);
     style.setProperty('--portfolio-weight-body', bodyWeight);
     style.setProperty('--portfolio-content-position', position);
     style.setProperty('--portfolio-font-size-desktop', `${fontSize}px`);
@@ -295,7 +295,7 @@ const PAGE_SCHEMA = {
 };
 
 export function PageDial() {
-  const { top, sides, bottom, mobileTop, mobileSides, mobileBottom } = useDialKit('Page padding', PAGE_SCHEMA, { id: 'portfolio-page-padding-v3', persist: { key: 'dialkit:portfolio-page-padding-v3' } });
+  const { top, sides, bottom, mobileTop, mobileSides, mobileBottom } = useDialKit('Page padding', PAGE_SCHEMA, { id: 'portfolio-page-padding-v4', persist: { key: 'dialkit:portfolio-page-padding-v4' } });
   useEffect(() => {
     const style = document.documentElement.style;
     style.setProperty('--portfolio-page-padding-top', `${top}px`);
