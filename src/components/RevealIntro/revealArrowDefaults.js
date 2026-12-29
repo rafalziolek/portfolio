@@ -15,7 +15,7 @@ export const TYPE_DEFAULTS = {
   bodyWeight: 400,
   fontSize: 14.5,
   width: 400,
-  letterSpacing: 0,
+  letterSpacing: 0.0039,
 };
 
 export const PILL_DEFAULTS = {

@@ -152,7 +152,7 @@ const TYPE_SCHEMA = {
     default: String(TYPE_DEFAULTS.bodyWeight),
   },
   fontSize: [TYPE_DEFAULTS.fontSize, 11, 24, 0.5],
-  letterSpacing: [TYPE_DEFAULTS.letterSpacing, -0.05, 0.1, 0.005],
+  letterSpacing: [TYPE_DEFAULTS.letterSpacing, -0.05, 0.1, 0.0001],
   width: [TYPE_DEFAULTS.width, 320, 800, 10],
 };
 
