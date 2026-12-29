@@ -80,9 +80,9 @@
   --portfolio-counter-width: var(--portfolio-gutter);
   --portfolio-counter-gap: var(--portfolio-gutter-gap);
 
-  --portfolio-name-size-n: 21;
+  --portfolio-name-size-n: 19.2;
   --portfolio-name-size: calc(var(--portfolio-name-size-n) * var(--portfolio-u));
-  --portfolio-connect-font-size-n: 21;
+  --portfolio-connect-font-size-n: 19.2;
   --portfolio-connect-font-size: calc(var(--portfolio-connect-font-size-n) * var(--portfolio-u));
   --portfolio-connect-tracking: -0.005em;
   --portfolio-connect-padding-block-n: 48;
@@ -100,7 +100,7 @@
   --portfolio-connect-padding-inline: var(--portfolio-page-padding-inline);
   --portfolio-connect-line-height: 1.3;
   --portfolio-connect-weight: 480;
-  --portfolio-connect-gap-n: 30;
+  --portfolio-connect-gap-n: 24;
   --portfolio-connect-gap: calc(var(--portfolio-connect-gap-n) * var(--portfolio-u));
 
   --portfolio-pill-align: flex-start;

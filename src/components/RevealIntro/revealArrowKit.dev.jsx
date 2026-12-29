@@ -135,7 +135,7 @@ const range = (value, min, max, step) => [value, min, max, step];
 function buildFontsSchema() {
   const { name, body, stillWanna, lineNumbers, footerLinks, mobileText } = FONT_DEFAULTS;
   const text = (group) => ({
-    size: range(group.size, 8, 100, 0.5),
+    size: range(group.size, 8, 100, 0.1),
     weight: range(group.weight, 400, 700, 1),
     letterSpacing: range(group.letterSpacing, -0.05, 0.1, 0.0005),
     lineHeight: range(group.lineHeight, 0.8, 3, 0.01),
@@ -183,7 +183,7 @@ const COUNTER_STYLES = {
 
 export function TypeDial() {
   const [schema] = useState(buildFontsSchema);
-  const { name, body, stillWanna, lineNumbers, footerLinks, mobileText } = useDialKit('Fonts', schema, { id: 'portfolio-fonts-v4', persist: { key: 'dialkit:portfolio-fonts-v4' } });
+  const { name, body, stillWanna, lineNumbers, footerLinks, mobileText } = useDialKit('Fonts', schema, { id: 'portfolio-fonts-v5', persist: { key: 'dialkit:portfolio-fonts-v5' } });
   const values = [name, body, stillWanna, lineNumbers, footerLinks, mobileText].flatMap((group) => Object.values(group));
   useEffect(() => {
     const style = document.documentElement.style;
@@ -294,6 +294,7 @@ function buildLayoutSchema() {
     top: [PAGE_DEFAULTS.top, 0, 400, 4],
     sides: [PAGE_DEFAULTS.sides, 0, 400, 4],
     bottom: [PAGE_DEFAULTS.bottom, 0, 400, 4],
+    linkGap: [PAGE_DEFAULTS.linkGap, 0, 120, 1],
     mobileTop: [PAGE_DEFAULTS.mobileTop, 0, 120, 1],
     mobileSides: [PAGE_DEFAULTS.mobileSides, 0, 80, 1],
     mobileBottom: [PAGE_DEFAULTS.mobileBottom, 0, 120, 1],
@@ -302,7 +303,7 @@ function buildLayoutSchema() {
 
 export function PageDial() {
   const [schema] = useState(buildLayoutSchema);
-  const { position, width, top, sides, bottom, mobileTop, mobileSides, mobileBottom } = useDialKit('Layout', schema, { id: 'portfolio-layout-v1', persist: { key: 'dialkit:portfolio-layout-v1' } });
+  const { position, width, top, sides, bottom, linkGap, mobileTop, mobileSides, mobileBottom } = useDialKit('Layout', schema, { id: 'portfolio-layout-v2', persist: { key: 'dialkit:portfolio-layout-v2' } });
   useEffect(() => {
     const style = document.documentElement.style;
     style.setProperty('--portfolio-content-position', position);
@@ -310,10 +311,11 @@ export function PageDial() {
     style.setProperty('--portfolio-page-padding-top-n', `${top}`);
     style.setProperty('--portfolio-page-padding-inline-n', `${sides}`);
     style.setProperty('--portfolio-page-padding-bottom-n', `${bottom}`);
+    style.setProperty('--portfolio-connect-gap-n', `${linkGap}`);
     style.setProperty('--portfolio-page-padding-mobile-top', `${mobileTop}px`);
     style.setProperty('--portfolio-page-padding-mobile-inline', `${mobileSides}px`);
     style.setProperty('--portfolio-page-padding-mobile-bottom', `${mobileBottom}px`);
-  }, [position, width, top, sides, bottom, mobileTop, mobileSides, mobileBottom]);
+  }, [position, width, top, sides, bottom, linkGap, mobileTop, mobileSides, mobileBottom]);
   return null;
 }
 
