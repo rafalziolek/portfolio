@@ -5,7 +5,7 @@
   flex-direction: column;
   gap: var(--portfolio-space-m);
 
-  @media (min-width: 641px) {
+  @media (min-width: 641px) and (min-height: 501px) {
     position: fixed;
     right: 0;
     bottom: 0;
