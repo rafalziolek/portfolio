@@ -72,6 +72,8 @@
   --portfolio-counter-width: var(--portfolio-gutter);
   --portfolio-counter-gap: var(--portfolio-gutter-gap);
 
+  --portfolio-name-size-n: 25;
+  --portfolio-name-size: calc(var(--portfolio-name-size-n) * var(--portfolio-u));
   --portfolio-connect-font-size-n: 25;
   --portfolio-connect-font-size: calc(var(--portfolio-connect-font-size-n) * var(--portfolio-u));
   --portfolio-connect-tracking: -0.01em;

@@ -27,3 +27,7 @@ export function PageDial() {
 export function FooterDial() {
   return null;
 }
+
+export function SizesDial() {
+  return null;
+}

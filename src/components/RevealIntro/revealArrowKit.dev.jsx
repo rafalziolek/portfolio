@@ -367,3 +367,18 @@ export function FooterDial() {
   }, [enabled, height, topEnabled, topHeight, solidOffset, startOpacity, endOpacity, steps, pageColor, lightColor, darkColor, x1, y1, x2, y2]);
   return null;
 }
+
+const SIZES_SCHEMA = {
+  name: [25, 8, 100, 0.5],
+  footer: [25, 8, 100, 0.5],
+};
+
+export function SizesDial() {
+  const { name, footer } = useDialKit('Name & footer size', SIZES_SCHEMA, { id: 'portfolio-name-footer-size-v1', persist: { key: 'dialkit:portfolio-name-footer-size-v1' } });
+  useEffect(() => {
+    const style = document.documentElement.style;
+    style.setProperty('--portfolio-name-size-n', `${name}`);
+    style.setProperty('--portfolio-connect-font-size-n', `${footer}`);
+  }, [name, footer]);
+  return null;
+}

@@ -28,7 +28,7 @@
   @include portfolio-theme.heading;
 
   @media (min-width: 641px) {
-    .page & { font-size: var(--portfolio-connect-font-size); }
+    .page & { font-size: var(--portfolio-name-size); }
     line-height: var(--portfolio-connect-line-height);
     letter-spacing: var(--portfolio-connect-tracking);
   }
