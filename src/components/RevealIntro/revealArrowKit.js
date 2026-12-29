@@ -23,3 +23,7 @@ export function CounterDial() {
 export function PageDial() {
   return null;
 }
+
+export function FooterDial() {
+  return null;
+}

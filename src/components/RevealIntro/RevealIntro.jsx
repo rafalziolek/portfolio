@@ -1,7 +1,7 @@
 'use client';
 
 import { Children, cloneElement, isValidElement, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { CounterDial, PageDial, PillDial, RevealDialRoot, TypeDial, useRevealArrow } from './revealArrowKit';
+import { CounterDial, FooterDial, PageDial, PillDial, RevealDialRoot, TypeDial, useRevealArrow } from './revealArrowKit';
 import { EnterKeyIcon, PlusIcon, ReturnArrowIcon } from './icons';
 import styles from './RevealIntro.module.scss';
 
@@ -397,6 +397,7 @@ export default function RevealIntro() {
       <PillDial />
       <CounterDial />
       <PageDial />
+      <FooterDial />
       <RevealDialRoot />
     </div>
   );
