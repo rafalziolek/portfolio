@@ -46,14 +46,6 @@
   text-wrap: balance;
 }
 
-@mixin strong {
-  @include weight(var(--portfolio-weight-strong));
-}
-
-@mixin medium {
-  @include weight(var(--portfolio-weight-medium));
-}
-
 @mixin muted {
   color: var(--portfolio-muted);
 }

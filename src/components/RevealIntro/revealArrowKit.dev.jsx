@@ -184,7 +184,6 @@ const COUNTER_STYLES = {
 export function TypeDial() {
   const [schema] = useState(buildFontsSchema);
   const { name, body, stillWanna, lineNumbers, footerLinks, mobileText } = useDialKit('Fonts', schema, { id: 'portfolio-fonts-v5', persist: { key: 'dialkit:portfolio-fonts-v5' } });
-  const values = [name, body, stillWanna, lineNumbers, footerLinks, mobileText].flatMap((group) => Object.values(group));
   useEffect(() => {
     const style = document.documentElement.style;
     style.setProperty('--portfolio-name-size-n', `${name.size}`);
@@ -196,25 +195,25 @@ export function TypeDial() {
     style.setProperty('--portfolio-tracking-desktop', `${body.letterSpacing}em`);
     style.setProperty('--portfolio-line-height-desktop', `${body.lineHeight}`);
     style.setProperty('--portfolio-emphasis-size-n', `${stillWanna.size}`);
-    style.setProperty('--portfolio-emphasis-weight', `${stillWanna.weight}`);
-    style.setProperty('--portfolio-emphasis-tracking', `${stillWanna.letterSpacing}em`);
-    style.setProperty('--portfolio-emphasis-line-height', `${stillWanna.lineHeight}`);
+    style.setProperty('--portfolio-emphasis-weight-desktop', `${stillWanna.weight}`);
+    style.setProperty('--portfolio-emphasis-tracking-desktop', `${stillWanna.letterSpacing}em`);
+    style.setProperty('--portfolio-emphasis-line-height-desktop', `${stillWanna.lineHeight}`);
     const picked = COUNTER_STYLES[lineNumbers.style] ?? COUNTER_STYLES.plain;
     style.setProperty('--portfolio-counter-size-desktop-n', `${lineNumbers.size}`);
-    style.setProperty('--portfolio-counter-weight', `${lineNumbers.weight}`);
+    style.setProperty('--portfolio-counter-weight-desktop', `${lineNumbers.weight}`);
     style.setProperty('--portfolio-counter-style', picked.style);
     style.setProperty('--portfolio-counter-features', picked.features);
     style.setProperty('--portfolio-counter-mono', picked.mono);
     document.documentElement.dataset.counterPlacement = lineNumbers.placement;
     style.setProperty('--portfolio-connect-font-size-n', `${footerLinks.size}`);
-    style.setProperty('--portfolio-connect-weight', `${footerLinks.weight}`);
-    style.setProperty('--portfolio-connect-tracking', `${footerLinks.letterSpacing}em`);
-    style.setProperty('--portfolio-connect-line-height', `${footerLinks.lineHeight}`);
+    style.setProperty('--portfolio-connect-weight-desktop', `${footerLinks.weight}`);
+    style.setProperty('--portfolio-connect-tracking-desktop', `${footerLinks.letterSpacing}em`);
+    style.setProperty('--portfolio-connect-line-height-desktop', `${footerLinks.lineHeight}`);
     style.setProperty('--portfolio-font-size-mobile', `${mobileText.size}px`);
     style.setProperty('--portfolio-weight-heading-mobile', `${mobileText.headingWeight}`);
     style.setProperty('--portfolio-tracking-mobile', `${mobileText.letterSpacing}em`);
     style.setProperty('--portfolio-line-height-mobile', `${mobileText.lineHeight}`);
-  }, values);
+  }, [name, body, stillWanna, lineNumbers, footerLinks, mobileText]);
   return null;
 }
 
