@@ -310,12 +310,40 @@ export function PageDial() {
 
 const FOOTER_SCHEMA = {
   height: [PAGE_DEFAULTS.footerFade, 0, 400, 4],
+  curve: { type: 'easing', duration: 0.3, ease: PAGE_DEFAULTS.footerEase },
 };
 
+function bezierAt(ease, x) {
+  const [x1, y1, x2, y2] = ease;
+  const coord = (t, a, b) => 3 * (1 - t) * (1 - t) * t * a + 3 * (1 - t) * t * t * b + t * t * t;
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 30; i++) {
+    const mid = (lo + hi) / 2;
+    if (coord(mid, x1, x2) < x) lo = mid;
+    else hi = mid;
+  }
+  return coord((lo + hi) / 2, y1, y2);
+}
+
+function fadeGradient(ease) {
+  const steps = 16;
+  const stops = [];
+  for (let i = 0; i <= steps; i++) {
+    const x = i / steps;
+    const y = Math.min(1, Math.max(0, bezierAt(ease, x)));
+    stops.push(`color-mix(in oklab, var(--portfolio-background) ${(y * 100).toFixed(1)}%, transparent) ${(x * 100).toFixed(1)}%`);
+  }
+  return `linear-gradient(to bottom, ${stops.join(', ')})`;
+}
+
 export function FooterDial() {
-  const { height } = useDialKit('Footer gradient', FOOTER_SCHEMA, { id: 'portfolio-footer-gradient-v1', persist: { key: 'dialkit:portfolio-footer-gradient-v1' } });
+  const { height, curve } = useDialKit('Footer gradient', FOOTER_SCHEMA, { id: 'portfolio-footer-gradient-v2', persist: { key: 'dialkit:portfolio-footer-gradient-v2' } });
+  const ease = curve?.ease ?? PAGE_DEFAULTS.footerEase;
   useEffect(() => {
-    document.documentElement.style.setProperty('--portfolio-connect-fade-n', `${height}`);
-  }, [height]);
+    const style = document.documentElement.style;
+    style.setProperty('--portfolio-connect-fade-n', `${height}`);
+    style.setProperty('--portfolio-connect-fade-image', fadeGradient(ease));
+  }, [height, ease[0], ease[1], ease[2], ease[3]]);
   return null;
 }
