@@ -109,7 +109,7 @@ $spring-ease: linear(
 .reveal {
   display: block;
   width: 100%;
-  min-height: 1.5em;
+  min-height: calc(var(--portfolio-line-height) * 1em);
   padding: 0;
   border: 0;
   color: inherit;
