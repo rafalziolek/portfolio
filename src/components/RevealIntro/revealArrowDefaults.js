@@ -65,5 +65,5 @@ export const FONT_DEFAULTS = {
   stillWanna: { size: 32, weight: 600, letterSpacing: -0.01, lineHeight: 1.375 },
   lineNumbers: { size: 17, weight: 480, style: 'plain', placement: 'superscript' },
   footerLinks: { size: 21, weight: 480, letterSpacing: -0.005, lineHeight: 1.3 },
-  mobileText: { size: 19, nameSize: 12, footerSize: 12, letterSpacing: 0.0032, lineHeight: 1.5 },
+  mobileText: { size: 19, headingWeight: 670, letterSpacing: 0.0032, lineHeight: 1.5 },
 };

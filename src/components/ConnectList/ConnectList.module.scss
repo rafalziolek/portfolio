@@ -1,27 +1,35 @@
 @use '../../styles/portfolio-theme';
 
 .connect {
-  position: fixed;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  padding: var(--portfolio-connect-fade) var(--portfolio-connect-padding-inline) calc(var(--portfolio-connect-padding-block) + env(safe-area-inset-bottom));
-  background:
-    var(--portfolio-connect-fade-image, #{portfolio-theme.fade-gradient(to bottom)}) top / 100% calc(var(--portfolio-connect-fade) + var(--portfolio-connect-solid-offset)) no-repeat,
-    var(--portfolio-connect-solid-image, linear-gradient(var(--portfolio-connect-fade-color), var(--portfolio-connect-fade-color))) bottom / 100% calc(100% - var(--portfolio-connect-fade) - var(--portfolio-connect-solid-offset) + 1px) no-repeat;
-  z-index: 2;
-  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--portfolio-space-m);
+
+  @media (min-width: 641px) {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: var(--portfolio-connect-fade) var(--portfolio-connect-padding-inline) var(--portfolio-connect-padding-block);
+    background:
+      var(--portfolio-connect-fade-image, #{portfolio-theme.fade-gradient(to bottom)}) top / 100% calc(var(--portfolio-connect-fade) + var(--portfolio-connect-solid-offset)) no-repeat,
+      var(--portfolio-connect-solid-image, linear-gradient(var(--portfolio-connect-fade-color), var(--portfolio-connect-fade-color))) bottom / 100% calc(100% - var(--portfolio-connect-fade) - var(--portfolio-connect-solid-offset) + 1px) no-repeat;
+    z-index: 2;
+    pointer-events: none;
+  }
 }
 
 .heading {
   @include portfolio-theme.heading;
 
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  @media (min-width: 641px) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 .links {
@@ -35,9 +43,11 @@
     @include portfolio-theme.weight(var(--portfolio-connect-weight));
   }
 
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--portfolio-connect-gap);
+  @media (min-width: 641px) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--portfolio-connect-gap);
+  }
 }
 
 .handle {
