@@ -1,7 +1,7 @@
 'use client';
 
 import { Children, cloneElement, isValidElement, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { CounterDial, MarksDial, PillDial, RevealDialRoot, TypeDial, useRevealArrow } from './revealArrowKit';
+import { CounterDial, MarksDial, PageDial, PillDial, RevealDialRoot, TypeDial, useRevealArrow } from './revealArrowKit';
 import styles from './RevealIntro.module.scss';
 
 const FALLBACK_WANIKANI_LEVEL = 5;
@@ -409,6 +409,7 @@ export default function RevealIntro() {
       <PillDial />
       <MarksDial />
       <CounterDial />
+      <PageDial />
       <RevealDialRoot />
     </div>
   );

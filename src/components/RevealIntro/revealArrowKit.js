@@ -23,3 +23,7 @@ export function MarksDial() {
 export function CounterDial() {
   return null;
 }
+
+export function PageDial() {
+  return null;
+}

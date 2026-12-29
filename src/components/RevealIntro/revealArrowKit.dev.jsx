@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { DialRoot, useDialKit } from 'dialkit';
 import 'dialkit/styles.css';
-import { COUNTER_DEFAULTS, MARKS_DEFAULTS, PILL_DEFAULTS, REVEAL_ARROW_DEFAULTS, TYPE_DEFAULTS } from './revealArrowDefaults';
+import { COUNTER_DEFAULTS, MARKS_DEFAULTS, PAGE_DEFAULTS, PILL_DEFAULTS, REVEAL_ARROW_DEFAULTS, TYPE_DEFAULTS } from './revealArrowDefaults';
 
 const REVEAL_ARROW_SCHEMA = {
   variant: {
@@ -174,17 +174,45 @@ const PILL_SCHEMA = {
   paddingLeft: [PILL_DEFAULTS.paddingLeft, 0, 32, 1],
   paddingRight: [PILL_DEFAULTS.paddingRight, 0, 32, 1],
   radius: [PILL_DEFAULTS.radius, 0, 28, 1],
+  fontSize: [PILL_DEFAULTS.fontSize, 9, 20, 0.5],
+  weight: [PILL_DEFAULTS.weight, 400, 700, 5],
+  uppercase: PILL_DEFAULTS.uppercase,
+  tracking: [PILL_DEFAULTS.tracking, -0.05, 0.2, 0.005],
+  iconFollowsText: PILL_DEFAULTS.iconFollowsText,
+  iconStroke: [PILL_DEFAULTS.iconStroke, 0, 2.5, 0.05],
+  customColors: PILL_DEFAULTS.customColors,
+  textColor: { type: 'color', default: PILL_DEFAULTS.textColor },
+  background: { type: 'color', default: PILL_DEFAULTS.background },
 };
 
+const iconStrokeForWeight = (weight) => ((weight - 400) / 300) * 1.2;
+
 export function PillDial() {
-  const { height, paddingLeft, paddingRight, radius } = useDialKit('Mobile button', PILL_SCHEMA, { persist: true });
+  const pill = useDialKit('Mobile button', PILL_SCHEMA, { persist: true });
+  const {
+    height, paddingLeft, paddingRight, radius, fontSize, weight, uppercase, tracking,
+    iconFollowsText, iconStroke, customColors, textColor, background,
+  } = pill;
   useEffect(() => {
     const style = document.documentElement.style;
     style.setProperty('--pill-height', `${height}px`);
     style.setProperty('--pill-padding-left', `${paddingLeft}px`);
     style.setProperty('--pill-padding-right', `${paddingRight}px`);
     style.setProperty('--pill-radius', `${radius}px`);
-  }, [height, paddingLeft, paddingRight, radius]);
+    style.setProperty('--pill-font-size', `${fontSize}px`);
+    style.setProperty('--pill-wght', weight);
+    style.setProperty('--pill-transform', uppercase ? 'uppercase' : 'none');
+    style.setProperty('--pill-tracking', `${tracking}em`);
+    const stroke = iconFollowsText ? iconStrokeForWeight(weight) : iconStroke;
+    style.setProperty('--pill-icon-stroke', `${stroke}px`);
+    if (customColors) {
+      style.setProperty('--pill-text', textColor);
+      style.setProperty('--pill-bg', background);
+    } else {
+      style.removeProperty('--pill-text');
+      style.removeProperty('--pill-bg');
+    }
+  }, [height, paddingLeft, paddingRight, radius, fontSize, weight, uppercase, tracking, iconFollowsText, iconStroke, customColors, textColor, background]);
   return null;
 }
 
@@ -245,5 +273,26 @@ export function CounterDial() {
     document.documentElement.dataset.counterPlacement = placement;
     root.setProperty('--counter-mono', picked.mono);
   }, [style, placement, size]);
+  return null;
+}
+
+const PAGE_SCHEMA = {
+  top: [PAGE_DEFAULTS.top, 0, 400, 4],
+  bottom: [PAGE_DEFAULTS.bottom, 0, 400, 4],
+  mobileTop: [PAGE_DEFAULTS.mobileTop, 0, 120, 1],
+  mobileSides: [PAGE_DEFAULTS.mobileSides, 0, 80, 1],
+  mobileBottom: [PAGE_DEFAULTS.mobileBottom, 0, 120, 1],
+};
+
+export function PageDial() {
+  const { top, bottom, mobileTop, mobileSides, mobileBottom } = useDialKit('Page padding', PAGE_SCHEMA, { persist: true });
+  useEffect(() => {
+    const style = document.documentElement.style;
+    style.setProperty('--page-pad-top', `${top}px`);
+    style.setProperty('--page-pad-bottom', `${bottom}px`);
+    style.setProperty('--page-pad-mobile-top', `${mobileTop}px`);
+    style.setProperty('--page-pad-mobile-x', `${mobileSides}px`);
+    style.setProperty('--page-pad-mobile-bottom', `${mobileBottom}px`);
+  }, [top, bottom, mobileTop, mobileSides, mobileBottom]);
   return null;
 }

@@ -23,6 +23,15 @@ export const PILL_DEFAULTS = {
   paddingLeft: 10,
   paddingRight: 14,
   radius: 6,
+  fontSize: 13,
+  weight: 700,
+  uppercase: false,
+  tracking: 0,
+  iconFollowsText: true,
+  iconStroke: 0.6,
+  customColors: false,
+  textColor: '#ffffff',
+  background: '#2a2826',
 };
 
 export const MARKS_DEFAULTS = {
@@ -36,4 +45,12 @@ export const COUNTER_DEFAULTS = {
   style: 'filled',
   placement: 'superscript',
   size: 11,
+};
+
+export const PAGE_DEFAULTS = {
+  top: 192,
+  bottom: 192,
+  mobileTop: 44,
+  mobileSides: 44,
+  mobileBottom: 44,
 };
