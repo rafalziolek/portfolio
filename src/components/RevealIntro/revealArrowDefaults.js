@@ -52,6 +52,7 @@ export const PAGE_DEFAULTS = {
   top: 48,
   sides: 64,
   bottom: 160,
+  footerFade: 96,
   mobileTop: 44,
   mobileSides: 44,
   mobileBottom: 44,

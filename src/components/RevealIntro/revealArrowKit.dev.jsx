@@ -289,21 +289,23 @@ const PAGE_SCHEMA = {
   top: [PAGE_DEFAULTS.top, 0, 400, 4],
   sides: [PAGE_DEFAULTS.sides, 0, 400, 4],
   bottom: [PAGE_DEFAULTS.bottom, 0, 400, 4],
+  footerFade: [PAGE_DEFAULTS.footerFade, 0, 400, 4],
   mobileTop: [PAGE_DEFAULTS.mobileTop, 0, 120, 1],
   mobileSides: [PAGE_DEFAULTS.mobileSides, 0, 80, 1],
   mobileBottom: [PAGE_DEFAULTS.mobileBottom, 0, 120, 1],
 };
 
 export function PageDial() {
-  const { top, sides, bottom, mobileTop, mobileSides, mobileBottom } = useDialKit('Page padding', PAGE_SCHEMA, { id: 'portfolio-page-padding-v4', persist: { key: 'dialkit:portfolio-page-padding-v4' } });
+  const { top, sides, bottom, footerFade, mobileTop, mobileSides, mobileBottom } = useDialKit('Page padding', PAGE_SCHEMA, { id: 'portfolio-page-padding-v4', persist: { key: 'dialkit:portfolio-page-padding-v4' } });
   useEffect(() => {
     const style = document.documentElement.style;
     style.setProperty('--portfolio-page-padding-top', `${top}px`);
     style.setProperty('--portfolio-page-padding-inline', `${sides}px`);
     style.setProperty('--portfolio-page-padding-bottom', `${bottom}px`);
+    style.setProperty('--portfolio-connect-fade', `${footerFade}px`);
     style.setProperty('--portfolio-page-padding-mobile-top', `${mobileTop}px`);
     style.setProperty('--portfolio-page-padding-mobile-inline', `${mobileSides}px`);
     style.setProperty('--portfolio-page-padding-mobile-bottom', `${mobileBottom}px`);
-  }, [top, sides, bottom, mobileTop, mobileSides, mobileBottom]);
+  }, [top, sides, bottom, footerFade, mobileTop, mobileSides, mobileBottom]);
   return null;
 }

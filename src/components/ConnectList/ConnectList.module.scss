@@ -10,8 +10,9 @@
     right: 0;
     bottom: 0;
     left: 0;
-    padding: var(--portfolio-connect-padding-block) var(--portfolio-connect-padding-inline);
-    background-image: linear-gradient(
+    padding: var(--portfolio-connect-fade) var(--portfolio-connect-padding-inline) var(--portfolio-connect-padding-block);
+    background:
+      linear-gradient(
       to bottom,
       color-mix(in oklab, var(--portfolio-background) 0%, transparent) 0%,
       color-mix(in oklab, var(--portfolio-background) 1.3%, transparent) 8.1%,
@@ -29,7 +30,9 @@
       color-mix(in oklab, var(--portfolio-background) 95.1%, transparent) 84.5%,
       color-mix(in oklab, var(--portfolio-background) 98.7%, transparent) 91.9%,
       var(--portfolio-background) 100%
-    );
+    ) top / 100% var(--portfolio-connect-fade) no-repeat,
+      linear-gradient(var(--portfolio-background), var(--portfolio-background)) bottom / 100% calc(100% - var(--portfolio-connect-fade) + 1px) no-repeat;
+    z-index: 2;
     pointer-events: none;
   }
 }
