@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { DialRoot, useDialKit } from 'dialkit';
 import 'dialkit/styles.css';
-import { COUNTER_DEFAULTS, PAGE_DEFAULTS, PILL_DEFAULTS, REVEAL_ARROW_DEFAULTS, TYPE_DEFAULTS } from './revealArrowDefaults';
+import { FONT_DEFAULTS, PAGE_DEFAULTS, PILL_DEFAULTS, REVEAL_ARROW_DEFAULTS, TYPE_DEFAULTS } from './revealArrowDefaults';
 
 const REVEAL_ARROW_SCHEMA = {
   variant: {
@@ -130,48 +130,23 @@ export function RevealDialRoot() {
   return <DialRoot position='bottom-right' />;
 }
 
-function legacyValues(key) {
-  if (typeof window === 'undefined') return {};
-  try {
-    const parsed = JSON.parse(window.localStorage.getItem(key) ?? 'null');
-    return parsed && typeof parsed.values === 'object' && parsed.values ? parsed.values : {};
-  } catch {
-    return {};
-  }
-}
-
-const pick = (value, fallback) => (value === undefined || value === null || value === '' ? fallback : Number.isNaN(Number(value)) ? value : Number(value));
+const range = (value, min, max, step) => [value, min, max, step];
 
 function buildFontsSchema() {
-  const type = legacyValues('dialkit:portfolio-type-v5');
-  const counter = legacyValues('dialkit:portfolio-line-numbers-v3');
-  const sizes = legacyValues('dialkit:portfolio-name-footer-size-v1');
-  const headingWeight = pick(type.headingWeight, TYPE_DEFAULTS.headingWeight);
-  const bodySize = pick(type.fontSize, TYPE_DEFAULTS.fontSize);
-  const tracking = pick(type.letterSpacing, TYPE_DEFAULTS.letterSpacing);
-  const lineHeight = pick(type.lineHeight, TYPE_DEFAULTS.lineHeight);
+  const { name, body, stillWanna, lineNumbers, footerLinks, mobileText } = FONT_DEFAULTS;
+  const text = (group) => ({
+    size: range(group.size, 8, 100, 0.5),
+    weight: range(group.weight, 400, 700, 1),
+    letterSpacing: range(group.letterSpacing, -0.05, 0.1, 0.0005),
+    lineHeight: range(group.lineHeight, 0.8, 3, 0.01),
+  });
   return {
-    name: {
-      size: [pick(sizes.name, 25), 8, 100, 0.5],
-      weight: [headingWeight, 400, 700, 1],
-      letterSpacing: [-0.01, -0.05, 0.1, 0.0005],
-      lineHeight: [1.3, 0.8, 3, 0.01],
-    },
-    body: {
-      size: [bodySize, 8, 100, 0.5],
-      weight: [pick(type.bodyWeight, TYPE_DEFAULTS.bodyWeight), 400, 700, 1],
-      letterSpacing: [tracking, -0.05, 0.1, 0.0005],
-      lineHeight: [lineHeight, 0.8, 3, 0.01],
-    },
-    stillWanna: {
-      size: [bodySize, 8, 100, 0.5],
-      weight: [headingWeight, 400, 700, 1],
-      letterSpacing: [tracking, -0.05, 0.1, 0.0005],
-      lineHeight: [lineHeight, 0.8, 3, 0.01],
-    },
+    name: text(name),
+    body: text(body),
+    stillWanna: text(stillWanna),
     lineNumbers: {
-      size: [pick(counter.size, COUNTER_DEFAULTS.size), 8, 40, 0.5],
-      weight: [500, 400, 700, 1],
+      size: range(lineNumbers.size, 8, 40, 0.5),
+      weight: range(lineNumbers.weight, 400, 700, 1),
       style: {
         type: 'select',
         options: [
@@ -179,7 +154,7 @@ function buildFontsSchema() {
           { value: 'outline', label: 'Outline circle' },
           { value: 'plain', label: 'Plain number' },
         ],
-        default: pick(counter.style, COUNTER_DEFAULTS.style),
+        default: lineNumbers.style,
       },
       placement: {
         type: 'select',
@@ -187,20 +162,15 @@ function buildFontsSchema() {
           { value: 'superscript', label: 'Superscript' },
           { value: 'text', label: 'Normal text' },
         ],
-        default: pick(counter.placement, COUNTER_DEFAULTS.placement),
+        default: lineNumbers.placement,
       },
     },
-    footerLinks: {
-      size: [pick(sizes.footer, 25), 8, 100, 0.5],
-      weight: [headingWeight, 400, 700, 1],
-      letterSpacing: [-0.01, -0.05, 0.1, 0.0005],
-      lineHeight: [1.3, 0.8, 3, 0.01],
-    },
+    footerLinks: text(footerLinks),
     mobileText: {
-      size: [pick(type.mobileFontSize, TYPE_DEFAULTS.mobileFontSize), 8, 100, 0.5],
-      headingWeight: [700, 400, 700, 1],
-      letterSpacing: [0.0032, -0.05, 0.1, 0.0001],
-      lineHeight: [1.5, 0.8, 3, 0.01],
+      size: range(mobileText.size, 8, 100, 0.5),
+      headingWeight: range(mobileText.headingWeight, 400, 700, 1),
+      letterSpacing: range(mobileText.letterSpacing, -0.05, 0.1, 0.0001),
+      lineHeight: range(mobileText.lineHeight, 0.8, 3, 0.01),
     },
   };
 }
@@ -311,8 +281,6 @@ export function PillDial() {
 }
 
 function buildLayoutSchema() {
-  const type = legacyValues('dialkit:portfolio-type-v5');
-  const page = legacyValues('dialkit:portfolio-page-padding-v4');
   return {
     position: {
       type: 'select',
@@ -320,15 +288,15 @@ function buildLayoutSchema() {
         { value: 'center', label: 'Block centered' },
         { value: 'flex-start', label: 'Block left' },
       ],
-      default: pick(type.position, TYPE_DEFAULTS.position),
+      default: TYPE_DEFAULTS.position,
     },
-    width: [pick(type.width, TYPE_DEFAULTS.width), 320, 1600, 10],
-    top: [pick(page.top, PAGE_DEFAULTS.top), 0, 400, 4],
-    sides: [pick(page.sides, PAGE_DEFAULTS.sides), 0, 400, 4],
-    bottom: [pick(page.bottom, PAGE_DEFAULTS.bottom), 0, 400, 4],
-    mobileTop: [pick(page.mobileTop, PAGE_DEFAULTS.mobileTop), 0, 120, 1],
-    mobileSides: [pick(page.mobileSides, PAGE_DEFAULTS.mobileSides), 0, 80, 1],
-    mobileBottom: [pick(page.mobileBottom, PAGE_DEFAULTS.mobileBottom), 0, 120, 1],
+    width: [TYPE_DEFAULTS.width, 320, 1600, 10],
+    top: [PAGE_DEFAULTS.top, 0, 400, 4],
+    sides: [PAGE_DEFAULTS.sides, 0, 400, 4],
+    bottom: [PAGE_DEFAULTS.bottom, 0, 400, 4],
+    mobileTop: [PAGE_DEFAULTS.mobileTop, 0, 120, 1],
+    mobileSides: [PAGE_DEFAULTS.mobileSides, 0, 80, 1],
+    mobileBottom: [PAGE_DEFAULTS.mobileBottom, 0, 120, 1],
   };
 }
 
@@ -352,7 +320,7 @@ export function PageDial() {
 const FOOTER_SCHEMA = {
   enabled: true,
   height: [PAGE_DEFAULTS.footerFade, 0, 400, 4],
-  solidOffset: [0, -200, 200, 1],
+  solidOffset: [23, -200, 200, 1],
   startOpacity: [0, 0, 100, 1],
   endOpacity: [100, 0, 100, 1],
   steps: [16, 2, 64, 1],
