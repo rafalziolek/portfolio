@@ -30,6 +30,10 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
+
+  @media (max-width: 640px) {
+    font-size: var(--portfolio-name-size-mobile);
+  }
 }
 
 .links {
