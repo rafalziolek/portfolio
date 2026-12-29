@@ -15,3 +15,11 @@ export function TypeDial() {
 export function PillDial() {
   return null;
 }
+
+export function PageDial() {
+  return null;
+}
+
+export function FooterDial() {
+  return null;
+}

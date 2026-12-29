@@ -1,9 +1,23 @@
+@use '../../styles/portfolio-theme';
+
+$hit-size: calc(32 * var(--portfolio-u));
+$arrow-width: calc(19.4 * var(--portfolio-u));
+$arrow-height: calc(17.4 * var(--portfolio-u));
+$enter-width: calc(19.4 * var(--portfolio-u));
+$enter-height: calc(18 * var(--portfolio-u));
+
 $spring-ease: linear(
   0, 0.2199, 0.6758, 1.0938, 1.3177, 1.3286, 1.2015, 1.0396, 0.922, 0.88,
   0.9026, 0.9565, 1.008, 1.0371, 1.0402, 1.0257, 1.0062, 0.9914, 0.9857,
   0.9879, 0.9942, 1.0005, 1.0043, 1.0049, 1.0033, 1.0009, 0.9991, 0.9983,
   0.9985, 0.9992, 1
 );
+
+@counter-style intro-circled {
+  system: fixed;
+  symbols: '\2460' '\2461' '\2462' '\2463' '\2464' '\2465' '\2466' '\2467' '\2468';
+  fallback: decimal;
+}
 
 .intro {
   display: flex;
@@ -22,16 +36,29 @@ $spring-ease: linear(
   counter-increment: intro;
 
   &::before {
-    content: counter(intro);
+    content: counter(intro, var(--portfolio-counter-style));
     position: absolute;
     top: 0;
-    right: calc(100% + 4px + 0.25rem);
-    font-size: 11px;
-    line-height: 20px;
-    font-variant-numeric: tabular-nums;
-    font-variation-settings: 'MONO' 100, 'DRKM' var(--areal-dark-mode);
+    right: calc(100% + var(--portfolio-counter-gap));
+    width: var(--portfolio-counter-width);
+    text-align: center;
+    font-size: var(--portfolio-counter-size);
+    font-feature-settings: var(--portfolio-counter-features);
+    line-height: var(--portfolio-counter-line-height);
+    font-weight: var(--portfolio-counter-weight);
+    font-variation-settings: 'MONO' var(--portfolio-counter-mono), 'wght' var(--portfolio-counter-weight), 'DRKM' var(--areal-dark-mode);
     color: var(--portfolio-text);
   }
+}
+
+:global(html[data-counter-placement='text']) .line::before {
+  position: static;
+  display: inline-flex;
+  justify-content: flex-end;
+  width: 0;
+  line-height: inherit;
+  white-space: nowrap;
+  transform: translateX(calc(-1 * var(--portfolio-counter-gap)));
 }
 
 .line,
@@ -42,30 +69,30 @@ $spring-ease: linear(
 }
 
 .emphasis {
-  padding-block: 24px;
-  font-weight: 700;
-  font-variation-settings: 'wght' 700, 'DRKM' var(--areal-dark-mode);
+  padding-block: var(--portfolio-emphasis-space);
+  font-size: var(--portfolio-emphasis-size);
+  line-height: var(--portfolio-emphasis-line-height);
+  letter-spacing: var(--portfolio-emphasis-tracking);
+  @include portfolio-theme.weight(var(--portfolio-emphasis-weight));
 }
 
 .muted {
-  color: var(--portfolio-muted);
+  @include portfolio-theme.muted;
 }
 
 .word {
-  animation: word-in 140ms ease-out both;
-  animation-delay: calc(var(--i) * 12ms);
+  animation: word-in var(--portfolio-duration-word) ease-out both;
+  animation-delay: calc(var(--i) * var(--portfolio-word-stagger));
 }
 
 .underline {
-  text-decoration: underline 1px;
-  text-underline-position: from-font;
+  @include portfolio-theme.underline;
 }
 
 .list .splitUnderline { text-decoration: none; }
 
 .wordUnderline {
-  text-decoration: underline 1px;
-  text-underline-position: from-font;
+  @include portfolio-theme.underline;
 }
 
 .revealRow {
@@ -74,11 +101,12 @@ $spring-ease: linear(
 
 
   &[data-next-emphasis] {
-    margin-top: 24px;
+    margin-top: var(--portfolio-emphasis-space);
 
     .preview {
-      font-weight: 700;
-      font-variation-settings: 'wght' 700, 'DRKM' var(--areal-dark-mode);
+      font-size: var(--portfolio-emphasis-size);
+      letter-spacing: var(--portfolio-emphasis-tracking);
+      @include portfolio-theme.weight(var(--portfolio-emphasis-weight));
     }
   }
 }
@@ -86,13 +114,15 @@ $spring-ease: linear(
 .reveal {
   display: block;
   width: 100%;
-  min-height: 1.5em;
+  min-height: calc(var(--portfolio-line-height) * 1em);
   padding: 0;
   border: 0;
   color: inherit;
   background: none;
   font: inherit;
-  line-height: 1.5;
+  letter-spacing: inherit;
+  word-spacing: inherit;
+  line-height: var(--portfolio-line-height);
   text-align: left;
   cursor: pointer;
   touch-action: manipulation;
@@ -106,10 +136,8 @@ $spring-ease: linear(
   }
 
   &#{&}:focus-visible:not([data-mouse-focus]) .dot {
-    outline: var(--focus-ring);
+    outline: var(--portfolio-focus-ring);
   }
-
-
 
   @media (hover: hover) {
     &:not([data-just-revealed]):hover .preview {
@@ -123,7 +151,7 @@ $spring-ease: linear(
 
   &[data-pressed] .dot svg {
     transform: var(--arrow-press-transform, scale(1.34));
-    transition: transform var(--reveal-press-duration, 80ms) ease-out;
+    transition: transform var(--reveal-press-duration, var(--portfolio-duration-press)) ease-out;
   }
 
   &[data-pressed] .enterKey,
@@ -135,44 +163,42 @@ $spring-ease: linear(
 
 .dot {
   position: absolute;
-  top: calc(8.7px - (32px - 12.54px) / 2);
-  left: calc(-28px - (32px - 14px) / 2);
+  top: calc(0.458em - ($hit-size - $arrow-height) / 2);
+  left: calc(-1 * (var(--portfolio-gutter-gap) + $hit-size));
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 2px;
+  width: $hit-size;
+  height: $hit-size;
+  border-radius: var(--portfolio-radius-s);
   color: var(--portfolio-text);
 
 
-  &[data-icon='enter'] { left: calc(-23px - (32px - 14px) / 2); }
-
   &[data-icon='enter'] svg {
-    width: 12px;
-    height: 11.13px;
+    width: $enter-width;
+    height: $enter-height;
   }
 
   svg {
     display: block;
     flex: none;
-    width: 14px;
-    height: 12.54px;
+    width: $arrow-width;
+    height: $arrow-height;
     overflow: visible;
     opacity: 0.85;
     transform-origin: 50% 50%;
     transform: scale(1);
-    transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: transform var(--portfolio-duration-settle) var(--portfolio-ease-overshoot);
 
     @supports (transition-timing-function: linear(0, 1)) {
-      transition: transform var(--reveal-spring-duration, 800ms) var(--reveal-spring-ease, #{$spring-ease});
+      transition: transform var(--reveal-spring-duration, var(--portfolio-duration-spring)) var(--reveal-spring-ease, #{$spring-ease});
     }
   }
 }
 
 .preview {
   display: inline-block;
-  color: var(--portfolio-muted);
+  @include portfolio-theme.muted;
   visibility: hidden;
 }
 
@@ -181,7 +207,6 @@ $spring-ease: linear(
 }
 
 @media (max-width: 640px) {
-  .line::before { right: calc(100% + 12px); }
 
   .dot,
   .preview { display: none; }
@@ -189,7 +214,11 @@ $spring-ease: linear(
 
 
   .revealRow,
-  .revealRow[data-next-emphasis] { margin-top: 24px; }
+  .revealRow[data-next-emphasis] {
+    display: flex;
+    justify-content: var(--portfolio-pill-align);
+    margin-top: var(--portfolio-space-l);
+  }
 
   .reveal {
     display: flex;
@@ -197,55 +226,58 @@ $spring-ease: linear(
     min-height: 0;
 
     &#{&}:focus-visible:not([data-mouse-focus]) {
-      outline: var(--focus-ring);
-      outline-offset: 2px;
+      outline: var(--portfolio-focus-ring);
+      outline-offset: var(--portfolio-focus-offset);
     }
   }
 
   .reveal.reveal,
   .reveal.reveal:focus-visible {
-    border-radius: var(--pill-radius, 6px);
+    border-radius: var(--portfolio-pill-radius);
   }
 
   .more {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    height: var(--pill-height, 34px);
-    padding: 0 var(--pill-padding-right, 14px) 0 var(--pill-padding-left, 10px);
-    border-radius: var(--pill-radius, 6px);
-    color: var(--portfolio-text);
-    background: oklch(92.3% 0.003 48.717);
-    font-size: 13px;
-    font-weight: 700;
-    font-variation-settings: 'wght' 700, 'DRKM' var(--areal-dark-mode);
+    gap: var(--portfolio-space-xs);
+    height: var(--portfolio-pill-height);
+    padding: 0 var(--portfolio-pill-padding-end) 0 var(--portfolio-pill-padding-start);
+    border-radius: var(--portfolio-pill-radius);
+    color: var(--portfolio-pill-text);
+    background: var(--portfolio-pill-background);
+    font-size: var(--portfolio-pill-font-size);
+    @include portfolio-theme.weight(var(--portfolio-pill-weight));
+    text-transform: var(--portfolio-pill-transform);
+    letter-spacing: var(--portfolio-pill-tracking);
     line-height: 1.375;
     transform: scale(1);
-    transition: background-color 120ms ease-out, transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
-    --more-bg-active: oklch(86.9% 0.005 56.366);
+    transition: background-color var(--portfolio-duration-fast) ease-out, transform var(--portfolio-duration-settle) var(--portfolio-ease-overshoot);
+    --more-bg-hover: color-mix(in oklch, var(--portfolio-pill-background), var(--portfolio-pill-text) var(--portfolio-pill-hover-mix));
+    --more-bg-active: color-mix(in oklch, var(--portfolio-pill-background), var(--portfolio-pill-text) var(--portfolio-pill-press-mix));
 
     @supports (transition-timing-function: linear(0, 1)) {
-      transition: background-color 120ms ease-out, transform var(--reveal-spring-duration, 800ms) var(--reveal-spring-ease, #{$spring-ease});
+      transition: background-color var(--portfolio-duration-fast) ease-out, transform var(--reveal-spring-duration, var(--portfolio-duration-spring)) var(--reveal-spring-ease, #{$spring-ease});
     }
 
-    @media (prefers-color-scheme: dark) {
-      color: #fff;
-      background: oklch(26.8% 0.007 34.298);
-      --more-bg-active: oklch(37.4% 0.01 67.558);
-    }
 
-    svg { opacity: 0.85; }
+    svg {
+      opacity: 0.85;
+      stroke: currentColor;
+      stroke-width: var(--portfolio-pill-icon-stroke);
+      stroke-linejoin: round;
+      overflow: visible;
+    }
   }
 
   @media (hover: hover) {
-    .reveal:hover .more { background: var(--more-bg-active); }
+    .reveal:hover .more { background: var(--more-bg-hover); }
   }
 
   .reveal:active .more,
   .reveal[data-pressed] .more {
     background: var(--more-bg-active);
     transform: scale(0.95);
-    transition: background-color 0ms, transform var(--reveal-press-duration, 80ms) ease-out;
+    transition: background-color 0ms, transform var(--reveal-press-duration, var(--portfolio-duration-press)) ease-out;
   }
 
   .moreLabel {
@@ -283,7 +315,7 @@ $spring-ease: linear(
     transform: none;
     transition: none;
   }
-  .more { transition: background-color 120ms ease-out; }
+  .more { transition: background-color var(--portfolio-duration-fast) ease-out; }
   .reveal:active .more,
   .reveal[data-pressed] .more {
     transform: none;

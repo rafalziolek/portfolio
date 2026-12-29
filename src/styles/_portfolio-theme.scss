@@ -1,60 +1,60 @@
+@mixin weight($value) {
+  font-weight: $value;
+  font-variation-settings: 'wght' $value, 'DRKM' var(--areal-dark-mode);
+}
 
+@mixin underline {
+  text-decoration: var(--portfolio-underline);
+  text-underline-position: from-font;
+}
 
 @mixin theme {
-  --portfolio-background: #fff;
-  --portfolio-text: oklch(21.6% 0.006 56);
-  --portfolio-muted: oklch(55.3% 0.013 58.1); // 4.79:1 on #fff
-  --portfolio-accent: #0092e7;
-  --areal-dark-mode: 0;
-  color-scheme: light;
+  color-scheme: light dark;
   color: var(--portfolio-text);
   background: var(--portfolio-background);
-  font-size: 19px;
-  font-weight: var(--body-wght, 400);
+  font-size: var(--portfolio-font-size);
+  @include weight(var(--portfolio-weight-body));
   font-synthesis: none;
-  font-variation-settings: 'wght' var(--body-wght, 400), 'DRKM' var(--areal-dark-mode);
-  letter-spacing: 0;
-  line-height: 1.5;
-  -webkit-tap-highlight-color: transparent;
-
-
+  letter-spacing: var(--portfolio-tracking);
+  line-height: var(--portfolio-line-height);
   text-wrap-style: pretty;
+  -webkit-tap-highlight-color: transparent;
 
   h1, h2 { font-size: inherit; }
 
-
-
-  --focus-ring: 2px solid var(--portfolio-accent);
-
   :focus-visible {
-    outline: var(--focus-ring);
-    outline-offset: 2px;
-    border-radius: 2px;
+    outline: var(--portfolio-focus-ring);
+    outline-offset: var(--portfolio-focus-offset);
+    border-radius: var(--portfolio-radius-s);
   }
 
   ::selection {
-    background: color-mix(in oklch, var(--portfolio-accent) 25%, transparent);
+    background: var(--portfolio-selection);
   }
-
 
   a {
-    text-decoration: underline 1px;
-    text-underline-position: from-font;
+    @include underline;
 
     &:hover { color: var(--portfolio-text); }
-  }
-
-  @media (prefers-color-scheme: dark) {
-    --portfolio-background: #000;
-    --portfolio-text: oklch(98.5% 0.001 106.4);
-    // Lighter muted gray in dark mode to keep WCAG AA 4.5:1 on #000 (55.3% only reaches 4.39:1)
-    --portfolio-muted: oklch(57% 0.013 58.1);
-    --areal-dark-mode: 1;
-    color-scheme: dark;
   }
 }
 
 @mixin heading {
-  font-weight: var(--heading-wght, 650);
-  font-variation-settings: 'wght' var(--heading-wght, 650), 'DRKM' var(--areal-dark-mode);
+  @include weight(var(--portfolio-weight-heading));
+  line-height: var(--portfolio-line-height-heading);
+  letter-spacing: var(--portfolio-tracking-heading);
+  text-wrap: balance;
+}
+
+@mixin muted {
+  color: var(--portfolio-muted);
+}
+
+@function fade-gradient($direction) {
+  $stops: (0.9, 6.25), (2.8, 12.5), (5.7, 18.75), (10.2, 25), (16.5, 31.25), (25.1, 37.5), (36.6, 43.75), (50.3, 50), (64.1, 56.25), (75.8, 62.5), (84.6, 68.75), (90.8, 75), (95.1, 81.25), (97.8, 87.5), (99.4, 93.75), (100, 100);
+  $list: (unquote('transparent 0%'),);
+  @each $stop in $stops {
+    $list: append($list, unquote('color-mix(in oklab, var(--portfolio-connect-fade-color) #{nth($stop, 1)}%, transparent) #{nth($stop, 2)}%'), comma);
+  }
+  @return unquote('linear-gradient(#{$direction}, #{$list})');
 }

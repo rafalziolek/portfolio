@@ -4,64 +4,70 @@
   @include portfolio-theme.theme;
 
   display: flex;
-  justify-content: center;
+  justify-content: var(--portfolio-content-position);
   min-height: 100svh;
-  padding: var(--space-8) 16px;
+  padding: var(--portfolio-page-padding-top) var(--portfolio-page-padding-inline) max(var(--portfolio-page-padding-bottom), var(--portfolio-connect-height));
 
-
+  @media (min-width: 641px) and (max-height: 500px) {
+    padding-bottom: var(--portfolio-page-padding-bottom);
+  }
 
   @media (max-width: 640px) {
     align-items: flex-end;
+    justify-content: flex-start;
     min-height: 100dvh;
-
-
-    padding: 44px;
-    padding-bottom: max(44px, env(safe-area-inset-bottom));
-    font-size: 16px;
+    padding: var(--portfolio-page-padding-mobile-top) var(--portfolio-page-padding-mobile-inline);
+    padding-bottom: max(var(--portfolio-page-padding-mobile-bottom), env(safe-area-inset-bottom));
   }
 }
 
 .content {
   display: flex;
   flex-direction: column;
-  gap: 64px;
-  width: min(100%, 530px);
+  gap: var(--portfolio-space-xl);
+  width: min(100%, var(--portfolio-content-width));
 }
 
 .heading {
   @include portfolio-theme.heading;
-  text-wrap: balance;
+
+  @media (min-width: 641px) {
+    .page & { font-size: var(--portfolio-name-size); }
+    line-height: var(--portfolio-name-line-height);
+    letter-spacing: var(--portfolio-name-tracking);
+    @include portfolio-theme.weight(var(--portfolio-name-weight));
+  }
+}
+
+.topFade {
+  display: none;
+
+  @media (min-width: 641px) and (min-height: 501px) {
+    display: block;
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 2;
+    height: var(--portfolio-top-fade);
+    background: var(--portfolio-top-fade-image, #{portfolio-theme.fade-gradient(to top)});
+    pointer-events: none;
+  }
 }
 
 .intro {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-}
-
-.connect {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.links {
-  list-style: none;
-}
-
-.muted {
-  color: var(--portfolio-muted);
-}
-
-@media (pointer: coarse) and (min-width: 641px) {
-  .links li { min-height: 44px; }
+  gap: var(--portfolio-intro-gap);
 }
 
 :global(html):has(.page),
 :global(html):has(.page) :global(body) {
-  background: #fff;
+  background: var(--portfolio-background);
+}
 
-  @media (prefers-color-scheme: dark) {
-    background: #000;
+@media (min-width: 641px) and (min-height: 501px) {
+  :global(html):has(.page) {
+    scroll-padding-bottom: var(--portfolio-connect-height);
   }
 }
