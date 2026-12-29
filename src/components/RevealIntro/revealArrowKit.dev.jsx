@@ -170,11 +170,20 @@ export function TypeDial() {
 }
 
 const PILL_SCHEMA = {
-  height: [PILL_DEFAULTS.height, 24, 56, 1],
+  align: {
+    type: 'select',
+    options: [
+      { value: 'left', label: 'Left' },
+      { value: 'center', label: 'Center' },
+      { value: 'right', label: 'Right' },
+    ],
+    default: PILL_DEFAULTS.align,
+  },
+  height: [PILL_DEFAULTS.height, 20, 56, 1],
   paddingLeft: [PILL_DEFAULTS.paddingLeft, 0, 32, 1],
   paddingRight: [PILL_DEFAULTS.paddingRight, 0, 32, 1],
   radius: [PILL_DEFAULTS.radius, 0, 28, 1],
-  fontSize: [PILL_DEFAULTS.fontSize, 9, 20, 0.5],
+  fontSize: [PILL_DEFAULTS.fontSize, 9, 24, 0.5],
   weight: [PILL_DEFAULTS.weight, 400, 700, 5],
   uppercase: PILL_DEFAULTS.uppercase,
   tracking: [PILL_DEFAULTS.tracking, -0.05, 0.2, 0.005],
@@ -183,18 +192,23 @@ const PILL_SCHEMA = {
   customColors: PILL_DEFAULTS.customColors,
   textColor: { type: 'color', default: PILL_DEFAULTS.textColor },
   background: { type: 'color', default: PILL_DEFAULTS.background },
+  hoverMix: [PILL_DEFAULTS.hoverMix, 0, 50, 1],
+  pressMix: [PILL_DEFAULTS.pressMix, 0, 50, 1],
 };
 
+const PILL_ALIGN = { left: 'flex-start', center: 'center', right: 'flex-end' };
+const THEME_PILL_TEXT = 'var(--portfolio-text)';
+const THEME_PILL_BG = 'light-dark(oklch(92.3% 0.003 48.717), oklch(26.8% 0.007 34.298))';
 const iconStrokeForWeight = (weight) => ((weight - 400) / 300) * 1.2;
 
 export function PillDial() {
-  const pill = useDialKit('Mobile button', PILL_SCHEMA, { persist: true });
   const {
-    height, paddingLeft, paddingRight, radius, fontSize, weight, uppercase, tracking,
-    iconFollowsText, iconStroke, customColors, textColor, background,
-  } = pill;
+    align, height, paddingLeft, paddingRight, radius, fontSize, weight, uppercase, tracking,
+    iconFollowsText, iconStroke, customColors, textColor, background, hoverMix, pressMix,
+  } = useDialKit('Mobile button', PILL_SCHEMA, { persist: true });
   useEffect(() => {
     const style = document.documentElement.style;
+    style.setProperty('--pill-align', PILL_ALIGN[align] ?? 'flex-end');
     style.setProperty('--pill-height', `${height}px`);
     style.setProperty('--pill-padding-left', `${paddingLeft}px`);
     style.setProperty('--pill-padding-right', `${paddingRight}px`);
@@ -205,14 +219,11 @@ export function PillDial() {
     style.setProperty('--pill-tracking', `${tracking}em`);
     const stroke = iconFollowsText ? iconStrokeForWeight(weight) : iconStroke;
     style.setProperty('--pill-icon-stroke', `${stroke}px`);
-    if (customColors) {
-      style.setProperty('--pill-text', textColor);
-      style.setProperty('--pill-bg', background);
-    } else {
-      style.removeProperty('--pill-text');
-      style.removeProperty('--pill-bg');
-    }
-  }, [height, paddingLeft, paddingRight, radius, fontSize, weight, uppercase, tracking, iconFollowsText, iconStroke, customColors, textColor, background]);
+    style.setProperty('--pill-text', customColors ? textColor : THEME_PILL_TEXT);
+    style.setProperty('--pill-bg', customColors ? background : THEME_PILL_BG);
+    style.setProperty('--pill-hover-mix', `${hoverMix}%`);
+    style.setProperty('--pill-press-mix', `${pressMix}%`);
+  }, [align, height, paddingLeft, paddingRight, radius, fontSize, weight, uppercase, tracking, iconFollowsText, iconStroke, customColors, textColor, background, hoverMix, pressMix]);
   return null;
 }
 

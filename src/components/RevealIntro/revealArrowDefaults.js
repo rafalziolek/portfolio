@@ -19,20 +19,23 @@ export const TYPE_DEFAULTS = {
 };
 
 export const PILL_DEFAULTS = {
-  height: 34,
-  paddingLeft: 10,
-  paddingRight: 14,
-  radius: 6,
-  fontSize: 13,
+  align: 'right',
+  height: 27,
+  paddingLeft: 5,
+  paddingRight: 9,
+  radius: 2,
+  fontSize: 17.5,
   weight: 700,
-  uppercase: false,
-  tracking: 0,
-  iconFollowsText: true,
-  iconStroke: 0.6,
-  customColors: false,
-  textColor: '#ffffff',
-  background: '#2a2826',
-};
+  uppercase: true,
+  tracking: -0.01,
+  iconFollowsText: false,
+  iconStroke: 0.5,
+  customColors: true,
+  textColor: '#000000',
+  background: '#ffffff',
+  hoverMix: 10,
+  pressMix: 18,
+}
 
 export const MARKS_DEFAULTS = {
   visible: true,
