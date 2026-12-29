@@ -53,8 +53,12 @@
   --portfolio-pill-transform: uppercase;
   --portfolio-pill-tracking: -0.01em;
   --portfolio-pill-icon-stroke: 0.5px;
-  --portfolio-pill-text: #000;
-  --portfolio-pill-background: #fff;
+  --portfolio-pill-text-light: #fff;
+  --portfolio-pill-background-light: #000;
+  --portfolio-pill-text-dark: #000;
+  --portfolio-pill-background-dark: #fff;
+  --portfolio-pill-text: var(--portfolio-pill-text-light);
+  --portfolio-pill-background: var(--portfolio-pill-background-light);
   --portfolio-pill-hover-mix: 10%;
   --portfolio-pill-press-mix: 18%;
 
@@ -80,5 +84,7 @@
     --portfolio-text: oklch(98.5% 0.001 106.4);
     --portfolio-muted: oklch(57% 0.013 58.1);
     --areal-dark-mode: 1;
+    --portfolio-pill-text: var(--portfolio-pill-text-dark);
+    --portfolio-pill-background: var(--portfolio-pill-background-dark);
   }
 }

@@ -190,8 +190,10 @@ const PILL_SCHEMA = {
   iconFollowsText: PILL_DEFAULTS.iconFollowsText,
   iconStroke: [PILL_DEFAULTS.iconStroke, 0, 2.5, 0.05],
   customColors: PILL_DEFAULTS.customColors,
-  textColor: { type: 'color', default: PILL_DEFAULTS.textColor },
-  background: { type: 'color', default: PILL_DEFAULTS.background },
+  lightText: { type: 'color', default: PILL_DEFAULTS.lightText },
+  lightBackground: { type: 'color', default: PILL_DEFAULTS.lightBackground },
+  darkText: { type: 'color', default: PILL_DEFAULTS.darkText },
+  darkBackground: { type: 'color', default: PILL_DEFAULTS.darkBackground },
   hoverMix: [PILL_DEFAULTS.hoverMix, 0, 50, 1],
   pressMix: [PILL_DEFAULTS.pressMix, 0, 50, 1],
 };
@@ -204,7 +206,7 @@ const iconStrokeForWeight = (weight) => ((weight - 400) / 300) * 1.2;
 export function PillDial() {
   const {
     align, height, paddingLeft, paddingRight, radius, fontSize, weight, uppercase, tracking,
-    iconFollowsText, iconStroke, customColors, textColor, background, hoverMix, pressMix,
+    iconFollowsText, iconStroke, customColors, lightText, lightBackground, darkText, darkBackground, hoverMix, pressMix,
   } = useDialKit('Mobile button', PILL_SCHEMA, { persist: true });
   useEffect(() => {
     const style = document.documentElement.style;
@@ -219,11 +221,13 @@ export function PillDial() {
     style.setProperty('--portfolio-pill-tracking', `${tracking}em`);
     const stroke = iconFollowsText ? iconStrokeForWeight(weight) : iconStroke;
     style.setProperty('--portfolio-pill-icon-stroke', `${stroke}px`);
-    style.setProperty('--portfolio-pill-text', customColors ? textColor : THEME_PILL_TEXT);
-    style.setProperty('--portfolio-pill-background', customColors ? background : THEME_PILL_BG);
+    style.setProperty('--portfolio-pill-text-light', customColors ? lightText : THEME_PILL_TEXT);
+    style.setProperty('--portfolio-pill-background-light', customColors ? lightBackground : THEME_PILL_BG);
+    style.setProperty('--portfolio-pill-text-dark', customColors ? darkText : THEME_PILL_TEXT);
+    style.setProperty('--portfolio-pill-background-dark', customColors ? darkBackground : THEME_PILL_BG);
     style.setProperty('--portfolio-pill-hover-mix', `${hoverMix}%`);
     style.setProperty('--portfolio-pill-press-mix', `${pressMix}%`);
-  }, [align, height, paddingLeft, paddingRight, radius, fontSize, weight, uppercase, tracking, iconFollowsText, iconStroke, customColors, textColor, background, hoverMix, pressMix]);
+  }, [align, height, paddingLeft, paddingRight, radius, fontSize, weight, uppercase, tracking, iconFollowsText, iconStroke, customColors, lightText, lightBackground, darkText, darkBackground, hoverMix, pressMix]);
   return null;
 }
 

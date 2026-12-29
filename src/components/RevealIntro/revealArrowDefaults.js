@@ -31,8 +31,10 @@ export const PILL_DEFAULTS = {
   iconFollowsText: false,
   iconStroke: 0.5,
   customColors: true,
-  textColor: '#000000',
-  background: '#ffffff',
+  lightText: '#ffffff',
+  lightBackground: '#000000',
+  darkText: '#000000',
+  darkBackground: '#ffffff',
   hoverMix: 10,
   pressMix: 18,
 }
