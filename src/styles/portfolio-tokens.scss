@@ -5,7 +5,11 @@
   --portfolio-accent: #0092e7;
   --portfolio-selection: color-mix(in oklch, var(--portfolio-accent) 25%, transparent);
 
-  --portfolio-font-size-desktop: 34px;
+  --portfolio-fluid-min: 0.65;
+  --portfolio-fluid-slope: 0.0322;
+  --portfolio-fluid-base: 0.4436;
+  --portfolio-font-size-desktop-n: 34;
+  --portfolio-font-size-desktop: clamp(calc(var(--portfolio-font-size-desktop-n) * var(--portfolio-fluid-min) * 1px), calc(var(--portfolio-font-size-desktop-n) * (var(--portfolio-fluid-base) * 1px + var(--portfolio-fluid-slope) * 1vw)), calc(var(--portfolio-font-size-desktop-n) * 1px));
   --portfolio-font-size-mobile: 16px;
   --portfolio-font-size: var(--portfolio-font-size-desktop);
   --portfolio-line-height-desktop: 1.375;
@@ -52,7 +56,8 @@
   --portfolio-counter-style: decimal;
   --portfolio-counter-features: 'tnum';
   --portfolio-counter-mono: 100;
-  --portfolio-counter-size-desktop: 17px;
+  --portfolio-counter-size-desktop-n: 17;
+  --portfolio-counter-size-desktop: clamp(calc(var(--portfolio-counter-size-desktop-n) * var(--portfolio-fluid-min) * 1px), calc(var(--portfolio-counter-size-desktop-n) * (var(--portfolio-fluid-base) * 1px + var(--portfolio-fluid-slope) * 1vw)), calc(var(--portfolio-counter-size-desktop-n) * 1px));
   --portfolio-counter-size-mobile: 10px;
   --portfolio-counter-size: var(--portfolio-counter-size-desktop);
   --portfolio-counter-weight: 500;
@@ -62,7 +67,8 @@
   --portfolio-counter-width: var(--portfolio-gutter);
   --portfolio-counter-gap: var(--portfolio-gutter-gap);
 
-  --portfolio-connect-font-size: 28px;
+  --portfolio-connect-font-size-n: 28;
+  --portfolio-connect-font-size: clamp(calc(var(--portfolio-connect-font-size-n) * var(--portfolio-fluid-min) * 1px), calc(var(--portfolio-connect-font-size-n) * (var(--portfolio-fluid-base) * 1px + var(--portfolio-fluid-slope) * 1vw)), calc(var(--portfolio-connect-font-size-n) * 1px));
   --portfolio-connect-tracking: -0.01em;
   --portfolio-connect-padding-block: 48px;
   --portfolio-connect-fade: 96px;

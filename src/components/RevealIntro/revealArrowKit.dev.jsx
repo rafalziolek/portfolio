@@ -173,7 +173,7 @@ export function TypeDial() {
     style.setProperty('--portfolio-weight-heading-desktop', headingWeight);
     style.setProperty('--portfolio-weight-body', bodyWeight);
     style.setProperty('--portfolio-content-position', position);
-    style.setProperty('--portfolio-font-size-desktop', `${fontSize}px`);
+    style.setProperty('--portfolio-font-size-desktop-n', `${fontSize}`);
     style.setProperty('--portfolio-font-size-mobile', `${mobileFontSize}px`);
     style.setProperty('--portfolio-line-height-desktop', lineHeight);
     style.setProperty('--portfolio-tracking-desktop', `${letterSpacing}em`);
@@ -278,7 +278,7 @@ export function CounterDial() {
     const picked = COUNTER_STYLES[style] ?? COUNTER_STYLES.filled;
     root.setProperty('--portfolio-counter-style', picked.style);
     root.setProperty('--portfolio-counter-features', picked.features);
-    root.setProperty('--portfolio-counter-size-desktop', `${size}px`);
+    root.setProperty('--portfolio-counter-size-desktop-n', `${size}`);
     document.documentElement.dataset.counterPlacement = placement;
     root.setProperty('--portfolio-counter-mono', picked.mono);
   }, [style, placement, size]);
