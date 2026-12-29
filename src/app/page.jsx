@@ -26,6 +26,7 @@ const CONNECT = [
 export default function Home() {
   return (
     <main className={`${styles.page} ${areal.className}`}>
+      <div className={styles.topFade} aria-hidden="true" />
       <div className={styles.content}>
         <header className={styles.intro}>
           <h1 className={styles.heading}>Rafał J. Ziółek</h1>

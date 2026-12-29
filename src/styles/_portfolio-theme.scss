@@ -57,3 +57,12 @@
 @mixin muted {
   color: var(--portfolio-muted);
 }
+
+@function fade-gradient($direction) {
+  $stops: (1.3, 8.1), (4.9, 15.5), (10.4, 22.5), (17.5, 29), (25.9, 35.3), (35.2, 41.2), (45, 47.1), (55, 52.9), (64.8, 58.8), (74.1, 64.7), (82.5, 71), (89.6, 77.5), (95.1, 84.5), (98.7, 91.9), (100, 100);
+  $list: (unquote('transparent 0%'),);
+  @each $stop in $stops {
+    $list: append($list, unquote('color-mix(in oklab, var(--portfolio-connect-fade-color) #{nth($stop, 1)}%, transparent) #{nth($stop, 2)}%'), comma);
+  }
+  @return unquote('linear-gradient(#{$direction}, #{$list})');
+}

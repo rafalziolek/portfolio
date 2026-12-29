@@ -11,7 +11,7 @@ export const REVEAL_ARROW_DEFAULTS = {
 };
 
 export const TYPE_DEFAULTS = {
-  headingWeight: 600,
+  headingWeight: 620,
   bodyWeight: 400,
   position: 'flex-start',
   fontSize: 34,

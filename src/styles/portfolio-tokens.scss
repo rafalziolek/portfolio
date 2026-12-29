@@ -20,7 +20,7 @@
   --portfolio-tracking-heading: var(--portfolio-tracking);
   --portfolio-weight-body: 400;
   --portfolio-weight-medium: 455;
-  --portfolio-weight-heading-desktop: 600;
+  --portfolio-weight-heading-desktop: 620;
   --portfolio-weight-heading-mobile: 700;
   --portfolio-weight-heading: var(--portfolio-weight-heading-desktop);
   --portfolio-weight-strong: 700;
@@ -34,9 +34,9 @@
   --portfolio-space-xl: 64px;
   --portfolio-space-2xl: 48px;
 
-  --portfolio-intro-gap-n: 30;
+  --portfolio-intro-gap-n: 48;
   --portfolio-intro-gap: calc(var(--portfolio-intro-gap-n) * var(--portfolio-u));
-  --portfolio-emphasis-space: var(--portfolio-intro-gap);
+  --portfolio-emphasis-space: calc(30 * var(--portfolio-u));
 
   --portfolio-content-width-n: 873;
   --portfolio-content-width: calc(var(--portfolio-content-width-n) * var(--portfolio-u));
@@ -72,13 +72,15 @@
   --portfolio-counter-width: var(--portfolio-gutter);
   --portfolio-counter-gap: var(--portfolio-gutter-gap);
 
-  --portfolio-connect-font-size-n: 28;
+  --portfolio-connect-font-size-n: 25;
   --portfolio-connect-font-size: calc(var(--portfolio-connect-font-size-n) * var(--portfolio-u));
   --portfolio-connect-tracking: -0.01em;
   --portfolio-connect-padding-block-n: 48;
   --portfolio-connect-padding-block: calc(var(--portfolio-connect-padding-block-n) * var(--portfolio-u));
   --portfolio-connect-fade-n: 96;
   --portfolio-connect-fade: calc(var(--portfolio-connect-fade-n) * var(--portfolio-u));
+  --portfolio-top-fade-n: 48;
+  --portfolio-top-fade: calc(var(--portfolio-top-fade-n) * var(--portfolio-u));
   --portfolio-connect-solid-offset-n: 0;
   --portfolio-connect-solid-offset: calc(var(--portfolio-connect-solid-offset-n) * var(--portfolio-u));
   --portfolio-connect-fade-color-light: var(--portfolio-background);
@@ -87,7 +89,7 @@
   --portfolio-connect-height: calc(var(--portfolio-connect-fade) + var(--portfolio-connect-font-size) * var(--portfolio-connect-line-height) + var(--portfolio-connect-padding-block));
   --portfolio-connect-padding-inline: var(--portfolio-page-padding-inline);
   --portfolio-connect-line-height: 1.3;
-  --portfolio-connect-weight: var(--portfolio-weight-body);
+  --portfolio-connect-weight: var(--portfolio-weight-heading);
   --portfolio-connect-gap-n: 30;
   --portfolio-connect-gap: calc(var(--portfolio-connect-gap-n) * var(--portfolio-u));
 

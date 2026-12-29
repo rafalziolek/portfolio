@@ -136,6 +136,7 @@ const TYPE_SCHEMA = {
     options: [
       { value: '530', label: '530 (original)' },
       { value: '600', label: '600' },
+      { value: '620', label: '620' },
       { value: '650', label: '650' },
       { value: '700', label: '700' },
     ],
@@ -167,7 +168,7 @@ const TYPE_SCHEMA = {
 };
 
 export function TypeDial() {
-  const { headingWeight, bodyWeight, position, fontSize, mobileFontSize, lineHeight, letterSpacing, width } = useDialKit('Type', TYPE_SCHEMA, { id: 'portfolio-type-v4', persist: { key: 'dialkit:portfolio-type-v4' } });
+  const { headingWeight, bodyWeight, position, fontSize, mobileFontSize, lineHeight, letterSpacing, width } = useDialKit('Type', TYPE_SCHEMA, { id: 'portfolio-type-v5', persist: { key: 'dialkit:portfolio-type-v5' } });
   useEffect(() => {
     const style = document.documentElement.style;
     style.setProperty('--portfolio-weight-heading-desktop', headingWeight);
@@ -319,6 +320,8 @@ const FOOTER_SCHEMA = {
   lightColor: { type: 'color', default: '#ffffff' },
   darkColor: { type: 'color', default: '#000000' },
   curve: { type: 'easing', duration: 0.3, ease: PAGE_DEFAULTS.footerEase },
+  topEnabled: true,
+  topHeight: [48, 0, 400, 4],
 };
 
 function bezierAt(ease, x) {
@@ -346,7 +349,7 @@ function fadeGradient({ ease, steps, startOpacity, endOpacity }) {
 }
 
 export function FooterDial() {
-  const { enabled, height, solidOffset, startOpacity, endOpacity, steps, pageColor, lightColor, darkColor, curve } = useDialKit('Footer gradient', FOOTER_SCHEMA, { id: 'portfolio-footer-gradient-v3', persist: { key: 'dialkit:portfolio-footer-gradient-v3' } });
+  const { enabled, height, topEnabled, topHeight, solidOffset, startOpacity, endOpacity, steps, pageColor, lightColor, darkColor, curve } = useDialKit('Gradients', FOOTER_SCHEMA, { id: 'portfolio-gradients-v1', persist: { key: 'dialkit:portfolio-gradients-v1' } });
   const ease = Array.isArray(curve?.ease) ? curve.ease : PAGE_DEFAULTS.footerEase;
   const [x1, y1, x2, y2] = ease;
   useEffect(() => {
@@ -355,9 +358,12 @@ export function FooterDial() {
     style.setProperty('--portfolio-connect-solid-offset-n', `${solidOffset}`);
     style.setProperty('--portfolio-connect-fade-color-light', pageColor ? 'var(--portfolio-background)' : lightColor);
     style.setProperty('--portfolio-connect-fade-color-dark', pageColor ? 'var(--portfolio-background)' : darkColor);
-    style.setProperty('--portfolio-connect-fade-image', enabled ? fadeGradient({ ease: [x1, y1, x2, y2], steps, startOpacity, endOpacity }) : 'none');
+    const gradient = fadeGradient({ ease: [x1, y1, x2, y2], steps, startOpacity, endOpacity });
+    style.setProperty('--portfolio-connect-fade-image', enabled ? gradient : 'none');
+    style.setProperty('--portfolio-top-fade-image', topEnabled ? gradient.replace('to bottom', 'to top') : 'none');
+    style.setProperty('--portfolio-top-fade-n', `${topHeight}`);
     const solid = `color-mix(in oklab, var(--portfolio-connect-fade-color) ${endOpacity}%, transparent)`;
     style.setProperty('--portfolio-connect-solid-image', enabled ? `linear-gradient(${solid}, ${solid})` : 'none');
-  }, [enabled, height, solidOffset, startOpacity, endOpacity, steps, pageColor, lightColor, darkColor, x1, y1, x2, y2]);
+  }, [enabled, height, topEnabled, topHeight, solidOffset, startOpacity, endOpacity, steps, pageColor, lightColor, darkColor, x1, y1, x2, y2]);
   return null;
 }
