@@ -50,7 +50,7 @@ export const COUNTER_DEFAULTS = {
 
 export const PAGE_DEFAULTS = {
   top: 60,
-  sides: 92,
+  sides: 68,
   bottom: 128,
   mobileTop: 44,
   mobileSides: 44,
