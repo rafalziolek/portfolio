@@ -1,10 +1,10 @@
 @use '../../styles/portfolio-theme';
 
 $hit-size: 32px;
-$arrow-width: 14px;
-$arrow-height: 12.54px;
-$enter-width: 12px;
-$enter-height: 11.13px;
+$arrow-width: 19.4px;
+$arrow-height: 17.4px;
+$enter-width: 19.4px;
+$enter-height: 18px;
 
 $spring-ease: linear(
   0, 0.2199, 0.6758, 1.0938, 1.3177, 1.3286, 1.2015, 1.0396, 0.922, 0.88,
@@ -40,6 +40,8 @@ $spring-ease: linear(
     position: absolute;
     top: 0;
     right: calc(100% + var(--portfolio-counter-gap));
+    width: var(--portfolio-counter-width);
+    text-align: center;
     font-size: var(--portfolio-counter-size);
     font-feature-settings: var(--portfolio-counter-features);
     line-height: var(--portfolio-counter-line-height);
@@ -155,7 +157,7 @@ $spring-ease: linear(
 .dot {
   position: absolute;
   top: calc(0.458em - ($hit-size - $arrow-height) / 2);
-  left: calc(-28px - ($hit-size - $arrow-width) / 2);
+  left: calc(-1 * (var(--portfolio-gutter-gap) + $hit-size));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -164,8 +166,6 @@ $spring-ease: linear(
   border-radius: var(--portfolio-radius-s);
   color: var(--portfolio-text);
 
-
-  &[data-icon='enter'] { left: calc(-23px - ($hit-size - $arrow-width) / 2); }
 
   &[data-icon='enter'] svg {
     width: $enter-width;

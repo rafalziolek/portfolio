@@ -167,7 +167,7 @@ const TYPE_SCHEMA = {
 };
 
 export function TypeDial() {
-  const { headingWeight, bodyWeight, position, fontSize, mobileFontSize, lineHeight, letterSpacing, width } = useDialKit('Type', TYPE_SCHEMA, { persist: true });
+  const { headingWeight, bodyWeight, position, fontSize, mobileFontSize, lineHeight, letterSpacing, width } = useDialKit('Type', TYPE_SCHEMA, { persist: { key: 'dialkit:portfolio-large-type:type' } });
   useEffect(() => {
     const style = document.documentElement.style;
     style.setProperty('--portfolio-weight-heading', headingWeight);
@@ -272,7 +272,7 @@ const COUNTER_STYLES = {
 };
 
 export function CounterDial() {
-  const { style, placement, size } = useDialKit('Line numbers', COUNTER_SCHEMA, { persist: true });
+  const { style, placement, size } = useDialKit('Line numbers', COUNTER_SCHEMA, { persist: { key: 'dialkit:portfolio-large-type:line-numbers' } });
   useEffect(() => {
     const root = document.documentElement.style;
     const picked = COUNTER_STYLES[style] ?? COUNTER_STYLES.filled;
@@ -295,7 +295,7 @@ const PAGE_SCHEMA = {
 };
 
 export function PageDial() {
-  const { top, sides, bottom, mobileTop, mobileSides, mobileBottom } = useDialKit('Page padding', PAGE_SCHEMA, { persist: true });
+  const { top, sides, bottom, mobileTop, mobileSides, mobileBottom } = useDialKit('Page padding', PAGE_SCHEMA, { persist: { key: 'dialkit:portfolio-large-type:page-padding' } });
   useEffect(() => {
     const style = document.documentElement.style;
     style.setProperty('--portfolio-page-padding-top', `${top}px`);

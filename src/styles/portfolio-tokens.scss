@@ -54,8 +54,11 @@
   --portfolio-counter-size-mobile: 10px;
   --portfolio-counter-size: var(--portfolio-counter-size-desktop);
   --portfolio-counter-weight: 500;
-  --portfolio-counter-line-height: 20px;
-  --portfolio-counter-gap: var(--portfolio-space-m);
+  --portfolio-counter-line-height: 1.5;
+  --portfolio-gutter: 32px;
+  --portfolio-gutter-gap: 8px;
+  --portfolio-counter-width: var(--portfolio-gutter);
+  --portfolio-counter-gap: var(--portfolio-gutter-gap);
 
   --portfolio-connect-font-size: 26px;
   --portfolio-connect-line-height: 1.3;
@@ -106,6 +109,8 @@
     --portfolio-counter-size: var(--portfolio-counter-size-mobile);
     --portfolio-counter-weight: var(--portfolio-weight-body);
     --portfolio-counter-gap: var(--portfolio-space-s);
+    --portfolio-counter-width: auto;
+    --portfolio-counter-line-height: 20px;
     --portfolio-connect-font-size: var(--portfolio-font-size);
     --portfolio-connect-line-height: var(--portfolio-line-height);
     --portfolio-connect-weight: var(--portfolio-weight-medium);
