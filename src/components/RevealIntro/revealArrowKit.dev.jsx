@@ -168,7 +168,8 @@ function buildFontsSchema() {
     footerLinks: text(footerLinks),
     mobileText: {
       size: range(mobileText.size, 8, 100, 0.5),
-      headingWeight: range(mobileText.headingWeight, 400, 700, 1),
+      nameSize: range(mobileText.nameSize, 8, 60, 0.5),
+      footerSize: range(mobileText.footerSize, 8, 60, 0.5),
       letterSpacing: range(mobileText.letterSpacing, -0.05, 0.1, 0.0001),
       lineHeight: range(mobileText.lineHeight, 0.8, 3, 0.01),
     },
@@ -183,7 +184,7 @@ const COUNTER_STYLES = {
 
 export function TypeDial() {
   const [schema] = useState(buildFontsSchema);
-  const { name, body, stillWanna, lineNumbers, footerLinks, mobileText } = useDialKit('Fonts', schema, { id: 'portfolio-fonts-v1', persist: { key: 'dialkit:portfolio-fonts-v1' } });
+  const { name, body, stillWanna, lineNumbers, footerLinks, mobileText } = useDialKit('Fonts', schema, { id: 'portfolio-fonts-v2', persist: { key: 'dialkit:portfolio-fonts-v2' } });
   const values = [name, body, stillWanna, lineNumbers, footerLinks, mobileText].flatMap((group) => Object.values(group));
   useEffect(() => {
     const style = document.documentElement.style;
@@ -210,8 +211,9 @@ export function TypeDial() {
     style.setProperty('--portfolio-connect-weight', `${footerLinks.weight}`);
     style.setProperty('--portfolio-connect-tracking', `${footerLinks.letterSpacing}em`);
     style.setProperty('--portfolio-connect-line-height', `${footerLinks.lineHeight}`);
-    style.setProperty('--portfolio-font-size-mobile', `${mobileText.size}px`);
-    style.setProperty('--portfolio-weight-heading-mobile', `${mobileText.headingWeight}`);
+    style.setProperty('--portfolio-font-size-mobile-n', `${mobileText.size}`);
+    style.setProperty('--portfolio-name-size-mobile', `${mobileText.nameSize}px`);
+    style.setProperty('--portfolio-connect-font-size-mobile', `${mobileText.footerSize}px`);
     style.setProperty('--portfolio-tracking-mobile', `${mobileText.letterSpacing}em`);
     style.setProperty('--portfolio-line-height-mobile', `${mobileText.lineHeight}`);
   }, values);
