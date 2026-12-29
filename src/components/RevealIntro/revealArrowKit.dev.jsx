@@ -3,7 +3,7 @@
 import { useEffect } from 'react';
 import { DialRoot, useDialKit } from 'dialkit';
 import 'dialkit/styles.css';
-import { COUNTER_DEFAULTS, MARKS_DEFAULTS, PAGE_DEFAULTS, PILL_DEFAULTS, REVEAL_ARROW_DEFAULTS, TYPE_DEFAULTS } from './revealArrowDefaults';
+import { COUNTER_DEFAULTS, PAGE_DEFAULTS, PILL_DEFAULTS, REVEAL_ARROW_DEFAULTS, TYPE_DEFAULTS } from './revealArrowDefaults';
 
 const REVEAL_ARROW_SCHEMA = {
   variant: {
@@ -160,11 +160,11 @@ export function TypeDial() {
   const { headingWeight, bodyWeight, fontSize, letterSpacing, width } = useDialKit('Type', TYPE_SCHEMA, { persist: true });
   useEffect(() => {
     const style = document.documentElement.style;
-    style.setProperty('--heading-wght', headingWeight);
-    style.setProperty('--body-wght', bodyWeight);
-    style.setProperty('--body-size', `${fontSize}px`);
-    style.setProperty('--body-tracking', `${letterSpacing}em`);
-    style.setProperty('--content-width', `${width}px`);
+    style.setProperty('--portfolio-weight-heading', headingWeight);
+    style.setProperty('--portfolio-weight-body', bodyWeight);
+    style.setProperty('--portfolio-font-size-desktop', `${fontSize}px`);
+    style.setProperty('--portfolio-tracking', `${letterSpacing}em`);
+    style.setProperty('--portfolio-content-width', `${width}px`);
   }, [headingWeight, bodyWeight, fontSize, letterSpacing, width]);
   return null;
 }
@@ -208,41 +208,22 @@ export function PillDial() {
   } = useDialKit('Mobile button', PILL_SCHEMA, { persist: true });
   useEffect(() => {
     const style = document.documentElement.style;
-    style.setProperty('--pill-align', PILL_ALIGN[align] ?? 'flex-start');
-    style.setProperty('--pill-height', `${height}px`);
-    style.setProperty('--pill-padding-left', `${paddingLeft}px`);
-    style.setProperty('--pill-padding-right', `${paddingRight}px`);
-    style.setProperty('--pill-radius', `${radius}px`);
-    style.setProperty('--pill-font-size', `${fontSize}px`);
-    style.setProperty('--pill-wght', weight);
-    style.setProperty('--pill-transform', uppercase ? 'uppercase' : 'none');
-    style.setProperty('--pill-tracking', `${tracking}em`);
+    style.setProperty('--portfolio-pill-align', PILL_ALIGN[align] ?? 'flex-start');
+    style.setProperty('--portfolio-pill-height', `${height}px`);
+    style.setProperty('--portfolio-pill-padding-start', `${paddingLeft}px`);
+    style.setProperty('--portfolio-pill-padding-end', `${paddingRight}px`);
+    style.setProperty('--portfolio-pill-radius', `${radius}px`);
+    style.setProperty('--portfolio-pill-font-size', `${fontSize}px`);
+    style.setProperty('--portfolio-pill-weight', weight);
+    style.setProperty('--portfolio-pill-transform', uppercase ? 'uppercase' : 'none');
+    style.setProperty('--portfolio-pill-tracking', `${tracking}em`);
     const stroke = iconFollowsText ? iconStrokeForWeight(weight) : iconStroke;
-    style.setProperty('--pill-icon-stroke', `${stroke}px`);
-    style.setProperty('--pill-text', customColors ? textColor : THEME_PILL_TEXT);
-    style.setProperty('--pill-bg', customColors ? background : THEME_PILL_BG);
-    style.setProperty('--pill-hover-mix', `${hoverMix}%`);
-    style.setProperty('--pill-press-mix', `${pressMix}%`);
+    style.setProperty('--portfolio-pill-icon-stroke', `${stroke}px`);
+    style.setProperty('--portfolio-pill-text', customColors ? textColor : THEME_PILL_TEXT);
+    style.setProperty('--portfolio-pill-background', customColors ? background : THEME_PILL_BG);
+    style.setProperty('--portfolio-pill-hover-mix', `${hoverMix}%`);
+    style.setProperty('--portfolio-pill-press-mix', `${pressMix}%`);
   }, [align, height, paddingLeft, paddingRight, radius, fontSize, weight, uppercase, tracking, iconFollowsText, iconStroke, customColors, textColor, background, hoverMix, pressMix]);
-  return null;
-}
-
-const MARKS_SCHEMA = {
-  visible: MARKS_DEFAULTS.visible,
-  length: [MARKS_DEFAULTS.length, 2, 40, 1],
-  gap: [MARKS_DEFAULTS.gap, 0, 40, 1],
-  thickness: [MARKS_DEFAULTS.thickness, 0.5, 4, 0.5],
-};
-
-export function MarksDial() {
-  const { visible, length, gap, thickness } = useDialKit('Corner marks', MARKS_SCHEMA, { persist: true });
-  useEffect(() => {
-    const style = document.documentElement.style;
-    style.setProperty('--mark-length', `${length}px`);
-    style.setProperty('--mark-gap', `${gap}px`);
-    style.setProperty('--mark-thickness', `${thickness}px`);
-    style.setProperty('--mark-display', visible ? 'block' : 'none');
-  }, [visible, length, gap, thickness]);
   return null;
 }
 
@@ -278,11 +259,11 @@ export function CounterDial() {
   useEffect(() => {
     const root = document.documentElement.style;
     const picked = COUNTER_STYLES[style] ?? COUNTER_STYLES.filled;
-    root.setProperty('--counter-style', picked.style);
-    root.setProperty('--counter-features', picked.features);
-    root.setProperty('--counter-size', `${size}px`);
+    root.setProperty('--portfolio-counter-style', picked.style);
+    root.setProperty('--portfolio-counter-features', picked.features);
+    root.setProperty('--portfolio-counter-size', `${size}px`);
     document.documentElement.dataset.counterPlacement = placement;
-    root.setProperty('--counter-mono', picked.mono);
+    root.setProperty('--portfolio-counter-mono', picked.mono);
   }, [style, placement, size]);
   return null;
 }
@@ -299,11 +280,11 @@ export function PageDial() {
   const { top, bottom, mobileTop, mobileSides, mobileBottom } = useDialKit('Page padding', PAGE_SCHEMA, { persist: true });
   useEffect(() => {
     const style = document.documentElement.style;
-    style.setProperty('--page-pad-top', `${top}px`);
-    style.setProperty('--page-pad-bottom', `${bottom}px`);
-    style.setProperty('--page-pad-mobile-top', `${mobileTop}px`);
-    style.setProperty('--page-pad-mobile-x', `${mobileSides}px`);
-    style.setProperty('--page-pad-mobile-bottom', `${mobileBottom}px`);
+    style.setProperty('--portfolio-page-padding-top', `${top}px`);
+    style.setProperty('--portfolio-page-padding-bottom', `${bottom}px`);
+    style.setProperty('--portfolio-page-padding-mobile-top', `${mobileTop}px`);
+    style.setProperty('--portfolio-page-padding-mobile-inline', `${mobileSides}px`);
+    style.setProperty('--portfolio-page-padding-mobile-bottom', `${mobileBottom}px`);
   }, [top, bottom, mobileTop, mobileSides, mobileBottom]);
   return null;
 }

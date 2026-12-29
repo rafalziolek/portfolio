@@ -1,0 +1,27 @@
+@use '../../styles/portfolio-theme';
+
+.connect {
+  display: flex;
+  flex-direction: column;
+  gap: var(--portfolio-space-m);
+}
+
+.heading {
+  @include portfolio-theme.heading;
+}
+
+.links {
+  list-style: none;
+
+  li {
+    @include portfolio-theme.medium;
+  }
+}
+
+.handle {
+  @include portfolio-theme.muted;
+}
+
+@media (pointer: coarse) and (min-width: 641px) {
+  .links li { min-height: var(--portfolio-touch-target); }
+}

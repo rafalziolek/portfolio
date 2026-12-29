@@ -1,5 +1,7 @@
 import localFont from 'next/font/local';
+import ConnectList from '@/components/ConnectList/ConnectList';
 import RevealIntro from '@/components/RevealIntro/RevealIntro';
+import '@/styles/portfolio-tokens.scss';
 import styles from './page.module.scss';
 
 const areal = localFont({
@@ -16,9 +18,9 @@ export const metadata = {
 };
 
 const CONNECT = [
-  { name: 'X', sep: ',', handle: '@rafal_ziolek', href: 'https://x.com/rafal_ziolek' },
-  { name: 'Instagram', sep: ',', handle: '@rafal.ziolek', href: 'https://www.instagram.com/rafal.ziolek/' },
-  { name: 'Are.na', sep: ',', handle: '@rafalziolek', href: 'https://www.are.na/rafalziolek' },
+  { name: 'X', handle: '@rafal_ziolek', href: 'https://x.com/rafal_ziolek' },
+  { name: 'Instagram', handle: '@rafal.ziolek', href: 'https://www.instagram.com/rafal.ziolek/' },
+  { name: 'Are.na', handle: '@rafalziolek', href: 'https://www.are.na/rafalziolek' },
 ];
 
 export default function Home() {
@@ -29,22 +31,7 @@ export default function Home() {
           <h1 className={styles.heading}>Rafal J. Ziolek</h1>
           <RevealIntro />
         </header>
-        <section aria-labelledby='connect-heading' className={styles.connect}>
-          <h2 id='connect-heading' className={styles.heading}>Connect</h2>
-          <ul className={styles.links}>
-            {CONNECT.map(({ name, sep, handle, href }) => (
-              <li key={href}>
-                <a href={href}>{name}</a>
-                {sep} <span className={styles.muted}>{handle}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
-      <div className={styles.marks} aria-hidden='true'>
-        {['tl', 'tr', 'bl', 'br'].map((corner) => (
-          <span key={corner} className={styles.mark} data-corner={corner} />
-        ))}
+        <ConnectList id='connect-heading' heading='Connect' links={CONNECT} />
       </div>
     </main>
   );

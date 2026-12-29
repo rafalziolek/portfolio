@@ -37,13 +37,6 @@ export const PILL_DEFAULTS = {
   pressMix: 18,
 }
 
-export const MARKS_DEFAULTS = {
-  visible: false,
-  length: 8,
-  gap: 5,
-  thickness: 0.5,
-};
-
 export const COUNTER_DEFAULTS = {
   style: 'plain',
   placement: 'superscript',

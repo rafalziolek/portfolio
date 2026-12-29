@@ -6,135 +6,35 @@
   display: flex;
   justify-content: center;
   min-height: 100svh;
-  padding: var(--page-pad-top, 12rem) 16px var(--page-pad-bottom, 12rem);
-
-
+  padding: var(--portfolio-page-padding-top) var(--portfolio-page-padding-inline) var(--portfolio-page-padding-bottom);
 
   @media (max-width: 640px) {
     align-items: flex-end;
     justify-content: flex-start;
     min-height: 100dvh;
-
-
-    padding: var(--page-pad-mobile-top, 44px) var(--page-pad-mobile-x, 44px);
-    padding-bottom: max(var(--page-pad-mobile-bottom, 44px), env(safe-area-inset-bottom));
-    font-size: 16px;
+    padding: var(--portfolio-page-padding-mobile-top) var(--portfolio-page-padding-mobile-inline);
+    padding-bottom: max(var(--portfolio-page-padding-mobile-bottom), env(safe-area-inset-bottom));
   }
 }
 
 .content {
   display: flex;
   flex-direction: column;
-  gap: 64px;
-  width: min(100%, var(--content-width, 400px));
+  gap: var(--portfolio-space-xl);
+  width: min(100%, var(--portfolio-content-width));
 }
 
 .heading {
   @include portfolio-theme.heading;
-  text-wrap: balance;
 }
 
 .intro {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-}
-
-.connect {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.links {
-  list-style: none;
-
-  li {
-    font-weight: 455;
-    font-variation-settings: 'wght' 455, 'DRKM' var(--areal-dark-mode);
-  }
-}
-
-.marks {
-  --col-left: max(16px, 50% - var(--content-width, 400px) / 2);
-  --col-right: min(100% - 16px, 50% + var(--content-width, 400px) / 2);
-  --length: var(--mark-length, 8px);
-  --gap: var(--mark-gap, 5px);
-  --thickness: var(--mark-thickness, 0.5px);
-  display: var(--mark-display, none);
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-
-  @media (max-width: 640px) {
-    --col-left: var(--page-pad-mobile-x, 44px);
-    --col-right: min(100% - var(--page-pad-mobile-x, 44px), var(--page-pad-mobile-x, 44px) + var(--content-width, 400px));
-  }
-}
-
-.mark {
-  position: absolute;
-
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    background: var(--portfolio-mark);
-  }
-
-  &::before {
-    width: var(--thickness);
-    height: var(--length);
-  }
-
-  &::after {
-    width: var(--length);
-    height: var(--thickness);
-  }
-
-  &[data-corner^='t'] {
-    top: 0;
-
-    &::before { top: 0; }
-    &::after { top: calc(var(--length) + var(--gap)); }
-  }
-
-  &[data-corner^='b'] {
-    bottom: 0;
-
-    &::before { bottom: 0; }
-    &::after { bottom: calc(var(--length) + var(--gap)); }
-  }
-
-  &[data-corner$='l'] {
-    left: var(--col-left);
-
-    &::before { left: 0; }
-    &::after { left: calc(-1 * (var(--length) + var(--gap))); }
-  }
-
-  &[data-corner$='r'] {
-    left: var(--col-right);
-
-    &::before { left: calc(-1 * var(--thickness)); }
-    &::after { left: var(--gap); }
-  }
-}
-
-.muted {
-  color: var(--portfolio-muted);
-}
-
-@media (pointer: coarse) and (min-width: 641px) {
-  .links li { min-height: 44px; }
+  gap: var(--portfolio-space-l);
 }
 
 :global(html):has(.page),
 :global(html):has(.page) :global(body) {
-  background: #fff;
-
-  @media (prefers-color-scheme: dark) {
-    background: #000;
-  }
+  background: var(--portfolio-background);
 }

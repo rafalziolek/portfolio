@@ -1,0 +1,84 @@
+:root {
+  --portfolio-background: #fff;
+  --portfolio-text: oklch(21.6% 0.006 56);
+  --portfolio-muted: oklch(55.3% 0.013 58.1);
+  --portfolio-accent: #0092e7;
+  --portfolio-selection: color-mix(in oklch, var(--portfolio-accent) 25%, transparent);
+
+  --portfolio-font-size-desktop: 15px;
+  --portfolio-font-size-mobile: 16px;
+  --portfolio-font-size: var(--portfolio-font-size-desktop);
+  --portfolio-line-height: 1.5;
+  --portfolio-tracking: 0.0032em;
+  --portfolio-weight-body: 400;
+  --portfolio-weight-medium: 455;
+  --portfolio-weight-heading: 700;
+  --portfolio-weight-strong: 700;
+  --portfolio-underline: underline 1px;
+
+  --portfolio-space-2xs: 4px;
+  --portfolio-space-xs: 6px;
+  --portfolio-space-s: 12px;
+  --portfolio-space-m: 16px;
+  --portfolio-space-l: 24px;
+  --portfolio-space-xl: 64px;
+
+  --portfolio-content-width: 400px;
+  --portfolio-page-padding-top: 12rem;
+  --portfolio-page-padding-bottom: 12rem;
+  --portfolio-page-padding-inline: var(--portfolio-space-m);
+  --portfolio-page-padding-mobile-top: 44px;
+  --portfolio-page-padding-mobile-inline: 44px;
+  --portfolio-page-padding-mobile-bottom: 44px;
+  --portfolio-touch-target: 44px;
+
+  --portfolio-radius-s: 2px;
+  --portfolio-focus-ring: 2px solid var(--portfolio-accent);
+  --portfolio-focus-offset: 2px;
+
+  --portfolio-counter-style: decimal;
+  --portfolio-counter-features: 'tnum';
+  --portfolio-counter-mono: 100;
+  --portfolio-counter-size: 10px;
+  --portfolio-counter-line-height: 20px;
+  --portfolio-counter-gap: calc(var(--portfolio-space-2xs) + 0.25rem);
+
+  --portfolio-pill-align: flex-start;
+  --portfolio-pill-height: 27px;
+  --portfolio-pill-padding-start: 5px;
+  --portfolio-pill-padding-end: 9px;
+  --portfolio-pill-radius: var(--portfolio-radius-s);
+  --portfolio-pill-font-size: 17.5px;
+  --portfolio-pill-weight: var(--portfolio-weight-strong);
+  --portfolio-pill-transform: uppercase;
+  --portfolio-pill-tracking: -0.01em;
+  --portfolio-pill-icon-stroke: 0.5px;
+  --portfolio-pill-text: #000;
+  --portfolio-pill-background: #fff;
+  --portfolio-pill-hover-mix: 10%;
+  --portfolio-pill-press-mix: 18%;
+
+  --portfolio-duration-press: 80ms;
+  --portfolio-duration-fast: 120ms;
+  --portfolio-duration-word: 140ms;
+  --portfolio-duration-move: 160ms;
+  --portfolio-duration-settle: 420ms;
+  --portfolio-duration-spring: 800ms;
+  --portfolio-word-stagger: 12ms;
+  --portfolio-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --portfolio-ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --areal-dark-mode: 0;
+
+  @media (max-width: 640px) {
+    --portfolio-font-size: var(--portfolio-font-size-mobile);
+    --portfolio-counter-gap: var(--portfolio-space-s);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    --portfolio-background: #000;
+    --portfolio-text: oklch(98.5% 0.001 106.4);
+    --portfolio-muted: oklch(57% 0.013 58.1);
+    --areal-dark-mode: 1;
+  }
+}
