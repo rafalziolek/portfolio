@@ -8,7 +8,7 @@ export default function ConnectList({ id, heading, links }) {
         {links.map(({ name, handle, href }) => (
           <li key={href}>
             <a href={href}>{name}</a>
-            {','} <span className={styles.handle}>{handle}</span>
+            {' '}<span className={styles.handle}>{handle}</span>
           </li>
         ))}
       </ul>
