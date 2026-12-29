@@ -59,9 +59,9 @@ $spring-ease: linear(
 }
 
 .emphasis {
-  padding-block: 32px;
-  font-weight: 600;
-  font-variation-settings: 'wght' 600, 'DRKM' var(--areal-dark-mode);
+  padding-block: 24px;
+  font-weight: 700;
+  font-variation-settings: 'wght' 700, 'DRKM' var(--areal-dark-mode);
 }
 
 .muted {
@@ -91,11 +91,11 @@ $spring-ease: linear(
 
 
   &[data-next-emphasis] {
-    margin-top: 32px;
+    margin-top: 24px;
 
     .preview {
-      font-weight: 600;
-      font-variation-settings: 'wght' 600, 'DRKM' var(--areal-dark-mode);
+      font-weight: 700;
+      font-variation-settings: 'wght' 700, 'DRKM' var(--areal-dark-mode);
     }
   }
 }

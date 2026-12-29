@@ -10,7 +10,7 @@
   color-scheme: light;
   color: var(--portfolio-text);
   background: var(--portfolio-background);
-  font-size: var(--body-size, 15px);
+  font-size: var(--body-size, 14.5px);
   font-weight: var(--body-wght, 400);
   font-synthesis: none;
   font-variation-settings: 'wght' var(--body-wght, 400), 'DRKM' var(--areal-dark-mode);
@@ -57,6 +57,6 @@
 }
 
 @mixin heading {
-  font-weight: var(--heading-wght, 600);
-  font-variation-settings: 'wght' var(--heading-wght, 600), 'DRKM' var(--areal-dark-mode);
+  font-weight: var(--heading-wght, 700);
+  font-variation-settings: 'wght' var(--heading-wght, 700), 'DRKM' var(--areal-dark-mode);
 }

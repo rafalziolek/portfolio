@@ -11,10 +11,10 @@ export const REVEAL_ARROW_DEFAULTS = {
 };
 
 export const TYPE_DEFAULTS = {
-  headingWeight: 600,
+  headingWeight: 700,
   bodyWeight: 400,
-  fontSize: 15,
-  width: 480,
+  fontSize: 14.5,
+  width: 400,
   letterSpacing: 0,
 };
 
