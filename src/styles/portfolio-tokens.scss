@@ -79,6 +79,12 @@
   --portfolio-connect-padding-block: calc(var(--portfolio-connect-padding-block-n) * var(--portfolio-u));
   --portfolio-connect-fade-n: 96;
   --portfolio-connect-fade: calc(var(--portfolio-connect-fade-n) * var(--portfolio-u));
+  --portfolio-connect-solid-offset-n: 0;
+  --portfolio-connect-solid-offset: calc(var(--portfolio-connect-solid-offset-n) * var(--portfolio-u));
+  --portfolio-connect-fade-color-light: var(--portfolio-background);
+  --portfolio-connect-fade-color-dark: var(--portfolio-background);
+  --portfolio-connect-fade-color: var(--portfolio-connect-fade-color-light);
+  --portfolio-connect-height: calc(var(--portfolio-connect-fade) + var(--portfolio-connect-font-size) * var(--portfolio-connect-line-height) + var(--portfolio-connect-padding-block));
   --portfolio-connect-padding-inline: var(--portfolio-page-padding-inline);
   --portfolio-connect-line-height: 1.3;
   --portfolio-connect-weight: var(--portfolio-weight-body);
@@ -143,5 +149,6 @@
     --areal-dark-mode: 1;
     --portfolio-pill-text: var(--portfolio-pill-text-dark);
     --portfolio-pill-background: var(--portfolio-pill-background-dark);
+    --portfolio-connect-fade-color: var(--portfolio-connect-fade-color-dark);
   }
 }

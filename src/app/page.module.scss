@@ -6,7 +6,7 @@
   display: flex;
   justify-content: var(--portfolio-content-position);
   min-height: 100svh;
-  padding: var(--portfolio-page-padding-top) var(--portfolio-page-padding-inline) var(--portfolio-page-padding-bottom);
+  padding: var(--portfolio-page-padding-top) var(--portfolio-page-padding-inline) max(var(--portfolio-page-padding-bottom), var(--portfolio-connect-height));
 
   @media (max-width: 640px) {
     align-items: flex-end;
