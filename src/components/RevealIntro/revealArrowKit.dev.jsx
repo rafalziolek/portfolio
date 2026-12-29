@@ -295,6 +295,7 @@ function buildLayoutSchema() {
     sides: [PAGE_DEFAULTS.sides, 0, 400, 4],
     bottom: [PAGE_DEFAULTS.bottom, 0, 400, 4],
     linkGap: [PAGE_DEFAULTS.linkGap, 0, 120, 1],
+    scaleFrom: [PAGE_DEFAULTS.scaleFrom, 700, 2400, 10],
     mobileTop: [PAGE_DEFAULTS.mobileTop, 0, 120, 1],
     mobileSides: [PAGE_DEFAULTS.mobileSides, 0, 80, 1],
     mobileBottom: [PAGE_DEFAULTS.mobileBottom, 0, 120, 1],
@@ -303,7 +304,7 @@ function buildLayoutSchema() {
 
 export function PageDial() {
   const [schema] = useState(buildLayoutSchema);
-  const { position, width, top, sides, bottom, linkGap, mobileTop, mobileSides, mobileBottom } = useDialKit('Layout', schema, { id: 'portfolio-layout-v2', persist: { key: 'dialkit:portfolio-layout-v2' } });
+  const { position, width, top, sides, bottom, linkGap, scaleFrom, mobileTop, mobileSides, mobileBottom } = useDialKit('Layout', schema, { id: 'portfolio-layout-v2', persist: { key: 'dialkit:portfolio-layout-v2' } });
   useEffect(() => {
     const style = document.documentElement.style;
     style.setProperty('--portfolio-content-position', position);
@@ -312,10 +313,11 @@ export function PageDial() {
     style.setProperty('--portfolio-page-padding-inline-n', `${sides}`);
     style.setProperty('--portfolio-page-padding-bottom-n', `${bottom}`);
     style.setProperty('--portfolio-connect-gap-n', `${linkGap}`);
+    style.setProperty('--portfolio-u-full-n', `${scaleFrom}`);
     style.setProperty('--portfolio-page-padding-mobile-top', `${mobileTop}px`);
     style.setProperty('--portfolio-page-padding-mobile-inline', `${mobileSides}px`);
     style.setProperty('--portfolio-page-padding-mobile-bottom', `${mobileBottom}px`);
-  }, [position, width, top, sides, bottom, linkGap, mobileTop, mobileSides, mobileBottom]);
+  }, [position, width, top, sides, bottom, linkGap, scaleFrom, mobileTop, mobileSides, mobileBottom]);
   return null;
 }
 

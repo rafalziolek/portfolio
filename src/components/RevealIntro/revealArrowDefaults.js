@@ -17,7 +17,7 @@ export const TYPE_DEFAULTS = {
   fontSize: 34,
   mobileFontSize: 16,
   lineHeight: 1.375,
-  width: 820,
+  width: 920,
   letterSpacing: -0.015,
 };
 
@@ -54,6 +54,7 @@ export const PAGE_DEFAULTS = {
   bottom: 160,
   footerFade: 120,
   linkGap: 24,
+  scaleFrom: 1280,
   footerEase: [0.58, 0.05, 0.43, 0.98],
   mobileTop: 44,
   mobileSides: 44,

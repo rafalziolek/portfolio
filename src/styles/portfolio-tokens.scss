@@ -5,7 +5,8 @@
   --portfolio-accent: #0092e7;
   --portfolio-selection: color-mix(in oklch, var(--portfolio-accent) 25%, transparent);
 
-  --portfolio-u: clamp(0.65px, calc(0.4436px + 0.0322vw), 1px);
+  --portfolio-u-full-n: 1280;
+  --portfolio-u: clamp(0.65px, calc(0.65px + (100vw - 641px) * 0.35 / (var(--portfolio-u-full-n) - 641)), 1px);
   --portfolio-font-size-desktop-n: 33;
   --portfolio-font-size-desktop: calc(var(--portfolio-font-size-desktop-n) * var(--portfolio-u));
   --portfolio-font-size-mobile: 19px;
@@ -46,7 +47,7 @@
   --portfolio-intro-gap: calc(var(--portfolio-intro-gap-n) * var(--portfolio-u));
   --portfolio-emphasis-space: calc(30 * var(--portfolio-u));
 
-  --portfolio-content-width-n: 820;
+  --portfolio-content-width-n: 920;
   --portfolio-content-width: calc(var(--portfolio-content-width-n) * var(--portfolio-u));
   --portfolio-content-position: flex-start;
   --portfolio-page-padding-top-n: 48;
