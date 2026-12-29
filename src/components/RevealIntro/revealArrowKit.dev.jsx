@@ -153,17 +153,19 @@ const TYPE_SCHEMA = {
   },
   fontSize: [TYPE_DEFAULTS.fontSize, 11, 24, 0.5],
   letterSpacing: [TYPE_DEFAULTS.letterSpacing, -0.05, 0.1, 0.005],
+  width: [TYPE_DEFAULTS.width, 320, 800, 10],
 };
 
 export function TypeDial() {
-  const { headingWeight, bodyWeight, fontSize, letterSpacing } = useDialKit('Type', TYPE_SCHEMA, { persist: true });
+  const { headingWeight, bodyWeight, fontSize, letterSpacing, width } = useDialKit('Type', TYPE_SCHEMA, { persist: true });
   useEffect(() => {
     const style = document.documentElement.style;
     style.setProperty('--heading-wght', headingWeight);
     style.setProperty('--body-wght', bodyWeight);
     style.setProperty('--body-size', `${fontSize}px`);
     style.setProperty('--body-tracking', `${letterSpacing}em`);
-  }, [headingWeight, bodyWeight, fontSize, letterSpacing]);
+    style.setProperty('--content-width', `${width}px`);
+  }, [headingWeight, bodyWeight, fontSize, letterSpacing, width]);
   return null;
 }
 

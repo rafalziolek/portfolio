@@ -25,7 +25,7 @@
   display: flex;
   flex-direction: column;
   gap: 64px;
-  width: min(100%, 480px);
+  width: min(100%, var(--content-width, 480px));
 }
 
 .heading {
@@ -55,8 +55,8 @@
 }
 
 .marks {
-  --col-left: max(16px, 50% - 240px);
-  --col-right: min(100% - 16px, 50% + 240px);
+  --col-left: max(16px, 50% - var(--content-width, 480px) / 2);
+  --col-right: min(100% - 16px, 50% + var(--content-width, 480px) / 2);
   --length: var(--mark-length, 12px);
   --gap: var(--mark-gap, 8px);
   --thickness: var(--mark-thickness, 1px);

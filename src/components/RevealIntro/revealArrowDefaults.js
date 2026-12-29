@@ -14,6 +14,7 @@ export const TYPE_DEFAULTS = {
   headingWeight: 600,
   bodyWeight: 400,
   fontSize: 15,
+  width: 480,
   letterSpacing: 0,
 };
 
