@@ -54,7 +54,6 @@ export const PAGE_DEFAULTS = {
   bottom: 160,
   footerFade: 120,
   linkGap: 24,
-  scaleFrom: 1280,
   footerEase: [0.58, 0.05, 0.43, 0.98],
   mobileTop: 44,
   mobileSides: 44,
@@ -62,10 +61,10 @@ export const PAGE_DEFAULTS = {
 };
 
 export const FONT_DEFAULTS = {
-  name: { size: 19.2, weight: 480, letterSpacing: -0.005, lineHeight: 1.3 },
+  name: { size: 22, weight: 450, letterSpacing: -0.005, lineHeight: 1.3 },
   body: { size: 33, weight: 400, letterSpacing: -0.01, lineHeight: 1.4 },
   stillWanna: { size: 32, weight: 600, letterSpacing: -0.01, lineHeight: 1.375 },
   lineNumbers: { size: 17, weight: 480, style: 'plain', placement: 'superscript' },
-  footerLinks: { size: 19.2, weight: 480, letterSpacing: -0.005, lineHeight: 1.3 },
+  footerLinks: { size: 22, weight: 450, letterSpacing: -0.005, lineHeight: 1.3 },
   mobileText: { size: 19, headingWeight: 670, letterSpacing: 0.0032, lineHeight: 1.5 },
 };
