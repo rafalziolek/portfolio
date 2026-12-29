@@ -59,7 +59,7 @@
   --portfolio-counter-style: decimal;
   --portfolio-counter-features: 'tnum';
   --portfolio-counter-mono: 100;
-  --portfolio-counter-size-desktop-n: 17;
+  --portfolio-counter-size-desktop-n: 16;
   --portfolio-counter-size-desktop: calc(var(--portfolio-counter-size-desktop-n) * var(--portfolio-u));
   --portfolio-counter-size-mobile: 10px;
   --portfolio-counter-size: var(--portfolio-counter-size-desktop);
@@ -67,7 +67,7 @@
   --portfolio-counter-line-height: var(--portfolio-gutter);
   --portfolio-gutter-n: 32;
   --portfolio-gutter: calc(var(--portfolio-gutter-n) * var(--portfolio-u));
-  --portfolio-gutter-gap-n: 8;
+  --portfolio-gutter-gap-n: 0;
   --portfolio-gutter-gap: calc(var(--portfolio-gutter-gap-n) * var(--portfolio-u));
   --portfolio-counter-width: var(--portfolio-gutter);
   --portfolio-counter-gap: var(--portfolio-gutter-gap);

@@ -45,7 +45,7 @@ export const PILL_DEFAULTS = {
 export const COUNTER_DEFAULTS = {
   style: 'plain',
   placement: 'superscript',
-  size: 17,
+  size: 16,
 };
 
 export const PAGE_DEFAULTS = {
