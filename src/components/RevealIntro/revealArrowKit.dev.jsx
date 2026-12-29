@@ -151,21 +151,34 @@ const TYPE_SCHEMA = {
     ],
     default: String(TYPE_DEFAULTS.bodyWeight),
   },
-  fontSize: [TYPE_DEFAULTS.fontSize, 11, 24, 0.5],
+  align: {
+    type: 'select',
+    options: [
+      { value: 'left', label: 'Left' },
+      { value: 'center', label: 'Center' },
+    ],
+    default: TYPE_DEFAULTS.align,
+  },
+  fontSize: [TYPE_DEFAULTS.fontSize, 11, 100, 0.5],
+  mobileFontSize: [TYPE_DEFAULTS.mobileFontSize, 11, 100, 0.5],
+  lineHeight: [TYPE_DEFAULTS.lineHeight, 0.8, 3, 0.05],
   letterSpacing: [TYPE_DEFAULTS.letterSpacing, -0.05, 0.1, 0.0001],
-  width: [TYPE_DEFAULTS.width, 320, 800, 10],
+  width: [TYPE_DEFAULTS.width, 320, 1600, 10],
 };
 
 export function TypeDial() {
-  const { headingWeight, bodyWeight, fontSize, letterSpacing, width } = useDialKit('Type', TYPE_SCHEMA, { persist: true });
+  const { headingWeight, bodyWeight, align, fontSize, mobileFontSize, lineHeight, letterSpacing, width } = useDialKit('Type', TYPE_SCHEMA, { persist: true });
   useEffect(() => {
     const style = document.documentElement.style;
     style.setProperty('--portfolio-weight-heading', headingWeight);
     style.setProperty('--portfolio-weight-body', bodyWeight);
+    style.setProperty('--portfolio-content-align', align);
     style.setProperty('--portfolio-font-size-desktop', `${fontSize}px`);
+    style.setProperty('--portfolio-font-size-mobile', `${mobileFontSize}px`);
+    style.setProperty('--portfolio-line-height', lineHeight);
     style.setProperty('--portfolio-tracking', `${letterSpacing}em`);
     style.setProperty('--portfolio-content-width', `${width}px`);
-  }, [headingWeight, bodyWeight, fontSize, letterSpacing, width]);
+  }, [headingWeight, bodyWeight, align, fontSize, mobileFontSize, lineHeight, letterSpacing, width]);
   return null;
 }
 
@@ -274,6 +287,7 @@ export function CounterDial() {
 
 const PAGE_SCHEMA = {
   top: [PAGE_DEFAULTS.top, 0, 400, 4],
+  sides: [PAGE_DEFAULTS.sides, 0, 400, 4],
   bottom: [PAGE_DEFAULTS.bottom, 0, 400, 4],
   mobileTop: [PAGE_DEFAULTS.mobileTop, 0, 120, 1],
   mobileSides: [PAGE_DEFAULTS.mobileSides, 0, 80, 1],
@@ -281,14 +295,15 @@ const PAGE_SCHEMA = {
 };
 
 export function PageDial() {
-  const { top, bottom, mobileTop, mobileSides, mobileBottom } = useDialKit('Page padding', PAGE_SCHEMA, { persist: true });
+  const { top, sides, bottom, mobileTop, mobileSides, mobileBottom } = useDialKit('Page padding', PAGE_SCHEMA, { persist: true });
   useEffect(() => {
     const style = document.documentElement.style;
     style.setProperty('--portfolio-page-padding-top', `${top}px`);
+    style.setProperty('--portfolio-page-padding-inline', `${sides}px`);
     style.setProperty('--portfolio-page-padding-bottom', `${bottom}px`);
     style.setProperty('--portfolio-page-padding-mobile-top', `${mobileTop}px`);
     style.setProperty('--portfolio-page-padding-mobile-inline', `${mobileSides}px`);
     style.setProperty('--portfolio-page-padding-mobile-bottom', `${mobileBottom}px`);
-  }, [top, bottom, mobileTop, mobileSides, mobileBottom]);
+  }, [top, sides, bottom, mobileTop, mobileSides, mobileBottom]);
   return null;
 }

@@ -13,7 +13,10 @@ export const REVEAL_ARROW_DEFAULTS = {
 export const TYPE_DEFAULTS = {
   headingWeight: 700,
   bodyWeight: 400,
+  align: 'left',
   fontSize: 15,
+  mobileFontSize: 16,
+  lineHeight: 1.5,
   width: 400,
   letterSpacing: 0.0032,
 };
@@ -47,6 +50,7 @@ export const COUNTER_DEFAULTS = {
 
 export const PAGE_DEFAULTS = {
   top: 192,
+  sides: 16,
   bottom: 192,
   mobileTop: 44,
   mobileSides: 44,
