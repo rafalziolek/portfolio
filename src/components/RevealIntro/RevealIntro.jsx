@@ -151,6 +151,7 @@ export default function RevealIntro() {
   const rowRef = useRef(null);
   const prevRowTopRef = useRef(null);
   const pinBottomRef = useRef(false);
+  const clearFooterRef = useRef(false);
   const atBottom = () =>
     window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
   useLayoutEffect(() => {
@@ -165,6 +166,12 @@ export default function RevealIntro() {
     const prevTop = prevRowTopRef.current;
     prevRowTopRef.current = null;
     const el = rowRef.current;
+    if (clearFooterRef.current && el) {
+      clearFooterRef.current = false;
+      const footer = parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom) || 0;
+      const overlap = el.getBoundingClientRect().bottom - (window.innerHeight - footer);
+      if (overlap > 0) window.scrollBy({ top: overlap, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    }
     if (prevTop == null || !el) return;
     el.style.transition = 'none';
     el.style.transform = '';
@@ -215,6 +222,7 @@ export default function RevealIntro() {
     deferredAnnounceRef.current = false;
     const phone = isPhone();
     pinBottomRef.current = phone && atBottom();
+    clearFooterRef.current = !phone;
     prevRowTopRef.current =
       !phone && !prefersReducedMotion()
         ? rowRef.current?.getBoundingClientRect().top ?? null
