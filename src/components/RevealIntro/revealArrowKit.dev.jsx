@@ -177,7 +177,7 @@ export function TypeDial() {
     style.setProperty('--portfolio-font-size-mobile', `${mobileFontSize}px`);
     style.setProperty('--portfolio-line-height-desktop', lineHeight);
     style.setProperty('--portfolio-tracking-desktop', `${letterSpacing}em`);
-    style.setProperty('--portfolio-content-width', `${width}px`);
+    style.setProperty('--portfolio-content-width-n', `${width}`);
   }, [headingWeight, bodyWeight, position, fontSize, mobileFontSize, lineHeight, letterSpacing, width]);
   return null;
 }
@@ -299,10 +299,10 @@ export function PageDial() {
   const { top, sides, bottom, footerFade, mobileTop, mobileSides, mobileBottom } = useDialKit('Page padding', PAGE_SCHEMA, { id: 'portfolio-page-padding-v4', persist: { key: 'dialkit:portfolio-page-padding-v4' } });
   useEffect(() => {
     const style = document.documentElement.style;
-    style.setProperty('--portfolio-page-padding-top', `${top}px`);
-    style.setProperty('--portfolio-page-padding-inline', `${sides}px`);
-    style.setProperty('--portfolio-page-padding-bottom', `${bottom}px`);
-    style.setProperty('--portfolio-connect-fade', `${footerFade}px`);
+    style.setProperty('--portfolio-page-padding-top-n', `${top}`);
+    style.setProperty('--portfolio-page-padding-inline-n', `${sides}`);
+    style.setProperty('--portfolio-page-padding-bottom-n', `${bottom}`);
+    style.setProperty('--portfolio-connect-fade-n', `${footerFade}`);
     style.setProperty('--portfolio-page-padding-mobile-top', `${mobileTop}px`);
     style.setProperty('--portfolio-page-padding-mobile-inline', `${mobileSides}px`);
     style.setProperty('--portfolio-page-padding-mobile-bottom', `${mobileBottom}px`);

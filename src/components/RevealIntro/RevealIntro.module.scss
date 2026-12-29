@@ -1,10 +1,10 @@
 @use '../../styles/portfolio-theme';
 
-$hit-size: 32px;
-$arrow-width: 19.4px;
-$arrow-height: 17.4px;
-$enter-width: 19.4px;
-$enter-height: 18px;
+$hit-size: calc(32 * var(--portfolio-u));
+$arrow-width: calc(19.4 * var(--portfolio-u));
+$arrow-height: calc(17.4 * var(--portfolio-u));
+$enter-width: calc(19.4 * var(--portfolio-u));
+$enter-height: calc(18 * var(--portfolio-u));
 
 $spring-ease: linear(
   0, 0.2199, 0.6758, 1.0938, 1.3177, 1.3286, 1.2015, 1.0396, 0.922, 0.88,
