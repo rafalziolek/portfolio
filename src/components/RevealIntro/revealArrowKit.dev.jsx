@@ -151,14 +151,19 @@ const TYPE_SCHEMA = {
     ],
     default: String(TYPE_DEFAULTS.bodyWeight),
   },
+  fontSize: [TYPE_DEFAULTS.fontSize, 11, 24, 0.5],
+  letterSpacing: [TYPE_DEFAULTS.letterSpacing, -0.05, 0.1, 0.005],
 };
 
 export function TypeDial() {
-  const { headingWeight, bodyWeight } = useDialKit('Type', TYPE_SCHEMA, { persist: true });
+  const { headingWeight, bodyWeight, fontSize, letterSpacing } = useDialKit('Type', TYPE_SCHEMA, { persist: true });
   useEffect(() => {
-    document.documentElement.style.setProperty('--heading-wght', headingWeight);
-    document.documentElement.style.setProperty('--body-wght', bodyWeight);
-  }, [headingWeight, bodyWeight]);
+    const style = document.documentElement.style;
+    style.setProperty('--heading-wght', headingWeight);
+    style.setProperty('--body-wght', bodyWeight);
+    style.setProperty('--body-size', `${fontSize}px`);
+    style.setProperty('--body-tracking', `${letterSpacing}em`);
+  }, [headingWeight, bodyWeight, fontSize, letterSpacing]);
   return null;
 }
 
@@ -182,19 +187,21 @@ export function PillDial() {
 }
 
 const MARKS_SCHEMA = {
+  visible: MARKS_DEFAULTS.visible,
   length: [MARKS_DEFAULTS.length, 2, 40, 1],
   gap: [MARKS_DEFAULTS.gap, 0, 40, 1],
   thickness: [MARKS_DEFAULTS.thickness, 0.5, 4, 0.5],
 };
 
 export function MarksDial() {
-  const { length, gap, thickness } = useDialKit('Corner marks', MARKS_SCHEMA, { persist: true });
+  const { visible, length, gap, thickness } = useDialKit('Corner marks', MARKS_SCHEMA, { persist: true });
   useEffect(() => {
     const style = document.documentElement.style;
     style.setProperty('--mark-length', `${length}px`);
     style.setProperty('--mark-gap', `${gap}px`);
     style.setProperty('--mark-thickness', `${thickness}px`);
-  }, [length, gap, thickness]);
+    style.setProperty('--mark-display', visible ? 'block' : 'none');
+  }, [visible, length, gap, thickness]);
   return null;
 }
 

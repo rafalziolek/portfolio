@@ -13,6 +13,8 @@ export const REVEAL_ARROW_DEFAULTS = {
 export const TYPE_DEFAULTS = {
   headingWeight: 600,
   bodyWeight: 400,
+  fontSize: 15,
+  letterSpacing: 0,
 };
 
 export const PILL_DEFAULTS = {
@@ -23,6 +25,7 @@ export const PILL_DEFAULTS = {
 };
 
 export const MARKS_DEFAULTS = {
+  visible: true,
   length: 12,
   gap: 8,
   thickness: 1,

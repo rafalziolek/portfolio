@@ -60,6 +60,7 @@
   --length: var(--mark-length, 12px);
   --gap: var(--mark-gap, 8px);
   --thickness: var(--mark-thickness, 1px);
+  display: var(--mark-display, block);
   position: fixed;
   inset: 0;
   z-index: 1;
