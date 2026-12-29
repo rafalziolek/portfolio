@@ -208,7 +208,7 @@ $spring-ease: linear(
   .revealRow,
   .revealRow[data-next-emphasis] {
     display: flex;
-    justify-content: var(--pill-align, flex-end);
+    justify-content: var(--pill-align, flex-start);
     margin-top: 24px;
   }
 

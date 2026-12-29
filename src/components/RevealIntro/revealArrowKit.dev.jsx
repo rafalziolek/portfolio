@@ -208,7 +208,7 @@ export function PillDial() {
   } = useDialKit('Mobile button', PILL_SCHEMA, { persist: true });
   useEffect(() => {
     const style = document.documentElement.style;
-    style.setProperty('--pill-align', PILL_ALIGN[align] ?? 'flex-end');
+    style.setProperty('--pill-align', PILL_ALIGN[align] ?? 'flex-start');
     style.setProperty('--pill-height', `${height}px`);
     style.setProperty('--pill-padding-left', `${paddingLeft}px`);
     style.setProperty('--pill-padding-right', `${paddingRight}px`);

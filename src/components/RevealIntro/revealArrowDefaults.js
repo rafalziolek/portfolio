@@ -19,7 +19,7 @@ export const TYPE_DEFAULTS = {
 };
 
 export const PILL_DEFAULTS = {
-  align: 'right',
+  align: 'left',
   height: 27,
   paddingLeft: 5,
   paddingRight: 9,
