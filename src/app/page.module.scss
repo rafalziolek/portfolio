@@ -33,10 +33,6 @@
     letter-spacing: var(--portfolio-name-tracking);
     @include portfolio-theme.weight(var(--portfolio-name-weight));
   }
-
-  @media (max-width: 640px) {
-    font-size: var(--portfolio-name-size-mobile);
-  }
 }
 
 .topFade {
