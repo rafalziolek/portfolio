@@ -13,7 +13,7 @@ const areal = localFont({
 });
 
 export const metadata = {
-  title: 'Rafal J. Ziolek — Software Designer',
+  title: 'Rafał J. Ziółek — Software Designer',
   description: 'Software designer living in Warsaw, Poland. Currently building design systems at Netflix.',
 };
 
@@ -28,7 +28,7 @@ export default function Home() {
     <main className={`${styles.page} ${areal.className}`}>
       <div className={styles.content}>
         <header className={styles.intro}>
-          <h1 className={styles.heading}>Rafal J. Ziolek</h1>
+          <h1 className={styles.heading}>Rafał J. Ziółek</h1>
           <RevealIntro />
         </header>
         <ConnectList id='connect-heading' heading='Connect' links={CONNECT} />

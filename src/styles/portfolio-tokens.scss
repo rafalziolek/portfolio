@@ -32,8 +32,8 @@
   --portfolio-space-xl: 64px;
   --portfolio-space-2xl: 48px;
 
-  --portfolio-intro-gap: 40px;
-  --portfolio-emphasis-space: 40px;
+  --portfolio-intro-gap: 30px;
+  --portfolio-emphasis-space: var(--portfolio-intro-gap);
 
   --portfolio-content-width: 873px;
   --portfolio-content-position: flex-start;
