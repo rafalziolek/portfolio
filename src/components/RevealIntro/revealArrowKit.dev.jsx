@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { DialRoot, useDialKit } from 'dialkit';
 import 'dialkit/styles.css';
 import { COUNTER_DEFAULTS, PAGE_DEFAULTS, PILL_DEFAULTS, REVEAL_ARROW_DEFAULTS, TYPE_DEFAULTS } from './revealArrowDefaults';
@@ -130,56 +130,121 @@ export function RevealDialRoot() {
   return <DialRoot position='bottom-right' />;
 }
 
-const TYPE_SCHEMA = {
-  headingWeight: {
-    type: 'select',
-    options: [
-      { value: '530', label: '530 (original)' },
-      { value: '600', label: '600' },
-      { value: '620', label: '620' },
-      { value: '650', label: '650' },
-      { value: '700', label: '700' },
-    ],
-    default: String(TYPE_DEFAULTS.headingWeight),
-  },
-  bodyWeight: {
-    type: 'select',
-    options: [
-      { value: '400', label: '400 (original)' },
-      { value: '430', label: '430' },
-      { value: '450', label: '450' },
-      { value: '500', label: '500' },
-    ],
-    default: String(TYPE_DEFAULTS.bodyWeight),
-  },
-  position: {
-    type: 'select',
-    options: [
-      { value: 'center', label: 'Block centered' },
-      { value: 'flex-start', label: 'Block left' },
-    ],
-    default: TYPE_DEFAULTS.position,
-  },
-  fontSize: [TYPE_DEFAULTS.fontSize, 11, 100, 0.5],
-  mobileFontSize: [TYPE_DEFAULTS.mobileFontSize, 11, 100, 0.5],
-  lineHeight: [TYPE_DEFAULTS.lineHeight, 0.8, 3, 0.05],
-  letterSpacing: [TYPE_DEFAULTS.letterSpacing, -0.05, 0.1, 0.0001],
-  width: [TYPE_DEFAULTS.width, 320, 1600, 10],
+function legacyValues(key) {
+  if (typeof window === 'undefined') return {};
+  try {
+    const parsed = JSON.parse(window.localStorage.getItem(key) ?? 'null');
+    return parsed && typeof parsed.values === 'object' && parsed.values ? parsed.values : {};
+  } catch {
+    return {};
+  }
+}
+
+const pick = (value, fallback) => (value === undefined || value === null || value === '' ? fallback : Number.isNaN(Number(value)) ? value : Number(value));
+
+function buildFontsSchema() {
+  const type = legacyValues('dialkit:portfolio-type-v5');
+  const counter = legacyValues('dialkit:portfolio-line-numbers-v3');
+  const sizes = legacyValues('dialkit:portfolio-name-footer-size-v1');
+  const headingWeight = pick(type.headingWeight, TYPE_DEFAULTS.headingWeight);
+  const bodySize = pick(type.fontSize, TYPE_DEFAULTS.fontSize);
+  const tracking = pick(type.letterSpacing, TYPE_DEFAULTS.letterSpacing);
+  const lineHeight = pick(type.lineHeight, TYPE_DEFAULTS.lineHeight);
+  return {
+    name: {
+      size: [pick(sizes.name, 25), 8, 100, 0.5],
+      weight: [headingWeight, 400, 700, 1],
+      letterSpacing: [-0.01, -0.05, 0.1, 0.0005],
+      lineHeight: [1.3, 0.8, 3, 0.01],
+    },
+    body: {
+      size: [bodySize, 8, 100, 0.5],
+      weight: [pick(type.bodyWeight, TYPE_DEFAULTS.bodyWeight), 400, 700, 1],
+      letterSpacing: [tracking, -0.05, 0.1, 0.0005],
+      lineHeight: [lineHeight, 0.8, 3, 0.01],
+    },
+    stillWanna: {
+      size: [bodySize, 8, 100, 0.5],
+      weight: [headingWeight, 400, 700, 1],
+      letterSpacing: [tracking, -0.05, 0.1, 0.0005],
+      lineHeight: [lineHeight, 0.8, 3, 0.01],
+    },
+    lineNumbers: {
+      size: [pick(counter.size, COUNTER_DEFAULTS.size), 8, 40, 0.5],
+      weight: [500, 400, 700, 1],
+      style: {
+        type: 'select',
+        options: [
+          { value: 'filled', label: 'Filled circle' },
+          { value: 'outline', label: 'Outline circle' },
+          { value: 'plain', label: 'Plain number' },
+        ],
+        default: pick(counter.style, COUNTER_DEFAULTS.style),
+      },
+      placement: {
+        type: 'select',
+        options: [
+          { value: 'superscript', label: 'Superscript' },
+          { value: 'text', label: 'Normal text' },
+        ],
+        default: pick(counter.placement, COUNTER_DEFAULTS.placement),
+      },
+    },
+    footerLinks: {
+      size: [pick(sizes.footer, 25), 8, 100, 0.5],
+      weight: [headingWeight, 400, 700, 1],
+      letterSpacing: [-0.01, -0.05, 0.1, 0.0005],
+      lineHeight: [1.3, 0.8, 3, 0.01],
+    },
+    mobileText: {
+      size: [pick(type.mobileFontSize, TYPE_DEFAULTS.mobileFontSize), 8, 100, 0.5],
+      headingWeight: [700, 400, 700, 1],
+      letterSpacing: [0.0032, -0.05, 0.1, 0.0001],
+      lineHeight: [1.5, 0.8, 3, 0.01],
+    },
+  };
+}
+
+const COUNTER_STYLES = {
+  filled: { style: 'decimal', features: "'ss12'", mono: 0 },
+  outline: { style: 'intro-circled', features: 'normal', mono: 0 },
+  plain: { style: 'decimal', features: "'tnum'", mono: 100 },
 };
 
 export function TypeDial() {
-  const { headingWeight, bodyWeight, position, fontSize, mobileFontSize, lineHeight, letterSpacing, width } = useDialKit('Type', TYPE_SCHEMA, { id: 'portfolio-type-v5', persist: { key: 'dialkit:portfolio-type-v5' } });
+  const [schema] = useState(buildFontsSchema);
+  const { name, body, stillWanna, lineNumbers, footerLinks, mobileText } = useDialKit('Fonts', schema, { id: 'portfolio-fonts-v1', persist: { key: 'dialkit:portfolio-fonts-v1' } });
+  const values = [name, body, stillWanna, lineNumbers, footerLinks, mobileText].flatMap((group) => Object.values(group));
   useEffect(() => {
     const style = document.documentElement.style;
-    style.setProperty('--portfolio-weight-heading-desktop', headingWeight);
-    style.setProperty('--portfolio-weight-body', bodyWeight);
-    style.setProperty('--portfolio-content-position', position);
-    style.setProperty('--portfolio-font-size-desktop-n', `${fontSize}`);
-    style.setProperty('--portfolio-font-size-mobile', `${mobileFontSize}px`);
-    style.setProperty('--portfolio-line-height-desktop', lineHeight);
-    style.setProperty('--portfolio-tracking-desktop', `${letterSpacing}em`);
-    style.setProperty('--portfolio-content-width-n', `${width}`);
-  }, [headingWeight, bodyWeight, position, fontSize, mobileFontSize, lineHeight, letterSpacing, width]);
+    style.setProperty('--portfolio-name-size-n', `${name.size}`);
+    style.setProperty('--portfolio-name-weight', `${name.weight}`);
+    style.setProperty('--portfolio-name-tracking', `${name.letterSpacing}em`);
+    style.setProperty('--portfolio-name-line-height', `${name.lineHeight}`);
+    style.setProperty('--portfolio-font-size-desktop-n', `${body.size}`);
+    style.setProperty('--portfolio-weight-body', `${body.weight}`);
+    style.setProperty('--portfolio-tracking-desktop', `${body.letterSpacing}em`);
+    style.setProperty('--portfolio-line-height-desktop', `${body.lineHeight}`);
+    style.setProperty('--portfolio-emphasis-size-n', `${stillWanna.size}`);
+    style.setProperty('--portfolio-emphasis-weight', `${stillWanna.weight}`);
+    style.setProperty('--portfolio-emphasis-tracking', `${stillWanna.letterSpacing}em`);
+    style.setProperty('--portfolio-emphasis-line-height', `${stillWanna.lineHeight}`);
+    const picked = COUNTER_STYLES[lineNumbers.style] ?? COUNTER_STYLES.plain;
+    style.setProperty('--portfolio-counter-size-desktop-n', `${lineNumbers.size}`);
+    style.setProperty('--portfolio-counter-weight', `${lineNumbers.weight}`);
+    style.setProperty('--portfolio-counter-style', picked.style);
+    style.setProperty('--portfolio-counter-features', picked.features);
+    style.setProperty('--portfolio-counter-mono', picked.mono);
+    document.documentElement.dataset.counterPlacement = lineNumbers.placement;
+    style.setProperty('--portfolio-connect-font-size-n', `${footerLinks.size}`);
+    style.setProperty('--portfolio-connect-weight', `${footerLinks.weight}`);
+    style.setProperty('--portfolio-connect-tracking', `${footerLinks.letterSpacing}em`);
+    style.setProperty('--portfolio-connect-line-height', `${footerLinks.lineHeight}`);
+    style.setProperty('--portfolio-font-size-mobile', `${mobileText.size}px`);
+    style.setProperty('--portfolio-weight-heading-mobile', `${mobileText.headingWeight}`);
+    style.setProperty('--portfolio-tracking-mobile', `${mobileText.letterSpacing}em`);
+    style.setProperty('--portfolio-line-height-mobile', `${mobileText.lineHeight}`);
+  }, values);
   return null;
 }
 
@@ -245,67 +310,42 @@ export function PillDial() {
   return null;
 }
 
-const COUNTER_SCHEMA = {
-  style: {
-    type: 'select',
-    options: [
-      { value: 'filled', label: 'Filled circle' },
-      { value: 'outline', label: 'Outline circle' },
-      { value: 'plain', label: 'Plain number' },
-    ],
-    default: COUNTER_DEFAULTS.style,
-  },
-  placement: {
-    type: 'select',
-    options: [
-      { value: 'superscript', label: 'Superscript' },
-      { value: 'text', label: 'Normal text' },
-    ],
-    default: COUNTER_DEFAULTS.placement,
-  },
-  size: [COUNTER_DEFAULTS.size, 8, 40, 0.5],
-};
-
-const COUNTER_STYLES = {
-  filled: { style: 'decimal', features: "'ss12'", mono: 0 },
-  outline: { style: 'intro-circled', features: 'normal', mono: 0 },
-  plain: { style: 'decimal', features: "'tnum'", mono: 100 },
-};
-
-export function CounterDial() {
-  const { style, placement, size } = useDialKit('Line numbers', COUNTER_SCHEMA, { id: 'portfolio-line-numbers-v3', persist: { key: 'dialkit:portfolio-line-numbers-v3' } });
-  useEffect(() => {
-    const root = document.documentElement.style;
-    const picked = COUNTER_STYLES[style] ?? COUNTER_STYLES.filled;
-    root.setProperty('--portfolio-counter-style', picked.style);
-    root.setProperty('--portfolio-counter-features', picked.features);
-    root.setProperty('--portfolio-counter-size-desktop-n', `${size}`);
-    document.documentElement.dataset.counterPlacement = placement;
-    root.setProperty('--portfolio-counter-mono', picked.mono);
-  }, [style, placement, size]);
-  return null;
+function buildLayoutSchema() {
+  const type = legacyValues('dialkit:portfolio-type-v5');
+  const page = legacyValues('dialkit:portfolio-page-padding-v4');
+  return {
+    position: {
+      type: 'select',
+      options: [
+        { value: 'center', label: 'Block centered' },
+        { value: 'flex-start', label: 'Block left' },
+      ],
+      default: pick(type.position, TYPE_DEFAULTS.position),
+    },
+    width: [pick(type.width, TYPE_DEFAULTS.width), 320, 1600, 10],
+    top: [pick(page.top, PAGE_DEFAULTS.top), 0, 400, 4],
+    sides: [pick(page.sides, PAGE_DEFAULTS.sides), 0, 400, 4],
+    bottom: [pick(page.bottom, PAGE_DEFAULTS.bottom), 0, 400, 4],
+    mobileTop: [pick(page.mobileTop, PAGE_DEFAULTS.mobileTop), 0, 120, 1],
+    mobileSides: [pick(page.mobileSides, PAGE_DEFAULTS.mobileSides), 0, 80, 1],
+    mobileBottom: [pick(page.mobileBottom, PAGE_DEFAULTS.mobileBottom), 0, 120, 1],
+  };
 }
 
-const PAGE_SCHEMA = {
-  top: [PAGE_DEFAULTS.top, 0, 400, 4],
-  sides: [PAGE_DEFAULTS.sides, 0, 400, 4],
-  bottom: [PAGE_DEFAULTS.bottom, 0, 400, 4],
-  mobileTop: [PAGE_DEFAULTS.mobileTop, 0, 120, 1],
-  mobileSides: [PAGE_DEFAULTS.mobileSides, 0, 80, 1],
-  mobileBottom: [PAGE_DEFAULTS.mobileBottom, 0, 120, 1],
-};
-
 export function PageDial() {
-  const { top, sides, bottom, mobileTop, mobileSides, mobileBottom } = useDialKit('Page padding', PAGE_SCHEMA, { id: 'portfolio-page-padding-v4', persist: { key: 'dialkit:portfolio-page-padding-v4' } });
+  const [schema] = useState(buildLayoutSchema);
+  const { position, width, top, sides, bottom, mobileTop, mobileSides, mobileBottom } = useDialKit('Layout', schema, { id: 'portfolio-layout-v1', persist: { key: 'dialkit:portfolio-layout-v1' } });
   useEffect(() => {
     const style = document.documentElement.style;
+    style.setProperty('--portfolio-content-position', position);
+    style.setProperty('--portfolio-content-width-n', `${width}`);
     style.setProperty('--portfolio-page-padding-top-n', `${top}`);
     style.setProperty('--portfolio-page-padding-inline-n', `${sides}`);
     style.setProperty('--portfolio-page-padding-bottom-n', `${bottom}`);
     style.setProperty('--portfolio-page-padding-mobile-top', `${mobileTop}px`);
     style.setProperty('--portfolio-page-padding-mobile-inline', `${mobileSides}px`);
     style.setProperty('--portfolio-page-padding-mobile-bottom', `${mobileBottom}px`);
-  }, [top, sides, bottom, mobileTop, mobileSides, mobileBottom]);
+  }, [position, width, top, sides, bottom, mobileTop, mobileSides, mobileBottom]);
   return null;
 }
 
@@ -365,20 +405,5 @@ export function FooterDial() {
     const solid = `color-mix(in oklab, var(--portfolio-connect-fade-color) ${endOpacity}%, transparent)`;
     style.setProperty('--portfolio-connect-solid-image', enabled ? `linear-gradient(${solid}, ${solid})` : 'none');
   }, [enabled, height, topEnabled, topHeight, solidOffset, startOpacity, endOpacity, steps, pageColor, lightColor, darkColor, x1, y1, x2, y2]);
-  return null;
-}
-
-const SIZES_SCHEMA = {
-  name: [25, 8, 100, 0.5],
-  footer: [25, 8, 100, 0.5],
-};
-
-export function SizesDial() {
-  const { name, footer } = useDialKit('Name & footer size', SIZES_SCHEMA, { id: 'portfolio-name-footer-size-v1', persist: { key: 'dialkit:portfolio-name-footer-size-v1' } });
-  useEffect(() => {
-    const style = document.documentElement.style;
-    style.setProperty('--portfolio-name-size-n', `${name}`);
-    style.setProperty('--portfolio-connect-font-size-n', `${footer}`);
-  }, [name, footer]);
   return null;
 }

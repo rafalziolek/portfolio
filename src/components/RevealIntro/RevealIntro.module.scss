@@ -70,7 +70,10 @@ $spring-ease: linear(
 
 .emphasis {
   padding-block: var(--portfolio-emphasis-space);
-  @include portfolio-theme.weight(var(--portfolio-weight-heading));
+  font-size: var(--portfolio-emphasis-size);
+  line-height: var(--portfolio-emphasis-line-height);
+  letter-spacing: var(--portfolio-emphasis-tracking);
+  @include portfolio-theme.weight(var(--portfolio-emphasis-weight));
 }
 
 .muted {
@@ -101,7 +104,9 @@ $spring-ease: linear(
     margin-top: var(--portfolio-emphasis-space);
 
     .preview {
-      @include portfolio-theme.weight(var(--portfolio-weight-heading));
+      font-size: var(--portfolio-emphasis-size);
+      letter-spacing: var(--portfolio-emphasis-tracking);
+      @include portfolio-theme.weight(var(--portfolio-emphasis-weight));
     }
   }
 }

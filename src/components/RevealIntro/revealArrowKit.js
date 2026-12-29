@@ -16,18 +16,10 @@ export function PillDial() {
   return null;
 }
 
-export function CounterDial() {
-  return null;
-}
-
 export function PageDial() {
   return null;
 }
 
 export function FooterDial() {
-  return null;
-}
-
-export function SizesDial() {
   return null;
 }

@@ -23,6 +23,14 @@
   --portfolio-weight-heading-desktop: 620;
   --portfolio-weight-heading-mobile: 700;
   --portfolio-weight-heading: var(--portfolio-weight-heading-desktop);
+  --portfolio-name-weight: 620;
+  --portfolio-name-tracking: -0.01em;
+  --portfolio-name-line-height: 1.3;
+  --portfolio-emphasis-size-n: 34;
+  --portfolio-emphasis-size: calc(var(--portfolio-emphasis-size-n) * var(--portfolio-u));
+  --portfolio-emphasis-weight: 620;
+  --portfolio-emphasis-tracking: -0.015em;
+  --portfolio-emphasis-line-height: 1.375;
   --portfolio-weight-strong: 700;
   --portfolio-underline: underline 1px;
 
@@ -91,7 +99,7 @@
   --portfolio-connect-height: calc(var(--portfolio-connect-fade) + var(--portfolio-connect-font-size) * var(--portfolio-connect-line-height) + var(--portfolio-connect-padding-block));
   --portfolio-connect-padding-inline: var(--portfolio-page-padding-inline);
   --portfolio-connect-line-height: 1.3;
-  --portfolio-connect-weight: var(--portfolio-weight-heading);
+  --portfolio-connect-weight: 620;
   --portfolio-connect-gap-n: 30;
   --portfolio-connect-gap: calc(var(--portfolio-connect-gap-n) * var(--portfolio-u));
 
@@ -133,6 +141,10 @@
     --portfolio-line-height-heading: var(--portfolio-line-height-mobile);
     --portfolio-tracking: var(--portfolio-tracking-mobile);
     --portfolio-weight-heading: var(--portfolio-weight-heading-mobile);
+    --portfolio-emphasis-size: var(--portfolio-font-size);
+    --portfolio-emphasis-weight: var(--portfolio-weight-heading-mobile);
+    --portfolio-emphasis-tracking: var(--portfolio-tracking);
+    --portfolio-emphasis-line-height: var(--portfolio-line-height);
     --portfolio-intro-gap: var(--portfolio-space-l);
     --portfolio-emphasis-space: var(--portfolio-space-l);
     --portfolio-counter-size: var(--portfolio-counter-size-mobile);
